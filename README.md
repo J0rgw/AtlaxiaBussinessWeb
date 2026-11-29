@@ -1,14 +1,12 @@
-# ATLAXIA Web v2
+# ATLAXIA Web
 
-Nueva versión de la web corporativa de ATLAXIA.
-
-> Este directorio contiene una reconstrucción completa de la web desde una arquitectura nueva. La web actual del repositorio se utiliza como fuente de contexto y assets, pero no como base que haya que reproducir.
+Web corporativa de ATLAXIA, publicada en [atlaxia.es](https://atlaxia.es). Es la v2: una reconstrucción completa que sustituyó a la web anterior el 21 de octubre de 2026.
 
 ---
 
 ## Objetivo
 
-ATLAXIA v2 debe presentar ATLAXIA como una empresa tecnológica que construye tecnología para sistemas industriales complejos.
+La web debe presentar ATLAXIA como una empresa tecnológica que construye tecnología para sistemas industriales complejos.
 
 El producto actual de supervisión y detección de anomalías se presenta como el primer producto/foco de la compañía, no como la definición completa de ATLAXIA.
 
@@ -30,26 +28,18 @@ sin tener que rehacer la identidad corporativa ni la estructura completa de la h
 
 ## Estado del proyecto
 
-La nueva versión se desarrolla dentro de:
+El código de la raíz del repositorio es la web publicada: Next.js con export estático, React 19 y TypeScript. Cada push a `main` la despliega.
 
-```text
-/v2
+```bash
+npm ci
+npm run dev      # servidor local
+npm run check    # typecheck, lint, tests y build
+npm run storybook
 ```
 
-Durante esta fase, `/v2` se mantendrá fuera del versionado principal mediante `.gitignore`.
+No ejecutes `npm run build` con `npm run dev` activo: comparten `.next`.
 
-La implementación debe consultar la web actual cuando necesite recuperar:
-
-- textos;
-- imágenes;
-- vídeos;
-- enlaces;
-- recursos gráficos;
-- información del producto;
-- información del equipo;
-- estructura técnica existente.
-
-No se debe modificar la versión legacy salvo decisión explícita.
+La web anterior queda en el historial de Git y en la rama `backup/v1-gsap-junio`. Las decisiones están en `docs/DECISIONES.md` y el estado de cada dato publicado, en `docs/CONTENIDO.md`.
 
 ---
 
@@ -151,7 +141,7 @@ Contacto
 
 # Idiomas
 
-ATLAXIA v2 es bilingüe.
+La web es bilingüe.
 
 Idiomas:
 
@@ -299,40 +289,22 @@ Debe servir a:
 
 # Estructura técnica orientativa
 
-La estructura definitiva debe adaptarse al stack real del repositorio.
-
-Conceptualmente:
+Estructura real:
 
 ```text
-v2/
+.
+├── app/                 rutas de Next.js: (es) en /, (en) en /en
 ├── src/
-│   ├── components/
-│   │   ├── primitives/
-│   │   ├── layout/
-│   │   ├── data-display/
-│   │   ├── storytelling/
-│   │   ├── navigation/
-│   │   └── contact/
-│   │
-│   ├── sections/
-│   │   ├── Hero/
-│   │   ├── Vision/
-│   │   ├── Capabilities/
-│   │   ├── DataToUnderstanding/
-│   │   ├── CurrentProduct/
-│   │   ├── Origins/
-│   │   ├── Team/
-│   │   └── Contact/
-│   │
-│   ├── content/
-│   │   ├── es/
-│   │   └── en/
-│   │
-│   ├── pages/
-│   │   └── Home/
-│   │
-│   └── ...
-│
+│   ├── components/      primitives, layout, data-display, storytelling, navigation
+│   ├── sections/        Hero, Vision, Capabilities, Building, Edge, About, Team, Contact
+│   ├── shell/           SiteNav, SiteFooter, Brand, documento raíz
+│   ├── views/Home/      composición de la home
+│   ├── content/         es, en y datos compartidos (empresa, equipo, secciones)
+│   ├── i18n/  lib/  styles/  assets/  test/
+├── public/              medios, animaciones y CNAME
+├── scripts/             figuras, fuentes, Lottie y QA responsive
+├── docs/                decisiones, contenido, QA y referencias
+├── .storybook/
 ├── AGENTS.md
 ├── CLAUDE.md
 └── README.md
@@ -438,7 +410,7 @@ Especial atención a:
 
 # Accesibilidad
 
-La v2 debe contemplar:
+La web debe contemplar:
 
 - navegación por teclado;
 - focus visible;

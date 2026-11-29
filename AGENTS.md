@@ -1,31 +1,14 @@
-# ATLAXIA v2 — AGENTS.md
+# ATLAXIA web — AGENTS.md
 
 ## 1. Propósito de este archivo
 
-Este documento define cómo debe trabajar cualquier agente de desarrollo dentro del repositorio de ATLAXIA para construir la versión 2.0 de la web corporativa.
+Este documento define cómo debe trabajar cualquier agente de desarrollo dentro del repositorio de la web corporativa de ATLAXIA.
 
-La v2 se desarrollará **dentro del repositorio actual**, pero aislada en una carpeta llamada:
+La v2 se construyó aislada en `/v2` y, desde el 21 de octubre de 2026 (commit `5ff0fcd`), sustituye a la web anterior en la raíz del repositorio. Es la web publicada en `atlaxia.es`. Ya no existe una carpeta `/v2` ni una web legacy que preservar: el código de la raíz es el que se desarrolla.
 
-```text
-/v2
-```
+La web anterior se conserva solo en el historial de Git y en la rama `backup/v1-gsap-junio`. Puede consultarse como referencia de textos o assets, pero no se restaura ni se reutiliza su arquitectura.
 
-La carpeta `/v2` será añadida a `.gitignore` por el propietario del repositorio mientras dure esta fase de exploración y desarrollo.
-
-El repositorio actual puede y debe consultarse como fuente de contexto para entender:
-
-- stack técnico actual;
-- estructura del proyecto;
-- contenido de la web existente;
-- assets disponibles;
-- estilos y decisiones visuales previas;
-- componentes que puedan aportar contexto;
-- textos actualmente publicados;
-- enlaces, demos, imágenes y recursos existentes.
-
-Sin embargo, salvo instrucción explícita, **no se debe modificar, refactorizar, eliminar, mover ni romper ningún archivo de la web actual fuera de `/v2`**.
-
-La web actual se considera **legacy de referencia**, no base que haya que preservar arquitectónicamente.
+Las decisiones tomadas durante el desarrollo están en `docs/DECISIONES.md`; el origen y estado de cada dato publicado, en `docs/CONTENIDO.md`.
 
 ---
 
@@ -679,7 +662,7 @@ Storybook es recomendado para desarrollar y documentar los componentes aislados.
 
 Si el stack actual permite integrarlo sin introducir fricción desproporcionada:
 
-- configurarlo dentro de `/v2`;
+- configurarlo en el propio proyecto (ya existe en `.storybook/`);
 - escribir stories para componentes reutilizables;
 - cubrir estados relevantes;
 - documentar variantes;
@@ -918,11 +901,9 @@ Antes de programar:
 
 1. inspeccionar el repositorio;
 2. identificar stack, build system y dependencias;
-3. localizar contenido y assets útiles de la web actual;
-4. identificar qué partes pueden consultarse sin reutilizar arquitectura legacy;
-5. comprobar si ya existe Storybook, Motion, i18n u otra solución equivalente;
-6. proponer estructura de `/v2`;
-7. detectar riesgos o incompatibilidades.
+3. leer `docs/DECISIONES.md` y `docs/CONTENIDO.md` antes de cambiar comportamiento o contenido;
+4. reutilizar los componentes, tokens e i18n existentes antes de crear otros;
+5. detectar riesgos o incompatibilidades.
 
 Después:
 
@@ -939,14 +920,24 @@ Después:
 
 No comenzar construyendo una home monolítica.
 
+Al cerrar cada tarea:
+
+1. ejecutar las pruebas, el lint y el build aplicables;
+2. resumir los archivos modificados;
+3. identificar las decisiones pendientes reales.
+
+Si una decisión técnica es reversible y razonable, tomarla y documentar el criterio en `docs/DECISIONES.md`. El stack es Next.js (export estático) + React + TypeScript; no cambiarlo por preferencia.
+
+Cada push a `main` despliega la web publicada. Trabajar en una rama y fusionar en `main` solo cuando `npm run check` pase.
+
 ---
 
 ## 27. Qué NO debe hacer el agente
 
 No:
 
-- modificar la web legacy sin autorización;
-- borrar archivos existentes;
+- modificar el despliegue (`.github/workflows/`, `deploy/`, `public/CNAME`) sin autorización explícita;
+- borrar archivos existentes sin justificarlo;
 - cambiar la configuración raíz del repositorio de forma destructiva;
 - inventar contenido empresarial;
 - inventar clientes;
@@ -974,8 +965,6 @@ No hace falta volver a preguntar por:
 - español como idioma principal;
 - inglés mediante selector;
 - CDD como enfoque;
-- aislamiento dentro de `/v2`;
-- uso del repositorio actual como referencia;
 - producto actual presentado como primer producto/foco;
 - contacto abierto a distintos perfiles;
 - peso importante de "Quiénes somos";
@@ -990,9 +979,9 @@ Solo pedir confirmación cuando aparezca una decisión realmente nueva que cambi
 
 ## 29. Definición de terminado para la primera iteración
 
-La primera iteración de arquitectura puede considerarse lista cuando exista:
+Cumplida y publicada el 21 de octubre de 2026. Se mantiene como referencia de lo que la web debe seguir cumpliendo:
 
-- `/v2` ejecutable;
+- web ejecutable;
 - sistema de estilos/tokens base;
 - arquitectura de i18n ES/EN;
 - selector de idioma funcional;
@@ -1003,7 +992,6 @@ La primera iteración de arquitectura puede considerarse lista cuando exista:
 - Storybook o equivalente para los componentes reutilizables seleccionados;
 - responsive funcional;
 - `prefers-reduced-motion`;
-- ausencia de cambios destructivos en la web legacy;
 - documentación suficiente para continuar el desarrollo.
 
 La primera iteración no necesita tener todas las animaciones finales.

@@ -13,7 +13,7 @@ Hay cuatro barreras frente al montaje anterior (acción `appleboy/ssh-action` po
 3. **Clave atada a un comando.** La clave pertenece a un usuario sin privilegios, `deploy-www`, y solo puede ejecutar el script de despliegue vía sudo. Robarla permite redesplegar la web, nada más.
 4. **Secretos de entorno con revisor.** Los secretos viven en el entorno `vps`, limitado a `main`. Un workflow subido a otra rama no puede leerlos, y cada despliegue espera una aprobación.
 
-La salida del despliegue se queda en el VPS, en `/var/log/atlaxia-www-deploy.log`. Los logs de Actions de este repositorio son públicos y antes mostraban el proyecto compose, los volúmenes, las rutas de Caddy y el usuario root. Ahora el job solo imprime "Despliegue correcto." o "Despliegue fallido (código N)", y falla si el script falla.
+La salida del despliegue se queda en el VPS, en `/var/log/atlaxia-www-deploy.log`. Los logs de Actions de este repositorio son públicos y antes mostraban el proyecto compose, los volúmenes, las rutas de Caddy y el usuario root. Ahora el job solo imprime "Despliegue correcto.", "Despliegue fallido (código N)" o "Despliegue omitido: otro despliegue en curso.", y falla si el script no termina bien. Un build fallido detiene el despliegue antes de recargar Caddy (`--exit-code-from`), y un cerrojo en `/run` impide dos despliegues a la vez.
 
 ## Pasos en el VPS (como root)
 

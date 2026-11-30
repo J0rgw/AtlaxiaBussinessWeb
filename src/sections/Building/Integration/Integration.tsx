@@ -119,7 +119,11 @@ export function Integration({ content, engine }: IntegrationProps) {
                     {content.steps[id].label}
                   </h4>
                   <p className={styles.stepBody}>{content.steps[id].description}</p>
-                  {id === "run" ? <p className={styles.loopNote}>{content.loop}</p> : null}
+                  {id === "run" ? (
+                    <CueElement as="p" name="closing" className={styles.closing}>
+                      {content.measure}
+                    </CueElement>
+                  ) : null}
                 </CueElement>
               ))}
             </ol>
@@ -138,10 +142,6 @@ export function Integration({ content, engine }: IntegrationProps) {
           </div>
         </Container>
       </ChoreographedScene>
-
-      <Container>
-        <p className={styles.measure}>{content.measure}</p>
-      </Container>
     </div>
   );
 }
@@ -167,7 +167,7 @@ function Fallback({
                 {content.steps[id].label}
               </h4>
               <p className={styles.stepBody}>{content.steps[id].description}</p>
-              {id === "run" ? <p className={styles.loopNote}>{content.loop}</p> : null}
+              {id === "run" ? <p className={styles.closing}>{content.measure}</p> : null}
             </div>
             <div className={cx(styles.visual, styles.staticVisual)} aria-hidden="true">
               <CueSnapshot cues={cues} progress={settled[id]}>

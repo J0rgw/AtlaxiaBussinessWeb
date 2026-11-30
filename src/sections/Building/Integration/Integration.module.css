@@ -96,7 +96,7 @@
 /* On phones the drawing keeps room for the step under it */
 @media (max-width: 59.999rem) {
   .visual {
-    max-width: calc((100svh - var(--stage-top) - var(--stage-bottom) - 13rem) * 360 / 440);
+    max-width: calc((100svh - var(--stage-top) - var(--stage-bottom) - 16rem) * 360 / 440);
     justify-self: center;
   }
 }
@@ -185,12 +185,16 @@
   text-wrap: pretty;
 }
 
-.loopNote {
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-accent-text);
+/* The closing line of the last step: how the value is measured at the plant */
+.closing {
+  max-width: 34ch;
+  margin-top: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-lead);
+  line-height: var(--leading-snug);
+  color: var(--color-text);
+  text-wrap: pretty;
 }
 
 @media (max-width: 59.999rem) {
@@ -202,17 +206,6 @@
     max-width: none;
     font-size: var(--text-base);
   }
-}
-
-/* How the value is shown: measured at the plant, not promised in figures */
-.measure {
-  max-width: var(--measure-text);
-  margin-top: var(--space-10);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--color-border);
-  font-size: var(--text-lead);
-  line-height: var(--leading-body);
-  color: var(--color-text);
 }
 
 /* ---------- Static version: each step with its finished drawing ---------- */

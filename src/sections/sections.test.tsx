@@ -445,7 +445,7 @@ describe("Building", () => {
       expect(steps).toHaveLength(4);
       expect(steps[1]).toContain("Nos conectamos a su red OT");
       expect(steps[3]).toContain(content.method.steps.run.description);
-      expect(steps[3]).toContain(content.method.loop);
+      expect(steps[3]).toContain(content.method.measure);
     }
     // The drawings are one described image: Atlaxia Ontology, the network, training, the weeks
     expect(screen.getByRole("img", { name: content.method.scene.label })).toBeInTheDocument();

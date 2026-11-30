@@ -1,11 +1,8 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/primitives/Button";
-import { LoopVideo, type LoopVideoSource } from "@/components/data-display/LoopVideo";
-import { ProcessFlowReveal } from "@/components/storytelling/ProcessFlow";
 import type { Dictionary } from "@/content";
 import { company } from "@/content/shared/company";
 import { mailto } from "@/lib/mailto";
-import { withBasePath } from "@/lib/paths";
 import { TAGS } from "../Capabilities/illustration";
 import styles from "./shared.module.css";
 
@@ -123,55 +120,6 @@ export function ProductToday({ content }: { content: BuildingContent }) {
           ))}
         </ul>
       </details>
-    </div>
-  );
-}
-
-const methodOrder = ["arrive", "connect", "adapt", "run"] as const;
-
-/**
- * How the system comes into a plant and adapts to it, after what exists today.
- * The last two steps form a loop: working with the operators keeps tuning it.
- */
-/**
- * The configurator's demo, one recording per design and language. Recorded at
- * twice the design size from the stageshow scene in docs/demos/ontology/.
- */
-function demoVideo(design: "wide" | "compact", recording: string): LoopVideoSource {
-  const stem = withBasePath(`/media/ontology/ontology-${design}-${recording}`);
-  const size = design === "wide" ? { width: 1520, height: 1180 } : { width: 716, height: 1160 };
-  return { src: `${stem}.mp4`, poster: `${stem}.webp`, ...size };
-}
-
-export function Method({ content }: { content: BuildingContent }) {
-  const { method } = content;
-  const { demo } = method;
-  const steps = methodOrder.map((id) => ({ id, ...method.steps[id] }));
-  return (
-    <div className={styles.method}>
-      <div className={styles.methodTop}>
-        <div className={styles.productText}>
-          <p className={styles.eyebrow}>{method.eyebrow}</p>
-          <h3 className={styles.productTitle}>{method.title}</h3>
-          <p className={styles.productBody}>{method.body}</p>
-        </div>
-        <LoopVideo
-          wide={demoVideo("wide", demo.recording)}
-          compact={demoVideo("compact", demo.recording)}
-          label={demo.label}
-          caption={demo.caption}
-          pauseLabel={demo.pause}
-          playLabel={demo.play}
-          className={styles.demo}
-        />
-      </div>
-      <ProcessFlowReveal
-        steps={steps}
-        label={method.title}
-        announceCurrent={false}
-        loop={{ from: methodOrder.indexOf("adapt"), label: method.loop }}
-      />
-      <p className={styles.measure}>{method.measure}</p>
     </div>
   );
 }

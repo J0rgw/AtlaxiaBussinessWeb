@@ -377,15 +377,93 @@ export const es = {
       measure:
         "¿Cuánto tiempo ahorra en su planta? Lo medimos allí, con métricas pactadas antes de empezar.",
       loop: "Mejora cada semana",
-      // The plant configurator, filmed (Atlaxia/jsonFormatter, renamed by the owner on 2026-11-30).
-      demo: {
-        // Which recording plays: the demo's strings are in this language.
-        recording: "es",
+      // The scroll scene: the configurator (Atlaxia Ontology, the owner's name for
+      // Atlaxia/jsonFormatter, 2026-11-30), the OT network, the tuning and the weeks.
+      scene: {
         label:
-          "Demostración de Atlaxia Ontology: se agrega un sensor al proceso de bombeo con su tag del SCADA, su nombre, su unidad y su rango operativo, se guarda y se descarga el inventario de la planta en JSON.",
-        caption: "Atlaxia Ontology: el inventario de la planta, señal a señal",
-        pause: "Pausar la demostración",
-        play: "Reproducir la demostración",
+          "Ilustración del método: el inventario de la planta en Atlaxia Ontology, la conexión a su red OT, el ajuste del modelo con los operadores y el reentreno semanal.",
+        ontology: {
+          app: "Atlaxia Ontology",
+          import: "Importar",
+          download: "Descargar",
+          docs: "Documentación",
+          checklist: "Checklist",
+          crumbs: ["Encuesta", "Estación de bombeo", "Bombeo"],
+          newSensor: "Sensor 4",
+          sensors: "Sensores",
+          add: "+ Agregar Sensor",
+          config: "Configuración del Sensor",
+          identification: "Identificación",
+          measurement: "Medición",
+          range: "Rango operativo",
+          tag: "Tag del sensor",
+          alias: "Alias del sensor",
+          unit: "Unidad de medida",
+          kind: "Tipo de variable",
+          kindValue: "Continua",
+          role: "Rol del instrumento",
+          roleValue: "Sensor",
+          min: "Valor mínimo",
+          max: "Valor máximo",
+          back: "Atrás",
+          save: "Guardar y Volver",
+          created: "Sensor creado",
+          downloaded: "Archivo JSON descargado",
+          rows: [
+            { tag: "LT-101", alias: "Nivel del depósito" },
+            { tag: "P-101", alias: "Bomba de impulsión" },
+            { tag: "FT-102", alias: "Caudal de salida" },
+          ],
+          typed: { tag: "PT-102", alias: "Presión de impulsión", unit: "bar", min: "0", max: "10" },
+          help: {
+            process: {
+              title: "Datos del Proceso",
+              items: [
+                { term: "Nombre:", text: "el que usan en planta" },
+                { term: "Descripción:", text: "función del proceso en una frase" },
+                { term: "Sensores:", text: "variables de esta etapa" },
+              ],
+              tip: "Recorra los procesos siguiendo el flujo del agua.",
+            },
+            sensor: {
+              title: "Datos del Sensor",
+              items: [
+                { term: "Tag SCADA:", text: "cópielo exacto de pantalla" },
+                { term: "Unidad:", text: "contexto del dato" },
+                { term: "Rango operativo:", text: "valores normales" },
+              ],
+              tip: "Pregunte también por actuadores y consignas, no solo sensores.",
+            },
+          },
+        },
+        network: {
+          file: "plant_survey.json",
+          field: "Sensores y actuadores",
+          controllers: "Controladores",
+          network: "Red OT",
+          scada: "SCADA",
+          computer: "Ordenador ATLAXIA",
+          inPlant: "En la planta",
+          permission: "Permisos de su responsable de OT",
+          listen: "Escucha sin intervenir",
+        },
+        training: {
+          signal: "PT-102, presión de impulsión",
+          normal: "Tramo de funcionamiento normal",
+          observed: "Lo observado",
+          expected: "Lo esperado",
+          review: "Revisado con los operadores",
+          normalLabel: "Normal",
+          anomalyLabel: "Anomalía",
+          history: "Histórico etiquetado",
+          historyNote: "Con él medimos cuánto acierta",
+        },
+        weekly: {
+          week: "Semana",
+          window: "Ventana programada",
+          retrain: "Reentreno con el funcionamiento reciente",
+          reviewed: "Revisado con los operadores",
+        },
       },
       steps: {
         arrive: {

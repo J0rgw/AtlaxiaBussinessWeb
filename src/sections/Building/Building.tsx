@@ -15,7 +15,8 @@ import { IntroFigure, introFigureCues } from "./IntroFigure";
 import { InfluenceGraph, PlanBase, PlanLayer, sensorPoints } from "./plan";
 import { NodeLabels, type Projection } from "./NodeLabels";
 import { layerOrder, type LayerId } from "./layers";
-import { Method, ProductToday } from "./shared";
+import { Integration } from "./Integration/Integration";
+import { ProductToday } from "./shared";
 import styles from "./Building.module.css";
 
 type BuildingContent = Dictionary["building"];
@@ -292,8 +293,8 @@ export function Building({ content, engine }: BuildingProps) {
       </ChoreographedScene>
       <Container>
         <ProductToday content={content} />
-        <Method content={content} />
       </Container>
+      <Integration content={content.method} engine={engine} />
     </Section>
   );
 }

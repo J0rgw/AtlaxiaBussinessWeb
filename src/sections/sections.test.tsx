@@ -432,18 +432,23 @@ describe("Building", () => {
     expect(within(spec).getAllByRole("listitem")).toHaveLength(6);
   });
 
-  it("ends with how it comes into a plant, the last steps looping back as it improves", () => {
-    const { container } = render(<Building content={content} />);
+  it("ends with how it comes into a plant, told with the scroll and also without it", () => {
+    render(<Building content={content} />);
 
-    const steps = within(screen.getByRole("list", { name: "Cómo llega ATLAXIA a una planta" }))
-      .getAllByRole("listitem")
-      .map((step) => step.textContent);
-    expect(steps).toHaveLength(4);
-    expect(steps[1]).toContain("Nos conectamos a su red OT");
-    expect(steps[3]).toContain(content.method.steps.run.description);
-    expect(
-      Array.from(container.querySelectorAll("[data-loop]"), (el) => el.getAttribute("data-loop")),
-    ).toEqual(["", "start", "end"]);
+    // The pinned scene and its static version both list the four steps under the title
+    const lists = screen.getAllByRole("list", { name: content.method.title });
+    expect(lists).toHaveLength(2);
+    for (const list of lists) {
+      const steps = within(list)
+        .getAllByRole("listitem")
+        .map((step) => step.textContent);
+      expect(steps).toHaveLength(4);
+      expect(steps[1]).toContain("Nos conectamos a su red OT");
+      expect(steps[3]).toContain(content.method.steps.run.description);
+      expect(steps[3]).toContain(content.method.loop);
+    }
+    // The drawings are one described image: Atlaxia Ontology, the network, training, the weeks
+    expect(screen.getByRole("img", { name: content.method.scene.label })).toBeInTheDocument();
   });
 });
 

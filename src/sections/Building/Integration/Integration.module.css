@@ -1,0 +1,267 @@
+.root {
+  margin-top: var(--space-16);
+  padding-top: var(--space-10);
+  border-top: 1px solid var(--color-border);
+}
+
+/* The section's opening: the method in one sentence, before the scene pins */
+.head {
+  display: grid;
+  gap: var(--space-4);
+  padding-bottom: var(--space-10);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.title {
+  max-width: 18ch;
+  font-size: var(--text-heading);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+
+.body {
+  max-width: var(--measure-text);
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- The pinned stage ---------- */
+
+.stage {
+  display: grid;
+  align-content: center;
+  padding-block: var(--stage-top) var(--stage-bottom);
+}
+
+/* Phones: the drawing on top, the rail and the step under it */
+.layout {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.visual {
+  order: -1;
+  display: grid;
+  width: 100%;
+  container-type: inline-size;
+}
+
+/* Every drawing in the same place; the cues hand over from one to the next */
+.visualLayer {
+  grid-area: 1 / 1;
+  transform-origin: 50% 50%;
+}
+
+.compactOnly {
+  display: none;
+}
+
+@container (max-width: 34rem) {
+  .wideOnly {
+    display: none;
+  }
+
+  .compactOnly {
+    display: block;
+  }
+}
+
+/* Wide screens: the text on the left, the drawing large on the right */
+@media (min-width: 60rem) {
+  .layout {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(var(--space-10), 5vw, var(--space-16));
+  }
+
+  .visual {
+    order: 0;
+    /* As large as the screen's height allows: the drawing is 760 x 560 */
+    max-width: calc((100svh - var(--stage-top) - var(--stage-bottom)) * 760 / 560);
+    justify-self: end;
+  }
+}
+
+/* On phones the drawing keeps room for the step under it */
+@media (max-width: 59.999rem) {
+  .visual {
+    max-width: calc((100svh - var(--stage-top) - var(--stage-bottom) - 13rem) * 360 / 440);
+    justify-self: center;
+  }
+}
+
+/* ---------- The text: a rail of four, then the step in view ---------- */
+
+.text {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+}
+
+.rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.railStep {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.railNumber {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--color-text-muted);
+}
+
+.railTrack {
+  position: relative;
+  height: 2px;
+  overflow: hidden;
+  background: var(--color-border);
+}
+
+.railFill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform-origin: 0 50%;
+}
+
+/* The four steps share one place; one is in view at a time */
+.steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.stepTitle {
+  display: grid;
+  gap: var(--space-2);
+  font-size: clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
+  font-weight: var(--weight-medium);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.stepNumber {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  color: var(--color-accent-text);
+}
+
+.stepBody {
+  max-width: 34ch;
+  font-size: var(--text-lead);
+  line-height: var(--leading-snug);
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+.loopNote {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+}
+
+@media (max-width: 59.999rem) {
+  .text {
+    gap: var(--space-4);
+  }
+
+  .stepBody {
+    max-width: none;
+    font-size: var(--text-base);
+  }
+}
+
+/* How the value is shown: measured at the plant, not promised in figures */
+.measure {
+  max-width: var(--measure-text);
+  margin-top: var(--space-10);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+  color: var(--color-text);
+}
+
+/* ---------- Static version: each step with its finished drawing ---------- */
+
+.static {
+  padding-block: var(--space-6);
+}
+
+.staticSteps {
+  display: grid;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.staticStep {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.staticText {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.staticVisual {
+  order: 0;
+  max-width: 48rem;
+}
+
+@media (min-width: 60rem) {
+  .staticStep {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(var(--space-10), 5vw, var(--space-16));
+  }
+}
+
+/*
+  Screens too short for the drawing and the step together get the static
+  version instead of cut text.
+*/
+@media (max-width: 59.999rem) and (max-height: 40rem) {
+  .scene [data-scene] {
+    display: none;
+  }
+
+  .scene [data-fallback] {
+    display: block;
+  }
+}

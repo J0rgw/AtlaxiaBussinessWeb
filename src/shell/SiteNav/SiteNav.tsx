@@ -1,4 +1,4 @@
-import { ArrowRight, Box, Compass, Layers, Mail, Milestone, Users } from "lucide-react";
+import { ArrowRight, Box, Compass, Layers, Mail, Milestone, Plug, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import { FloatingSectionNav } from "@/components/navigation/FloatingSectionNav";
 import { LanguageSwitcher } from "@/components/navigation/LanguageSwitcher";
@@ -19,6 +19,8 @@ const sectionIcons: Record<NavSectionId, ReactNode> = {
   vision: <Compass />,
   capabilities: <Layers />,
   building: <Box />,
+  // How it comes into a plant: it plugs into what is already there
+  integration: <Plug />,
   // Where the company comes from; the people are the team
   about: <Milestone />,
   team: <Users />,

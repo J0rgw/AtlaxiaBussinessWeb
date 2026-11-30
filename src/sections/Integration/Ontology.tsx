@@ -17,7 +17,7 @@ import { cx } from "@/lib/cx";
 import { fieldOrder, ontology, place, type Box, type Design, type FieldId } from "./geometry";
 import styles from "./Ontology.module.css";
 
-type OntologyContent = Dictionary["building"]["method"]["scene"]["ontology"];
+type OntologyContent = Dictionary["integration"]["scene"]["ontology"];
 
 const icon = { size: "1.4em", strokeWidth: 2, "aria-hidden": true } as const;
 

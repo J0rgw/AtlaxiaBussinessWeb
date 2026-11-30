@@ -18,6 +18,7 @@ export const en = {
     vision: "Vision",
     capabilities: "What we do",
     building: "What we are building",
+    integration: "Integration",
     about: "Who we are",
     team: "Team",
     contact: "Contact",
@@ -294,177 +295,153 @@ export const en = {
       description:
         "Sketch of a pumping station: tank, pump and the line to the network. Four sheets are laid over it. Physical: intake, pumping and distribution, with six instruments linked to the point they measure. OT network: PLCs, an RTU, the SCADA, the historian and ATLAXIA, which receives its data. Functional: the path of the water, from the inlet to the tank, the pump, the flowmeter and the valve, out to the network. Influences: the plan tilts back and, above it, a second sheet with one node per instrument and the relations between them, thicker the stronger they are.",
     },
-    product: {
-      eyebrow: "The product today",
-      title: "Not every problem starts with an alarm.",
-      hook: "Many start as small changes: signals that look normal on their own and tell a different story together.",
-      analogy: {
-        text: "A plant works like an orchestra. Each system listens to its own instrument.",
-        emphasis: "ATLAXIA listens to how they sound together.",
-      },
-      example: {
-        title: "Pumping station",
-        note: "illustrative example",
-        scale: "Level 0 to 5",
-        columns: { signal: "Signal", alarm: "Alarm", level: "ATLAXIA" },
-        rows: {
-          sensor: { name: "Tank level", kind: "sensor", alarm: "Within limits" },
-          process: { name: "Pumping", kind: "process", alarm: "No alarm" },
-          plant: { name: "Whole plant", kind: "plant", alarm: "No alarm" },
+  },
+
+  // TODO(owner): approve.
+  integration: {
+    eyebrow: "Integration",
+    title: "How ATLAXIA comes into a plant",
+    intro: {
+      emphasis: "into a plant",
+      beats: [
+        {
+          text: "First it connects to what you already have; then it learns from it, with the people who run the plant.",
         },
-        levelLabel: "Level {n} of 5",
-        caption: {
-          lead: "No alarm has gone off.",
-          text: "The tank level is still within its limits, but it does not match the pump or the outflow.",
+      ],
+    },
+    measure:
+      "How much time does it save at your plant? We measure it there, with metrics agreed before we start.",
+    loop: "Improves every week",
+    scene: {
+      label:
+        "Illustration of the method: the plant inventory in Atlaxia Ontology, the connection to its OT network, tuning the model with the operators and the weekly retraining.",
+      ontology: {
+        app: "Atlaxia Ontology",
+        import: "Import",
+        download: "Download",
+        docs: "Documentation",
+        checklist: "Checklist",
+        crumbs: ["Survey", "Pumping station", "Pumping"],
+        newSensor: "Sensor 4",
+        sensors: "Sensors",
+        add: "+ Add Sensor",
+        config: "Sensor configuration",
+        identification: "Identification",
+        measurement: "Measurement",
+        range: "Operating range",
+        tag: "Sensor tag",
+        alias: "Sensor alias",
+        unit: "Unit",
+        kind: "Variable type",
+        kindValue: "Continuous",
+        role: "Instrument role",
+        roleValue: "Sensor",
+        min: "Minimum value",
+        max: "Maximum value",
+        back: "Back",
+        save: "Save and return",
+        created: "Sensor created",
+        downloaded: "JSON file downloaded",
+        rows: [
+          { tag: "LT-101", alias: "Tank level" },
+          { tag: "P-101", alias: "Discharge pump" },
+          { tag: "FT-102", alias: "Outflow" },
+        ],
+        typed: { tag: "PT-102", alias: "Discharge pressure", unit: "bar", min: "0", max: "10" },
+        help: {
+          process: {
+            title: "Process data",
+            items: [
+              { term: "Name:", text: "the one used at the plant" },
+              { term: "Description:", text: "what the process does, in one line" },
+              { term: "Sensors:", text: "variables of this stage" },
+            ],
+            tip: "Walk the processes following the flow of water.",
+          },
+          sensor: {
+            title: "Sensor data",
+            items: [
+              { term: "SCADA tag:", text: "copy it exactly from screen" },
+              { term: "Unit:", text: "context for the value" },
+              { term: "Operating range:", text: "normal values" },
+            ],
+            tip: "Ask about actuators and setpoints too, not only sensors.",
+          },
         },
       },
-      does: {
-        text: "ATLAXIA learns how your plant behaves when everything is running well and detects in real time what departs from the usual, from a single sensor to the whole plant.",
-        then: "Your team gains the context to understand what is happening, trace its origin and decide in time.",
+      network: {
+        file: "plant_survey.json",
+        field: "Sensors and actuators",
+        controllers: "Controllers",
+        network: "OT network",
+        scada: "SCADA",
+        computer: "ATLAXIA computer",
+        inPlant: "At the plant",
+        permission: "Permissions from your OT manager",
+        listen: "Listens without intervening",
       },
-      trust: {
-        readOnly: {
+      training: {
+        signal: "PT-102, discharge pressure",
+        normal: "Stretch of normal operation",
+        observed: "Observed",
+        expected: "Expected",
+        review: "Reviewed with the operators",
+        normalLabel: "Normal",
+        anomalyLabel: "Anomaly",
+        history: "Labelled history",
+        historyNote: "We measure its accuracy with it",
+      },
+      weekly: {
+        week: "Week",
+        window: "Scheduled window",
+        retrain: "Retrained on recent operation",
+        reviewed: "Reviewed with the operators",
+      },
+    },
+    steps: {
+      arrive: {
+        label: "We come to the plant",
+        description:
+          "We start from its inventory: processes, signals, the role of each one as sensor or actuator, and its type.",
+      },
+      connect: {
+        guarantee: {
           title: "Read-only",
           text: "It never acts on the control system and replaces none of your supervision systems.",
         },
-        local: {
-          title: "Your data stays at the plant",
-          text: "It runs on a computer installed there. One system per plant, no cloud in operation.",
-        },
-        learns: {
+        label: "We connect to its OT network",
+        description: "With the permissions your OT manager agrees to.",
+      },
+      adapt: {
+        guarantee: {
           title: "Learns from your plant",
           text: "It is trained on your plant's normal operating history. It needs no examples of failures.",
         },
+        label: "We tune the model with the operators",
+        description:
+          "We train it on a stretch of normal operation and refine it with them. This stage leaves a labelled history of your plant, which we use to measure how often the model is right.",
       },
-      close: "Do you run water infrastructure? Let's talk.",
-      trialCta: "Request a scoped trial",
-      demoCta: "See the demo",
-      specLabel: "Spec sheet",
-      spec: [
-        "Real-time telemetry, with its history",
-        "Anomaly level from 0 to 5 per sensor, process and plant",
-        "Threshold alarms, with limits set by the operator",
-        "Each plant set up from its inventory of processes and signals",
-        "Training on each plant's normal history",
-        "Users with administrator and technician roles",
-      ],
-    },
-    // TODO(owner): approve.
-    method: {
-      eyebrow: "Integration",
-      title: "How ATLAXIA comes into a plant",
-      body: "First it connects to what you already have; then it learns from it, with the people who run the plant.",
-      measure:
-        "How much time does it save at your plant? We measure it there, with metrics agreed before we start.",
-      loop: "Improves every week",
-      scene: {
-        label:
-          "Illustration of the method: the plant inventory in Atlaxia Ontology, the connection to its OT network, tuning the model with the operators and the weekly retraining.",
-        ontology: {
-          app: "Atlaxia Ontology",
-          import: "Import",
-          download: "Download",
-          docs: "Documentation",
-          checklist: "Checklist",
-          crumbs: ["Survey", "Pumping station", "Pumping"],
-          newSensor: "Sensor 4",
-          sensors: "Sensors",
-          add: "+ Add Sensor",
-          config: "Sensor configuration",
-          identification: "Identification",
-          measurement: "Measurement",
-          range: "Operating range",
-          tag: "Sensor tag",
-          alias: "Sensor alias",
-          unit: "Unit",
-          kind: "Variable type",
-          kindValue: "Continuous",
-          role: "Instrument role",
-          roleValue: "Sensor",
-          min: "Minimum value",
-          max: "Maximum value",
-          back: "Back",
-          save: "Save and return",
-          created: "Sensor created",
-          downloaded: "JSON file downloaded",
-          rows: [
-            { tag: "LT-101", alias: "Tank level" },
-            { tag: "P-101", alias: "Discharge pump" },
-            { tag: "FT-102", alias: "Outflow" },
-          ],
-          typed: { tag: "PT-102", alias: "Discharge pressure", unit: "bar", min: "0", max: "10" },
-          help: {
-            process: {
-              title: "Process data",
-              items: [
-                { term: "Name:", text: "the one used at the plant" },
-                { term: "Description:", text: "what the process does, in one line" },
-                { term: "Sensors:", text: "variables of this stage" },
-              ],
-              tip: "Walk the processes following the flow of water.",
-            },
-            sensor: {
-              title: "Sensor data",
-              items: [
-                { term: "SCADA tag:", text: "copy it exactly from screen" },
-                { term: "Unit:", text: "context for the value" },
-                { term: "Operating range:", text: "normal values" },
-              ],
-              tip: "Ask about actuators and setpoints too, not only sensors.",
-            },
-          },
+      run: {
+        guarantee: {
+          title: "Your data stays at the plant",
+          text: "It runs on a computer installed there. One system per plant, no cloud in operation.",
         },
-        network: {
-          file: "plant_survey.json",
-          field: "Sensors and actuators",
-          controllers: "Controllers",
-          network: "OT network",
-          scada: "SCADA",
-          computer: "ATLAXIA computer",
-          inPlant: "At the plant",
-          permission: "Permissions from your OT manager",
-          listen: "Listens without intervening",
-        },
-        training: {
-          signal: "PT-102, discharge pressure",
-          normal: "Stretch of normal operation",
-          observed: "Observed",
-          expected: "Expected",
-          review: "Reviewed with the operators",
-          normalLabel: "Normal",
-          anomalyLabel: "Anomaly",
-          history: "Labelled history",
-          historyNote: "We measure its accuracy with it",
-        },
-        weekly: {
-          week: "Week",
-          window: "Scheduled window",
-          retrain: "Retrained on recent operation",
-          reviewed: "Reviewed with the operators",
-        },
-      },
-      steps: {
-        arrive: {
-          label: "We come to the plant",
-          description:
-            "We start from its inventory: processes, signals, the role of each one as sensor or actuator, and its type.",
-        },
-        connect: {
-          label: "We connect to its OT network",
-          description: "With the permissions your OT manager agrees to.",
-        },
-        adapt: {
-          label: "We tune the model with the operators",
-          description:
-            "We train it on a stretch of normal operation and refine it with them. This stage leaves a labelled history of your plant, which we use to measure how often the model is right.",
-        },
-        run: {
-          label: "Up and running",
-          description:
-            "Every week, in a scheduled window, the model is retrained on recent operation, reviewed with the operators.",
-        },
+        label: "Up and running",
+        description:
+          "Every week, in a scheduled window, the model is retrained on recent operation, reviewed with the operators.",
       },
     },
+    trialCta: "Request a scoped trial",
+    demoCta: "See the demo",
+    specLabel: "Spec sheet",
+    spec: [
+      "Real-time telemetry, with its history",
+      "Anomaly level from 0 to 5 per sensor, process and plant",
+      "Threshold alarms, with limits set by the operator",
+      "Each plant set up from its inventory of processes and signals",
+      "Training on each plant's normal history",
+      "Users with administrator and technician roles",
+    ],
   },
 
   about: {

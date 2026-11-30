@@ -7,7 +7,7 @@ import { WEEKS } from "./cues";
 import { SIZE, place, type Box, type Design } from "./geometry";
 import styles from "./Stages.module.css";
 
-type SceneContent = Dictionary["building"]["method"]["scene"];
+type SceneContent = Dictionary["integration"]["scene"];
 
 const icon = { strokeWidth: 1.6, "aria-hidden": true } as const;
 

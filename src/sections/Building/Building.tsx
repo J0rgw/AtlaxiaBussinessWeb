@@ -15,8 +15,6 @@ import { IntroFigure, introFigureCues } from "./IntroFigure";
 import { InfluenceGraph, PlanBase, PlanLayer, sensorPoints } from "./plan";
 import { NodeLabels, type Projection } from "./NodeLabels";
 import { layerOrder, type LayerId } from "./layers";
-import { Integration } from "./Integration/Integration";
-import { ProductToday } from "./shared";
 import styles from "./Building.module.css";
 
 type BuildingContent = Dictionary["building"];
@@ -291,10 +289,6 @@ export function Building({ content, engine }: BuildingProps) {
           <p className="visually-hidden">{content.plan.description}</p>
         </div>
       </ChoreographedScene>
-      <Container>
-        <ProductToday content={content} />
-      </Container>
-      <Integration content={content.method} engine={engine} />
     </Section>
   );
 }

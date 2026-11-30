@@ -323,8 +323,6 @@ const visualCues: Cue[] = [
 export function buildCues(typed: Record<FieldId, string>): Cue[] {
   return [
     ...textCues,
-    // The closing line: how the value is measured, once the loop has been told
-    { target: "closing", at: at(0.958, 0.02), opacity: [0, 1], y: [12, 0], ease: "out" },
     ...visualCues,
     ...(["wide", "compact"] as const).flatMap((design) => [
       ...ontologyCues(design, typed),

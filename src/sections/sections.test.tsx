@@ -15,6 +15,7 @@ import { layerOrder } from "./Building/layers";
 import { Contact } from "./Contact/Contact";
 import { Edge } from "./Edge/Edge";
 import { Hero } from "./Hero/Hero";
+import { Integration } from "./Integration/Integration";
 import { Team } from "./Team/Team";
 import { SectorsScene } from "./Vision/SectorsScene";
 import { Vision } from "./Vision/Vision";
@@ -400,43 +401,18 @@ describe("Building", () => {
     // A learned relation stays a lead, never a proven cause
     expect(cards[3]!.nextElementSibling).toHaveTextContent("no una causa probada");
   });
+});
 
-  it("tells the product by what the operator gains, proved with an example where no alarm went off", () => {
-    render(<Building content={content} />);
+describe("Integration", () => {
+  const content = dictionaries.es.integration;
 
-    const { product } = content;
-    const block = screen.getByRole("heading", { level: 3, name: product.title }).closest("div")!
-      .parentElement!.parentElement!;
-    expect(block).not.toHaveTextContent("SCADAXIA");
-    // The example: three rows, highest level first, none of them with an alarm
-    const table = within(block).getByRole("table");
-    const rows = within(table).getAllByRole("row").slice(1);
-    expect(rows.map((row) => within(row).getByRole("rowheader").textContent)).toEqual([
-      `${product.example.rows.sensor.name}LT-101, ${product.example.rows.sensor.kind}`,
-      `${product.example.rows.process.name}${product.example.rows.process.kind}`,
-      `${product.example.rows.plant.name}${product.example.rows.plant.kind}`,
-    ]);
-    expect(rows[0]).toHaveTextContent(product.example.rows.sensor.alarm);
-    expect(rows[0]).toHaveTextContent("Nivel 4 de 5");
-    expect(within(block).getByText(product.example.caption.lead)).toBeInTheDocument();
-    // Why trust it, and the way in: a scoped trial by email and the demo in a new tab
-    expect(within(block).getByText(product.trust.readOnly.title)).toBeInTheDocument();
-    const trial = within(block).getByRole("link", { name: product.trialCta });
-    expect(decodeURIComponent(trial.getAttribute("href")!)).toContain(product.trialCta);
-    const demo = within(block).getByRole("link", { name: product.demoCta });
-    expect(demo).toHaveAttribute("href", "https://demo.atlaxia.es");
-    expect(demo).toHaveAttribute("target", "_blank");
-    // The capabilities as the product lists them, folded
-    const spec = within(block).getByText(product.specLabel).closest("details")!;
-    expect(spec).not.toHaveAttribute("open");
-    expect(within(spec).getAllByRole("listitem")).toHaveLength(6);
-  });
+  it("is its own chapter, after the product, with the four steps told with the scroll and also without it", () => {
+    render(<Integration content={content} />);
 
-  it("ends with how it comes into a plant, told with the scroll and also without it", () => {
-    render(<Building content={content} />);
-
+    const region = screen.getByRole("region", { name: content.title });
+    expect(region).toHaveAttribute("id", "integration");
     // The pinned scene and its static version both list the four steps under the title
-    const lists = screen.getAllByRole("list", { name: content.method.title });
+    const lists = within(region).getAllByRole("list", { name: content.title });
     expect(lists).toHaveLength(2);
     for (const list of lists) {
       const steps = within(list)
@@ -444,11 +420,30 @@ describe("Building", () => {
         .map((step) => step.textContent);
       expect(steps).toHaveLength(4);
       expect(steps[1]).toContain("Nos conectamos a su red OT");
-      expect(steps[3]).toContain(content.method.steps.run.description);
-      expect(steps[3]).toContain(content.method.measure);
+      expect(steps[3]).toContain(content.steps.run.description);
+      // Each guarantee where it belongs: read-only as it connects, learns from normal, data at the plant
+      expect(steps[0]).not.toContain(content.steps.connect.guarantee.title);
+      expect(steps[1]).toContain(content.steps.connect.guarantee.title);
+      expect(steps[2]).toContain(content.steps.adapt.guarantee.title);
+      expect(steps[3]).toContain(content.steps.run.guarantee.title);
     }
     // The drawings are one described image: Atlaxia Ontology, the network, training, the weeks
-    expect(screen.getByRole("img", { name: content.method.scene.label })).toBeInTheDocument();
+    expect(within(region).getByRole("img", { name: content.scene.label })).toBeInTheDocument();
+  });
+
+  it("closes on how the value is measured and the way in: a scoped trial, the demo and the spec sheet", () => {
+    render(<Integration content={content} />);
+
+    expect(screen.getByText(content.measure)).toBeInTheDocument();
+    const trial = screen.getByRole("link", { name: content.trialCta });
+    expect(decodeURIComponent(trial.getAttribute("href")!)).toContain(content.trialCta);
+    const demo = screen.getByRole("link", { name: content.demoCta });
+    expect(demo).toHaveAttribute("href", "https://demo.atlaxia.es");
+    expect(demo).toHaveAttribute("target", "_blank");
+    // What the product does today, folded
+    const spec = screen.getByText(content.specLabel).closest("details")!;
+    expect(spec).not.toHaveAttribute("open");
+    expect(within(spec).getAllByRole("listitem")).toHaveLength(6);
   });
 });
 

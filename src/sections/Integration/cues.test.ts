@@ -20,7 +20,7 @@ describe("Integration cues", () => {
   it.each(["es", "en"] as const)(
     "types every letter of the sensor in both designs (%s)",
     (locale) => {
-      const typed = dictionaries[locale].building.method.scene.ontology.typed;
+      const typed = dictionaries[locale].integration.scene.ontology.typed;
       const targets = new Set(buildCues(typed).map((cue) => cue.target));
       for (const design of ["wide", "compact"]) {
         for (const field of fieldOrder) {
@@ -34,7 +34,7 @@ describe("Integration cues", () => {
   );
 
   it("shows one drawing at a time: each step's own when it settles", () => {
-    const cues = buildCues(dictionaries.es.building.method.scene.ontology.typed);
+    const cues = buildCues(dictionaries.es.integration.scene.ontology.typed);
     const visuals = ["visual-ontology", "visual-network", "visual-training", "visual-weekly"];
     stepOrder.forEach((id, i) => {
       const state = stateAt(cues, settled[id]);

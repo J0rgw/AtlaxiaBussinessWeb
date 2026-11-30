@@ -389,7 +389,9 @@
   margin-top: var(--space-section-compact);
   margin-bottom: calc(-1 * var(--space-section));
   padding-block: var(--space-section) calc(var(--space-section) + var(--space-8));
-  overflow: hidden;
+  /* clip, not hidden: hidden makes the block a scroll container, and the photo's
+     scroll-driven animations would then follow it (it never scrolls) instead of the page */
+  overflow: clip;
 }
 
 /* The photo, grey and dimmed, fading into the page at its top and bottom */
@@ -474,15 +476,22 @@
  */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
+    /* Both animations follow the block crossing the viewport, not the oversized image */
+    .cta {
+      view-timeline: --cta-view block;
+    }
+
     .ctaImage img {
       position: absolute;
       top: -15%;
       left: 0;
       height: 130%;
-      animation:
-        settle linear both,
-        drift linear both;
-      animation-timeline: view();
+      /* Longhands: the build expands the shorthand with a 0s duration, which pins
+         a scroll-driven animation at its end */
+      animation-name: settle, drift;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --cta-view;
       animation-range:
         entry 0% cover 60%,
         cover 0% cover 100%;

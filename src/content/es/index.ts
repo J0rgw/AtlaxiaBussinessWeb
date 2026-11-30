@@ -377,6 +377,16 @@ export const es = {
       measure:
         "¿Cuánto tiempo ahorra en su planta? Lo medimos allí, con métricas pactadas antes de empezar.",
       loop: "Mejora cada semana",
+      // The plant configurator, filmed (Atlaxia/jsonFormatter, renamed by the owner on 2026-11-30).
+      demo: {
+        // Which recording plays: the demo's strings are in this language.
+        recording: "es",
+        label:
+          "Demostración de Atlaxia Ontology: se agrega un sensor al proceso de bombeo con su tag del SCADA, su nombre, su unidad y su rango operativo, se guarda y se descarga el inventario de la planta en JSON.",
+        caption: "Atlaxia Ontology: el inventario de la planta, señal a señal",
+        pause: "Pausar la demostración",
+        play: "Reproducir la demostración",
+      },
       steps: {
         arrive: {
           label: "Llegamos a la planta",

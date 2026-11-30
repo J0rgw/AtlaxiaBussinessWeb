@@ -1,0 +1,79 @@
+.root {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  margin: 0;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Two designs: the compact one on phones, the wide one from 40rem */
+.video[data-design="wide"] {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .video[data-design="wide"] {
+    display: block;
+  }
+
+  .video[data-design="compact"] {
+    display: none;
+  }
+}
+
+/* The caption and, at its end, pause and play. A video with a margin of its
+   own baked in sets --loop-video-inset so the row lines up with its content. */
+.footer {
+  display: flex;
+  padding-inline: var(--loop-video-inset, 0);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.caption {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--color-text-muted);
+}
+
+.toggle {
+  flex: none;
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.toggle:hover {
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.toggle svg {
+  fill: currentColor;
+}
+
+/* Touch: a full-size target */
+@media (pointer: coarse) {
+  .toggle {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}

@@ -357,6 +357,14 @@ export const en = {
       measure:
         "How much time does it save at your plant? We measure it there, with metrics agreed before we start.",
       loop: "Improves every week",
+      demo: {
+        recording: "en",
+        label:
+          "Atlaxia Ontology demo: a sensor is added to the pumping process with its SCADA tag, its name, its unit and its operating range, saved, and the plant inventory is downloaded as JSON.",
+        caption: "Atlaxia Ontology: the plant inventory, one signal at a time",
+        pause: "Pause the demo",
+        play: "Play the demo",
+      },
       steps: {
         arrive: {
           label: "We come to the plant",

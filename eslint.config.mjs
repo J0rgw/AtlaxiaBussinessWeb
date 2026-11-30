@@ -15,6 +15,8 @@ export default defineConfig([
     "storybook-static/**",
     "next-env.d.ts",
     "prompts/**",
+    // Demo scenes that run inside the stageshow skill, not in the web
+    "docs/demos/**",
     // The anatomy skill's kit, vendored as published, and the local previews
     "scripts/anatomy/kit/**",
     "scripts/anatomy/preview/**",

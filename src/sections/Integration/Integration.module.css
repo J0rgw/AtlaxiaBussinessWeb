@@ -347,10 +347,21 @@
 }
 
 .standardName {
+  display: grid;
+  gap: var(--space-1);
   font-family: var(--font-mono);
   font-size: var(--text-base);
   font-weight: var(--weight-medium);
   color: var(--color-text);
+}
+
+/* Who the standard binds: us, the client, or nobody (voluntary) */
+.standardScope {
+  font-size: var(--text-label);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-accent-text);
 }
 
 .standardText {
@@ -454,14 +465,37 @@
   margin-top: var(--space-2);
 }
 
-/* The photo settles as the block comes into view (reveal); never with reduced motion */
+/*
+ * The photo settles as the block comes into view (reveal) and drifts more slowly
+ * than the text (parallax); never with reduced motion. The image is taller than the
+ * block by 15% at each end, so its ±10% drift (13% of the block) never shows an edge;
+ * the mask stays on the picture, fixed to the block. Both run on the compositor:
+ * `settle` animates transform, `drift` the independent translate property.
+ */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .ctaImage img {
-      animation: settle linear both;
+      position: absolute;
+      top: -15%;
+      left: 0;
+      height: 130%;
+      animation:
+        settle linear both,
+        drift linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 60%;
+      animation-range:
+        entry 0% cover 60%,
+        cover 0% cover 100%;
     }
+  }
+}
+
+@keyframes drift {
+  from {
+    translate: 0 -10%;
+  }
+  to {
+    translate: 0 10%;
   }
 }
 

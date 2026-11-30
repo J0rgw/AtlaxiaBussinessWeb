@@ -10,7 +10,7 @@ import { SIZE, fieldOrder, ontology, pressPoint, type Design, type FieldId } fro
      letter, saves it into the process and downloads the plant's JSON.
   2. Connect: that file goes to the ATLAXIA computer at the plant; the OT
      network appears around it, the OT manager's permission opens and the
-     data flows to the computer, which listens without intervening.
+     data flows to the computer, which reads without intervening.
   3. Tune: the same signal the technician added, its stretch of normal
      operation, what the model expects, the operators' review and the
      labelled history that comes out of it.
@@ -234,7 +234,7 @@ function networkCues(design: Design): Cue[] {
     },
     { target: `${p}-file`, at: [0.5, 0.508], opacity: [1, 0], scale: [1, 0.8] },
     { target: `${p}-file-in`, at: [0.502, 0.512], opacity: [0, 1], x: [-6, 0], ease: "out" },
-    // The OT manager's permission, then the computer listens
+    // The OT manager's permission, then the computer reads
     appear("permission", 0.515),
     { target: `${p}-lock`, at: [0.54, 0.546], opacity: [1, 0] },
     { target: `${p}-check`, at: [0.542, 0.55], opacity: [0, 1], scale: [0.6, 1], ease: "out" },

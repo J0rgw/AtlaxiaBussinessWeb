@@ -376,7 +376,7 @@ export const en = {
         computer: "ATLAXIA computer",
         inPlant: "At the plant",
         permission: "Permissions from your OT manager",
-        listen: "Listens without intervening",
+        listen: "Reads without intervening",
       },
       training: {
         signal: "PT-102, discharge pressure",
@@ -436,47 +436,52 @@ export const en = {
       demo: "See the demo",
     },
     security: {
-      strip: "Compliance goals",
-      eyebrow: "Security by design",
-      title: "It enters your OT network exposing as little as possible",
+      strip: "Regulatory framework",
+      eyebrow: "Security and regulation",
+      title: "How it enters your OT network",
       principles: [
         {
-          title: "No connection is trusted by default",
-          text: "Each ATLAXIA service has its own identity and only the permissions it needs. Nothing connects unless your OT manager agrees to it.",
+          title: "With the permissions you decide",
+          text: "Nothing connects to your network unless your OT manager agrees to it: you decide which data is read and from where.",
         },
         {
-          title: "A single listening point",
-          text: "It listens to the network at one point, the one your OT manager agrees to, without opening new ways into the control system.",
+          title: "No cloud in operation",
+          text: "It runs on a computer inside the plant. The internet is only used to install it and for remote support.",
         },
         {
           title: "It can be removed without stopping anything",
-          text: "If something goes wrong, it is disconnected from the network and the plant keeps running as before: control never depended on ATLAXIA.",
+          text: "If something goes wrong, it is disconnected and the plant keeps running as before: control never depended on ATLAXIA.",
         },
       ],
-      standardsLabel: "The regulations that set our course",
+      standardsLabel: "What each standard asks",
       standards: [
         {
           name: "CRA",
-          text: "The EU Cyber Resilience Act. It binds us as a manufacturer: secure development, vulnerability handling and CE marking before December 2027.",
+          scope: "Binds us",
+          text: "As a manufacturer: secure development, vulnerability handling and CE marking before December 2027.",
         },
         {
           name: "NIS2",
-          text: "As a water operator, your plant must secure its supply chain. We prepare what it will ask of its suppliers.",
-        },
-        {
-          name: "IEC 62443",
-          text: "The security reference for industrial systems: how we develop the product and how it connects to your network.",
+          scope: "Binds your organisation",
+          text: "If your organisation is within NIS2, it must review its suppliers, including how they develop their software. We give you what you need.",
         },
         {
           name: "ENS",
-          text: "Spain's National Security Framework, mandatory if your organisation is public.",
+          scope: "If your organisation is public",
+          text: "Spain's National Security Framework is required in the tender, and you set the category.",
+        },
+        {
+          name: "IEC 62443",
+          scope: "Voluntary",
+          text: "The security reference for industrial systems, for developing the product and its components.",
         },
         {
           name: "ISO/IEC 27001",
-          text: "Information security management across the company.",
+          scope: "Voluntary",
+          text: "It certifies how an organisation manages security. We will take it on when a client asks for it.",
         },
       ],
-      note: "These are goals: we do not hold any certification yet.",
+      note: "We have already carried out a first self-assessment of the product against the CRA, the ENS, ISO/IEC 27001 and IEC 62443. We do not hold any certification yet.",
     },
   },
 

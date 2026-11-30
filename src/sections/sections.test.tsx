@@ -431,20 +431,24 @@ describe("Integration", () => {
     expect(within(region).getByRole("img", { name: content.scene.label })).toBeInTheDocument();
   });
 
-  it("tells how it enters the OT network and names the standards only as goals", () => {
+  it("tells how it enters the OT network and what each standard asks of ATLAXIA, without claims", () => {
     const { container } = render(<Integration content={content} />);
 
     const { security } = content;
     const principles = screen.getAllByRole("heading", { level: 4 }).map((h) => h.textContent);
     expect(principles).toEqual(expect.arrayContaining(security.principles.map((p) => p.title)));
-    // Each standard with what it means for the plant, and the note that none is obtained yet
+    // Each standard with whom it binds: only the CRA binds ATLAXIA
     for (const standard of security.standards) {
-      expect(screen.getByText(standard.name, { selector: "dt" })).toBeInTheDocument();
+      const term = screen.getByText(standard.name, { selector: "dt", exact: false });
+      expect(term).toHaveTextContent(standard.scope);
     }
+    const binding = security.standards.filter((s) => s.scope === "Nos obliga");
+    expect(binding.map((s) => s.name)).toEqual(["CRA"]);
     expect(screen.getByText(security.note)).toBeInTheDocument();
-    // The business vetoes (DEC-022, DEC-142 V1): no compliance or Zero Trust claims
+    // The business vetoes (DEC-022, DEC-142 V1) and the regulatory report's list of what not
+    // to claim; since DEC-108 the product no longer listens to the network
     const text = container.textContent!;
-    expect(text).not.toMatch(/zero trust|cumple|certificad[oa]s?\b/i);
+    expect(text).not.toMatch(/zero trust|cumple|alinead|certificad[oa]s?\b|por diseño|escucha/i);
   });
 
   it("closes on how the value is measured and the way in: a scoped trial and the demo", () => {

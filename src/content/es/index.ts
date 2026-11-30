@@ -392,7 +392,7 @@ export const es = {
         computer: "Ordenador ATLAXIA",
         inPlant: "En la planta",
         permission: "Permisos de su responsable de OT",
-        listen: "Escucha sin intervenir",
+        listen: "Lee sin intervenir",
       },
       training: {
         signal: "PT-102, presión de impulsión",
@@ -453,52 +453,60 @@ export const es = {
       trial: "Solicitar una prueba acotada",
       demo: "Ver la demo",
     },
-    // Security by design (owner, 2026-11-30). Keeps the business vetoes (DEC-022, DEC-142 V1):
-    // no "Zero Trust", no "cumple", no "certificado"; the standards only as goals, none obtained.
-    // Facts from the product: one identity per link (decision 0064), it never acts on the
-    // process (0050). TODO(owner): approve.
+    // How it connects and what each standard asks of ATLAXIA (owner, 2026-11-30). Source:
+    // Atlaxia/docs/compliance (informe regulatorio, 27 oct 2026, and hoja de ruta). Only the
+    // CRA binds ATLAXIA; NIS2 binds the operator, ENS only a public client's tender, and
+    // IEC 62443 and ISO/IEC 27001 are voluntary. Keeps the vetoes (DEC-022, DEC-142 V1) and the
+    // report's list: no "cumple", "alineado", "certificado", "ciberseguridad por diseño" or
+    // "Zero Trust". Since DEC-108 the product no longer listens to the network, so no "escucha".
+    // TODO(owner): approve.
     security: {
-      strip: "Objetivos de cumplimiento",
-      eyebrow: "Seguridad desde el diseño",
-      title: "Entra en su red OT exponiendo lo mínimo",
+      strip: "Marco normativo",
+      eyebrow: "Seguridad y normativa",
+      title: "Cómo entra en su red OT",
       principles: [
         {
-          title: "Ninguna conexión se da por fiable",
-          text: "Cada servicio de ATLAXIA tiene su propia identidad y solo los permisos que necesita. Nada se conecta sin que lo acuerde su responsable de OT.",
+          title: "Con los permisos que usted decide",
+          text: "Nada se conecta a su red sin que lo acuerde su responsable de OT: usted decide qué datos se leen y desde dónde.",
         },
         {
-          title: "Un único punto de escucha",
-          text: "Escucha la red por un solo punto, el que acuerda su responsable de OT, sin abrir accesos nuevos hacia el control.",
+          title: "Sin nube en operación",
+          text: "Funciona en un ordenador dentro de la planta. Internet solo se usa para instalarlo y para la asistencia remota.",
         },
         {
           title: "Se retira sin parar nada",
-          text: "Si algo no va bien, se desconecta de la red y la planta sigue funcionando igual: el control nunca ha dependido de ATLAXIA.",
+          text: "Si algo no va bien, se desconecta y la planta sigue funcionando igual: el control nunca ha dependido de ATLAXIA.",
         },
       ],
-      standardsLabel: "La normativa que nos marca el camino",
+      standardsLabel: "Qué pide cada norma",
       standards: [
         {
           name: "CRA",
-          text: "Reglamento europeo de ciberresiliencia. Nos obliga como fabricante: desarrollo seguro, gestión de vulnerabilidades y marcado CE antes de diciembre de 2027.",
+          scope: "Nos obliga",
+          text: "Como fabricante: desarrollo seguro, gestión de vulnerabilidades y marcado CE antes de diciembre de 2027.",
         },
         {
           name: "NIS2",
-          text: "Su planta, como operador del agua, debe asegurar su cadena de suministro. Preparamos lo que pedirá a sus proveedores.",
-        },
-        {
-          name: "IEC 62443",
-          text: "La referencia de seguridad en sistemas industriales: cómo desarrollamos el producto y cómo se conecta a su red.",
+          scope: "Obliga a su entidad",
+          text: "Si su entidad está dentro de NIS2, debe revisar a sus proveedores, también cómo desarrollan su software. Le damos lo que necesite.",
         },
         {
           name: "ENS",
-          text: "Esquema Nacional de Seguridad, obligatorio si su entidad es pública.",
+          scope: "Si su entidad es pública",
+          text: "Se exige en el pliego, y la categoría la fija usted.",
+        },
+        {
+          name: "IEC 62443",
+          scope: "Voluntaria",
+          text: "La referencia de seguridad en sistemas industriales, para el desarrollo del producto y sus componentes.",
         },
         {
           name: "ISO/IEC 27001",
-          text: "Gestión de la seguridad de la información en la empresa.",
+          scope: "Voluntaria",
+          text: "Certifica cómo gestiona la seguridad una organización. La abordaremos cuando la pida un cliente.",
         },
       ],
-      note: "Son objetivos: todavía no tenemos ninguna certificación.",
+      note: "Ya hemos hecho una primera autoevaluación del producto frente al CRA, el ENS, ISO/IEC 27001 e IEC 62443. Todavía no tenemos ninguna certificación.",
     },
   },
 

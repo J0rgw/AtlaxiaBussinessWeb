@@ -116,10 +116,10 @@ export type IntegrationProps = {
  * per step that hands over to the next. Step 1 is the product itself: Atlaxia
  * Ontology, where the technician adds a sensor letter by letter, saves it and
  * downloads the plant's inventory. That file goes to the ATLAXIA computer at
- * the plant, which listens to the OT network once its manager allows it (2);
+ * the plant, which reads from the OT network once its manager allows it (2);
  * the same sensor's signal is then tuned with the operators (3) and retrained
  * every week (4). Each step carries the guarantee that belongs to it, and a
- * strip at the foot of the stage keeps the compliance goals in view. After the
+ * strip at the foot of the stage keeps the regulatory framework in view. After the
  * scene, how it enters the OT network and the standards behind it; then the
  * way in, large: how the value is measured, a scoped trial and the demo. The
  * drawings are decorative: the steps carry the text, and the scene has a
@@ -206,8 +206,9 @@ export function Integration({ content, engine }: IntegrationProps) {
 }
 
 /**
- * How it enters the OT network, in three principles drawn from the product,
- * and the standards that set the course: goals, none obtained yet.
+ * How it enters the OT network, in three facts about the product, and what
+ * each standard asks of ATLAXIA: only the CRA binds it; the rest bind the
+ * client or are voluntary. No certification yet.
  */
 function Security({ content }: { content: IntegrationContent["security"] }) {
   return (
@@ -232,7 +233,10 @@ function Security({ content }: { content: IntegrationContent["security"] }) {
         <dl className={styles.standardsList}>
           {content.standards.map((standard) => (
             <div key={standard.name} className={styles.standard}>
-              <dt className={styles.standardName}>{standard.name}</dt>
+              <dt className={styles.standardName}>
+                {standard.name}
+                <span className={styles.standardScope}>{standard.scope}</span>
+              </dt>
               <dd className={styles.standardText}>{standard.text}</dd>
             </div>
           ))}

@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { dictionaries } from "@/content";
 import { stateAt } from "@/lib/choreography/choreography";
 import { Capabilities } from "./Capabilities";
-import { chartLayers, cues, middleOf, stepOrder } from "./cues";
+import { chartLayers, cues, graphSwap, middleOf, stepOrder } from "./cues";
 
 describe("Capabilities", () => {
   afterEach(() => {
@@ -152,6 +152,33 @@ describe("Capabilities", () => {
     const end = stateAt(cues, middleOf(stepOrder.length));
     expect(stepOrder.filter((id) => shown(end, id) > 0)).toEqual([]);
     expect(end.get("inside")?.opacity).toBe(1);
+  });
+
+  it("gives step 5 the station as a graph: the chart until its mark is in, the graph from then to the end", () => {
+    const last = stepOrder.length - 1;
+    const shown = (progress: number) => {
+      const state = stateAt(cues, progress);
+      return [state.get("plot")?.opacity ?? 1, state.get("graph")?.opacity ?? 1];
+    };
+    // Steps 1 to 4 read the chart alone
+    for (let i = 0; i < last; i++) expect(shown(middleOf(i)), `step ${i + 1}`).toEqual([1, 0]);
+    // The "here" mark is fully in before the chart starts to leave
+    expect(stateAt(cues, graphSwap[0]).get("layer-where")?.opacity).toBe(1);
+    // Step 5 and the close read the graph alone
+    expect(shown(middleOf(last))).toEqual([0, 1]);
+    expect(shown(middleOf(stepOrder.length))).toEqual([0, 1]);
+    expect(shown(1)).toEqual([0, 1]);
+  });
+
+  it("names the chart and the graph as two images, in the scene and in the static version", () => {
+    const { chart } = dictionaries.es.capabilities;
+    render(<Capabilities content={dictionaries.es.capabilities} />);
+
+    expect(screen.getAllByRole("img", { name: chart.description })).toHaveLength(2);
+    expect(screen.getAllByRole("img", { name: chart.graph.description })).toHaveLength(2);
+    // The flagged signal and the process it belongs to are named on the graph
+    expect(screen.getAllByText(chart.graph.processes.filling).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(chart.graph.legend.explains).length).toBeGreaterThan(0);
   });
 
   it("switches to the static version with reduced motion", () => {

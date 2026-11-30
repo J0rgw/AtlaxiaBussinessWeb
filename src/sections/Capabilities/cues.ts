@@ -78,8 +78,17 @@ const stepCues = stepOrder.flatMap((id, i): Cue[] => {
   return list;
 });
 
+/**
+  Step 5: the "here" mark lands on the chart as the step arrives; once it is
+  in, the chart gives way to the same station as a graph, which stays to the end.
+*/
+const LAST = STEPS - 1;
+export const graphSwap: Range = [LAST / STRETCHES + FADE, LAST / STRETCHES + FADE * 2];
+
 export const cues: Cue[] = [
   ...stepCues,
+  { target: "plot", at: graphSwap, opacity: [1, 0] },
+  { target: "graph", at: graphSwap, opacity: [0, 1] },
   // Closing: how it works inside, with the five steps lit as a summary
   ...stepOrder
     .slice(0, -1)

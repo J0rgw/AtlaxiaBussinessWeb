@@ -145,6 +145,7 @@ Duraciones `150 / 300 / 600 ms` que pasan a `0ms` con `prefers-reduced-motion` o
 | PauseOffscreen | primitives | Sí. Marca `data-paused` fuera de pantalla para que el CSS pare sus bucles |
 | SplitLayout | layout | Sí. Dos columnas con container queries |
 | NodeGraph | data-display | Sí. Grafo SVG de señales: foco, relacionadas y contexto |
+| ExplanationGraph | data-display | Sí. Grafo SVG dirigido para explicar una anomalía: señal marcada, relaciones que la explican, grupos (procesos), sensores y actuadores |
 | ProcessFlowReveal | storytelling | Sí. ProcessFlow que se reproduce una vez al entrar en pantalla |
 | StickyLayout | layout | Sí. Columna fijada mientras la otra hace scroll |
 | SmoothScroll | navigation | Sí. Scroll con inercia (Lenis); se apaga con movimiento reducido |
@@ -573,6 +574,9 @@ Contenido y orden aprobados por el propietario (ver `CONTENIDO.md`). Lo técnico
 - **`next dev` y `AGENTS.md`:** el servidor de desarrollo de Next 16 añade un bloque propio al final de `AGENTS.md`. El propietario no quiere cambios en ese archivo: se restauró, y las medidas se hacen con `next build` sobre una copia. Para evitarlo en local hay que poner `agentRules: false` en `next.config` (decisión pendiente).
 
 ---
+
+- **Qué hacemos, el grafo en el paso 5 (2026-11-30):** en «Señala dónde», cuando la marca «aquí» ya está en la gráfica, la gráfica deja paso a la misma estación de bombeo dibujada como grafo, que se queda hasta el final («Por dentro» habla de esa red de grafos). Sale de la vista «Grafo XAI» del producto (`Atlaxia/src/front/src/components/anomaly-management/xai/` y `docs/xai-graph/XAI-graph.md`): cada nodo es una señal, cada arista una relación aprendida dirigida, la señal principal va rellena con un anillo, sus relaciones en el acento y el resto atenuado, y las señales se agrupan por proceso. Se toman también dos principios del producto: el grafo aprendido no es la topología física y los sensores observan equipos (el depósito no es un nodo: es lo que mide LT-101). Lo que la web añade: cuadrados para los actuadores (bomba y válvula), al modo de un P&ID, y los procesos como cajas de plano en lugar de envolventes. Comparte caja con la gráfica (mismos dos dibujos, 720 × 388 y 340 × 300), así que en móvil no cambia ninguna altura medida; los niveles 4, 3 y 2 de debajo cuadran con el nodo, el proceso y la planta. Versión estática: la gráfica terminada y el grafo debajo, cada uno con su marco (`arrangement="stacked"`). Componente nuevo `ExplanationGraph` en vez de ampliar `NodeGraph`: aquel no tiene dirección, tipos de nodo ni grupos, y anima en bucle; este es un dibujo estático y el movimiento lo pone la escena.
+- **Capas de Qué construimos, texto (2026-11-30, a petición del propietario):** Física sin «depósitos» (un depósito es un equipo) ni «procesos» (los cuenta Funcional); Red OT enlazada con Física («las señales de esos sensores viajan…»); Funcional más técnica, del modelo de información del producto (procesos como grafo dirigido de etapas, señales agrupadas por proceso, contraste con lo aprendido); Influencias contada como la coherencia de la planta. Sale «con cuánto retardo»: la adyacencia aprendida del producto es dirigida y ponderada, sin retardo.
 
 ## Pendientes técnicos
 

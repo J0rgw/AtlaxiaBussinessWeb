@@ -229,6 +229,20 @@ export const en = {
       },
       levelsLabel: "Anomaly level, from 0 to 5",
       levels: { sensor: "level", process: "Pumping", plant: "Plant" },
+      graph: {
+        description:
+          "Illustration: the same pumping station as a graph. Each node is a signal (sensors, the pump and the inlet valve), grouped by process, and each arrow is a relation between signals that the model has learned. The tank level is flagged as an anomaly, in the pumping process. The relations that explain it come from the pump and the outflow, which carry on as usual: with them like that, the level should be dropping. A learned relation is a lead, not a proven cause.",
+        processes: { filling: "Filling" },
+        signals: {
+          level: "tank level",
+          pump: "pump",
+          outflow: "outflow",
+          inflow: "inflow",
+          valve: "inlet valve",
+          pressure: "discharge pressure",
+        },
+        legend: { learned: "learned relation", explains: "explains it" },
+      },
     },
     inside: {
       label: "Under the hood",
@@ -258,19 +272,19 @@ export const en = {
     layers: {
       physical: {
         name: "Physical",
-        body: "What is in the plant: processes, equipment and tanks, and the signal from each sensor.",
+        body: "What is in the plant: each piece of equipment, the sensors that measure it and the signal from each one.",
       },
       network: {
         name: "OT network",
-        body: "Where the data travels: controllers, SCADA and communications. The network can be listened to without interfering with it.",
+        body: "The signals from those sensors travel over the plant's network to the controllers and the SCADA. That network can be listened to without interfering with it.",
       },
       functional: {
         name: "Functional",
-        body: "How the process is chained: which stage feeds which, and the rules engineering knows.",
+        body: "The process as a directed graph: each treatment stage is a node and each flow an edge to the stage it feeds. On that structure the signals are grouped by process, and the relations the model learns are checked against what engineering already knows.",
       },
       influence: {
         name: "Influences",
-        body: "The one the model learns on top of the other three: which signal influences which, how strongly and with how much delay. A learned relation is a lead, not a proven cause.",
+        body: "The one the model learns on top of the other three: how the plant behaves when it works well. It finds which signals move together, which one influences which and how strongly, and from that it knows what is coherent at each moment. A learned relation is a lead, not a proven cause.",
       },
     },
     plan: {

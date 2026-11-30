@@ -199,3 +199,24 @@
     gap: var(--space-1);
   }
 }
+
+/* The chart and the graph share the box; the scene swaps them in step 5 */
+.view {
+  position: absolute;
+  inset: 0;
+}
+
+/* Legend of the graph */
+.keyLearned,
+.keyExplains {
+  stroke-width: 1.5;
+}
+
+.keyLearned {
+  stroke: var(--color-border-strong);
+}
+
+.keyExplains {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}

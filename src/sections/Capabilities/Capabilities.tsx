@@ -60,7 +60,8 @@ export type CapabilitiesProps = {
  * scrolls and one line hands over to the steps, which carry the story. Then
  * one signal over one day: a pinned chart gains a sheet at each of five steps
  * (observe, see a system, learn what is normal, detect the mismatch, point to
- * where). Each step arrives large with its text under it; when the next one
+ * where). In the fifth the chart gives way to the same station as a graph:
+ * the flagged signal and the learned relations that explain it. Each step arrives large with its text under it; when the next one
  * comes the text goes and the title stays, so the read steps pile up as an
  * index. It closes on how it works inside, with the five steps lit. On phones
  * the chart stays on top and the steps take turns in one place under it, with
@@ -126,7 +127,10 @@ export function Capabilities({ content, engine }: CapabilitiesProps) {
   );
 }
 
-/** Reduced motion and no JavaScript: the five steps in order, how it works inside, then the finished chart. */
+/**
+ * Reduced motion and no JavaScript: the five steps in order, how it works
+ * inside, then the finished chart and the graph of step 5 under it.
+ */
 function Fallback({ content }: { content: CapabilitiesContent }) {
   return (
     <Container className={styles.static}>
@@ -148,7 +152,7 @@ function Fallback({ content }: { content: CapabilitiesContent }) {
         </p>
       </div>
       <CueSnapshot cues={cues} progress={1}>
-        <CoherenceChart content={content.chart} />
+        <CoherenceChart content={content.chart} arrangement="stacked" />
       </CueSnapshot>
     </Container>
   );

@@ -1,0 +1,105 @@
+/*
+  Diagram convention (tokens.css): the alert color marks the anomaly, cobalt the
+  model's view (the relations that explain it and their signals), neutral lines
+  the rest of the system. Text is set in viewBox units: the parent draws the
+  graph at a size close to the one on screen, so labels stay about 11px.
+*/
+
+.graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Areas (processes): blueprint boxes, dashed */
+.group {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-dasharray: 4 4;
+}
+
+.groupLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  fill: var(--color-text-muted);
+}
+
+.anomaly .group {
+  stroke: var(--color-signal-deviation);
+}
+
+.anomaly .groupLabel {
+  fill: var(--color-signal-deviation);
+}
+
+/* Edges */
+line.context {
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+}
+
+line.explains {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.contextHead {
+  fill: var(--color-border-strong);
+}
+
+.explainsHead {
+  fill: var(--color-accent);
+}
+
+/* Nodes */
+.node {
+  stroke-width: 1.5;
+}
+
+.context .node {
+  fill: var(--color-bg-raised);
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+}
+
+.related .node {
+  fill: var(--color-bg-raised);
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.anomaly .node {
+  fill: var(--color-signal-deviation);
+  stroke: var(--color-signal-deviation);
+}
+
+/* Ring around the flagged signal, as the product marks its main nodes */
+.halo {
+  fill: none;
+  stroke: var(--color-signal-deviation);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  fill: var(--color-text-muted);
+}
+
+.tag {
+  font-weight: var(--weight-medium);
+}
+
+.related .tag {
+  fill: var(--color-text);
+}
+
+.anomaly .tag {
+  fill: var(--color-signal-deviation);
+  font-weight: 600;
+}

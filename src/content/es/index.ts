@@ -239,6 +239,22 @@ export const es = {
       },
       levelsLabel: "Nivel de anomalía, de 0 a 5",
       levels: { sensor: "nivel", process: "Bombeo", plant: "Planta" },
+      // Step 5 closes on the same station as a graph, after the product's XAI graph view.
+      // TODO(owner): approve. In the product that view still runs on demo data (see CONTENIDO).
+      graph: {
+        description:
+          "Ilustración: la misma estación de bombeo como grafo. Cada nodo es una señal (sensores, la bomba y la válvula de entrada), agrupada por proceso, y cada flecha una relación entre señales que el modelo ha aprendido. El nivel del depósito está marcado como anomalía, en el proceso de bombeo. Las relaciones que lo explican vienen de la bomba y del caudal de salida, que siguen como siempre: con ellos así, el nivel debería bajar. Una relación aprendida es una pista, no una causa probada.",
+        processes: { filling: "Llenado" },
+        signals: {
+          level: "nivel del depósito",
+          pump: "bomba",
+          outflow: "caudal de salida",
+          inflow: "caudal de entrada",
+          valve: "válvula de entrada",
+          pressure: "presión de impulsión",
+        },
+        legend: { learned: "relación aprendida", explains: "la explica" },
+      },
     },
     inside: {
       label: "Por dentro",
@@ -268,19 +284,19 @@ export const es = {
     layers: {
       physical: {
         name: "Física",
-        body: "Lo que hay en la planta: procesos, equipos y depósitos, y la señal de cada sensor.",
+        body: "Lo que hay en la planta: cada equipo, los sensores que lo miden y la señal de cada uno.",
       },
       network: {
         name: "Red OT",
-        body: "Por dónde viajan los datos: controladores, SCADA y comunicaciones. La red se puede escuchar sin intervenir en ella.",
+        body: "Las señales de esos sensores viajan por la red de la planta hasta los controladores y el SCADA. Esa red se puede escuchar sin intervenir en ella.",
       },
       functional: {
         name: "Funcional",
-        body: "Cómo se encadena el proceso: qué etapa alimenta a cuál y qué reglas conoce la ingeniería.",
+        body: "El proceso como un grafo dirigido: cada etapa del tratamiento es un nodo y cada flujo, una arista hacia la etapa que alimenta. Sobre esa estructura las señales se agrupan por proceso, y las relaciones que aprende el modelo se contrastan con lo que ya sabe la ingeniería.",
       },
       influence: {
         name: "Influencias",
-        body: "La que aprende el modelo sobre las otras tres: qué señal influye en cuál, con qué fuerza y con cuánto retardo. Una relación aprendida es una pista, no una causa probada.",
+        body: "La que aprende el modelo sobre las otras tres: cómo se comporta la planta cuando funciona bien. Encuentra qué señales se mueven juntas, cuál influye en cuál y con qué fuerza, y con eso sabe qué es coherente en cada momento. Una relación aprendida es una pista, no una causa probada.",
       },
     },
     plan: {

@@ -3,6 +3,7 @@ import { CueElement } from "@/components/storytelling/ChoreographedScene";
 import type { Dictionary } from "@/content";
 import { cx } from "@/lib/cx";
 import type { ChartLayer } from "./cues";
+import { PlantGraph } from "./PlantGraph";
 import {
   EXPECTED_SPREAD,
   MARKER_AT,
@@ -209,16 +210,50 @@ const layers: Record<ChartLayer, Draw> = {
 
 export type CoherenceChartProps = {
   content: ChartContent;
+  /**
+   * "layered" (the scene): the graph sits over the chart and the scene swaps
+   * them in step 5. "stacked" (the static version): the graph in its own
+   * frame after the chart, both in full.
+   */
+  arrangement?: "layered" | "stacked";
   className?: string;
 };
+
+function Plot({ content }: { content: ChartContent }) {
+  return (
+    <>
+      <Sheet draw={base} content={content} />
+      {(["system", "normal", "mismatch"] as const).map((id) => (
+        <Sheet key={id} name={`layer-${id}`} draw={layers[id]} content={content} />
+      ))}
+      <Sheet draw={measured} content={content} />
+      <Sheet name="layer-where" draw={layers.where} content={content} />
+    </>
+  );
+}
+
+function Graph({ content }: { content: ChartContent }) {
+  return (
+    <div className={styles.sheet}>
+      {drawings.map((l) => (
+        <PlantGraph key={l.narrow ? "narrow" : "wide"} content={content} layout={l} />
+      ))}
+    </div>
+  );
+}
 
 /**
  * Illustration of a pumping station over one day, in sheets the scene lays
  * down one by one: the level, the pump and outflow that move with it, the
- * expected range, the anomaly and where it is. Inside a CueSnapshot it
- * renders any step statically.
+ * expected range, the anomaly and where it is. Then the same station as the
+ * model reads it, as a graph. Inside a CueSnapshot it renders any step
+ * statically.
  */
-export function CoherenceChart({ content, className }: CoherenceChartProps) {
+export function CoherenceChart({
+  content,
+  arrangement = "layered",
+  className,
+}: CoherenceChartProps) {
   const ratios = {
     "--wide-ratio": `${drawings[0].width} / ${drawings[0].height}`,
     "--narrow-ratio": `${drawings[1].width} / ${drawings[1].height}`,
@@ -226,16 +261,51 @@ export function CoherenceChart({ content, className }: CoherenceChartProps) {
 
   return (
     <figure className={cx(styles.figure, className)}>
-      <div className={styles.frame}>
-        <div className={styles.sheets} style={ratios} role="img" aria-label={content.description}>
-          <Sheet draw={base} content={content} />
-          {(["system", "normal", "mismatch"] as const).map((id) => (
-            <Sheet key={id} name={`layer-${id}`} draw={layers[id]} content={content} />
-          ))}
-          <Sheet draw={measured} content={content} />
-          <Sheet name="layer-where" draw={layers.where} content={content} />
+      {arrangement === "layered" ? (
+        <div className={styles.frame}>
+          <div className={styles.sheets} style={ratios}>
+            <CueElement
+              name="plot"
+              className={styles.view}
+              role="img"
+              aria-label={content.description}
+            >
+              <Plot content={content} />
+            </CueElement>
+            <CueElement
+              name="graph"
+              className={styles.view}
+              role="img"
+              aria-label={content.graph.description}
+            >
+              <Graph content={content} />
+            </CueElement>
+          </div>
         </div>
-      </div>
+      ) : (
+        <>
+          <div className={styles.frame}>
+            <div
+              className={styles.sheets}
+              style={ratios}
+              role="img"
+              aria-label={content.description}
+            >
+              <Plot content={content} />
+            </div>
+          </div>
+          <div className={styles.frame}>
+            <div
+              className={styles.sheets}
+              style={ratios}
+              role="img"
+              aria-label={content.graph.description}
+            >
+              <Graph content={content} />
+            </div>
+          </div>
+        </>
+      )}
       <figcaption className={styles.caption}>
         <span className={styles.captionLabel}>{content.label}</span>
         <CueElement name="levels" className={styles.levels}>

@@ -73,8 +73,8 @@ Aprobadas para publicar. Donde choquen con lo anterior, mandan estas.
 | Quiénes somos | En revisión (2026-10-18) | `about` | Portada y tres capítulos; hechos nuevos pendientes de aprobación |
 | Equipo | En revisión (2026-10-19) | `team` | Sección propia: foto con nombre y cargo, perfil, papel en ATLAXIA, habilidades y LinkedIn. En la navegación desde el 2026-10-19. Texto de perfil y papel aprobado el 2026-10-19 |
 | Habilidades del equipo | Revisadas por el propietario (2026-10-19): «Ventas» para Juan Miguel y Jorge; el resto, como en el borrador | `team.members.*.skills` | Sacadas solo de lo que consta: el cargo («desarrollo de IA», «desarrollo full-stack»), «diseña la arquitectura del sistema», «impulsó la spin-off y le dio vida», «preparó el pitch final», «redacta la documentación», «lleva el marketing y los contactos». Sin fuente individual: «Investigación» y «Liderazgo» de Juan Miguel y «Ventas» (ejemplo del propietario). No hay fuente de herramientas concretas |
-| Qué hacemos | Aprobado (2026-10-18) | `capabilities` | Cinco pasos y gráfica; el paso 5 abre con «Un primer diagnóstico…» |
-| Qué estamos construyendo | Aprobado (2026-10-18) | `building` | Cuatro capas, El producto hoy, Disponible hoy, Integración |
+| Qué hacemos | Aprobado (2026-10-18); grafo del paso 5 en revisión (2026-11-30) | `capabilities` | Cinco pasos y gráfica; el paso 5 abre con «Un primer diagnóstico…». El grafo del paso 5 (`chart.graph`) está pendiente de aprobar: en el producto la vista «Grafo XAI» existe en el frontend pero hoy funciona con datos sintéticos (la inferencia da nivel por sensor, proceso y planta, no las aristas; la adyacencia aprendida aún no se exporta del modelo). |
+| Qué estamos construyendo | Aprobado (2026-10-18); texto de las capas reescrito por el propietario (2026-11-30) | `building` | Cuatro capas, El producto hoy, Disponible hoy, Integración |
 | Contacto | Sin cambios | `contact` | Solicitar demo y cinco intenciones por correo; sin formulario hasta tener los textos legales |
 
 "Miles de lecturas cada día" (Visión) es una afirmación genérica sobre cualquier planta, no una métrica de ATLAXIA.

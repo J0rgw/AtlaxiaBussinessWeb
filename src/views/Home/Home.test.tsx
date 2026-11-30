@@ -16,7 +16,15 @@ describe("Home", () => {
         .filter((a) => a.getAttribute("href")?.startsWith("#"));
       const targets = links.map((a) => a.getAttribute("href")!.slice(1));
 
-      expect(targets).toEqual(["vision", "capabilities", "building", "about", "team", "contact"]);
+      expect(targets).toEqual([
+        "vision",
+        "capabilities",
+        "building",
+        "integration",
+        "about",
+        "team",
+        "contact",
+      ]);
       for (const id of targets) expect(container.querySelector(`section#${id}`)).not.toBeNull();
       expect(within(nav).getByRole("link", { name: dict.nav.team })).toHaveAttribute(
         "href",

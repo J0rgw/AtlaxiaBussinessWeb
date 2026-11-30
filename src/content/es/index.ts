@@ -21,6 +21,7 @@ export const es = {
     vision: "Visión",
     capabilities: "Qué hacemos",
     building: "Qué estamos construyendo",
+    integration: "Integración",
     about: "Quiénes somos",
     team: "Equipo",
     contact: "Contacto",
@@ -307,97 +308,205 @@ export const es = {
       description:
         "Esquema de una estación de bombeo: depósito, bomba y conducción a la red. Sobre él se superponen cuatro láminas. Física: captación, bombeo y distribución, con seis instrumentos unidos al punto que miden. Red OT: PLC, RTU, SCADA, historizador y ATLAXIA, que recibe sus datos. Funcional: el recorrido del agua, de la entrada al depósito, la bomba, el caudalímetro y la válvula hasta la red. Influencias: el plano se tumba y, sobre él, una segunda lámina con un nodo por instrumento y las relaciones entre ellos, más gruesas cuanto más fuertes.",
     },
-    // Sales angle (owner, 2026-10-19): the identity is understanding how the plant behaves;
-    // catching things early is the proof, not the promise. Claims from the business repo's
-    // external kit and "35 · Producto"; the example is the one Qué hacemos draws.
-    product: {
-      eyebrow: "El producto hoy",
-      title: "No todos los problemas empiezan con una alarma.",
-      hook: "Muchos empiezan como cambios pequeños: señales que, por separado, parecen normales y que juntas cuentan otra historia.",
-      analogy: {
-        text: "Una planta funciona como una orquesta. Cada sistema escucha su instrumento.",
-        emphasis: "ATLAXIA escucha cómo suenan juntos.",
-      },
-      example: {
-        title: "Estación de bombeo",
-        note: "ejemplo ilustrativo",
-        scale: "Nivel de 0 a 5",
-        columns: { signal: "Señal", alarm: "Alarma", level: "ATLAXIA" },
-        rows: {
-          sensor: { name: "Nivel del depósito", kind: "sensor", alarm: "Dentro de límites" },
-          process: { name: "Bombeo", kind: "proceso", alarm: "Sin alarma" },
-          plant: { name: "Toda la planta", kind: "planta", alarm: "Sin alarma" },
+  },
+
+  // How ATLAXIA comes into a plant. The method has no name of its own; no dates or durations.
+  // TODO(owner): approve.
+  integration: {
+    eyebrow: "Integración",
+    title: "Cómo llega ATLAXIA a una planta",
+    intro: {
+      emphasis: "a una planta",
+      beats: [
+        {
+          text: "Primero se conecta a lo que ya tiene; después aprende de ello, con quienes operan la planta.",
         },
-        // {n} is replaced with the level
-        levelLabel: "Nivel {n} de 5",
-        caption: {
-          lead: "No ha saltado ninguna alarma.",
-          text: "El nivel del depósito sigue dentro de sus límites, pero no cuadra con la bomba ni con el caudal de salida.",
+      ],
+    },
+    loop: "Mejora cada semana",
+    // The scroll scene: the configurator (Atlaxia Ontology, the owner's name for
+    // Atlaxia/jsonFormatter, 2026-11-30), the OT network, the tuning and the weeks.
+    scene: {
+      label:
+        "Ilustración del método: el inventario de la planta en Atlaxia Ontology, la conexión a su red OT, el ajuste del modelo con los operadores y el reentreno semanal.",
+      ontology: {
+        app: "Atlaxia Ontology",
+        import: "Importar",
+        download: "Descargar",
+        docs: "Documentación",
+        checklist: "Checklist",
+        crumbs: ["Encuesta", "Estación de bombeo", "Bombeo"],
+        newSensor: "Sensor 4",
+        sensors: "Sensores",
+        add: "+ Agregar Sensor",
+        config: "Configuración del Sensor",
+        identification: "Identificación",
+        measurement: "Medición",
+        range: "Rango operativo",
+        tag: "Tag del sensor",
+        alias: "Alias del sensor",
+        unit: "Unidad de medida",
+        kind: "Tipo de variable",
+        kindValue: "Continua",
+        role: "Rol del instrumento",
+        roleValue: "Sensor",
+        min: "Valor mínimo",
+        max: "Valor máximo",
+        back: "Atrás",
+        save: "Guardar y Volver",
+        created: "Sensor creado",
+        downloaded: "Archivo JSON descargado",
+        rows: [
+          { tag: "LT-101", alias: "Nivel del depósito" },
+          { tag: "P-101", alias: "Bomba de impulsión" },
+          { tag: "FT-102", alias: "Caudal de salida" },
+        ],
+        typed: { tag: "PT-102", alias: "Presión de impulsión", unit: "bar", min: "0", max: "10" },
+        help: {
+          process: {
+            title: "Datos del Proceso",
+            items: [
+              { term: "Nombre:", text: "el que usan en planta" },
+              { term: "Descripción:", text: "función del proceso en una frase" },
+              { term: "Sensores:", text: "variables de esta etapa" },
+            ],
+            tip: "Recorra los procesos siguiendo el flujo del agua.",
+          },
+          sensor: {
+            title: "Datos del Sensor",
+            items: [
+              { term: "Tag SCADA:", text: "cópielo exacto de pantalla" },
+              { term: "Unidad:", text: "contexto del dato" },
+              { term: "Rango operativo:", text: "valores normales" },
+            ],
+            tip: "Pregunte también por actuadores y consignas, no solo sensores.",
+          },
         },
       },
-      does: {
-        text: "ATLAXIA aprende cómo se comporta su planta cuando todo va bien y detecta en tiempo real lo que se aparta de lo habitual, de un sensor a la planta completa.",
-        then: "Su equipo gana contexto para entender qué ocurre, investigar su origen y decidir a tiempo.",
+      network: {
+        file: "plant_survey.json",
+        field: "Sensores y actuadores",
+        controllers: "Controladores",
+        network: "Red OT",
+        scada: "SCADA",
+        computer: "Ordenador ATLAXIA",
+        inPlant: "En la planta",
+        permission: "Permisos de su responsable de OT",
+        listen: "Lee sin intervenir",
       },
-      trust: {
-        readOnly: {
+      training: {
+        signal: "PT-102, presión de impulsión",
+        normal: "Tramo de funcionamiento normal",
+        observed: "Lo observado",
+        expected: "Lo esperado",
+        review: "Revisado con los operadores",
+        normalLabel: "Normal",
+        anomalyLabel: "Anomalía",
+        history: "Histórico etiquetado",
+        historyNote: "Con él medimos cuánto acierta",
+      },
+      weekly: {
+        week: "Semana",
+        window: "Ventana programada",
+        retrain: "Reentreno con el funcionamiento reciente",
+        reviewed: "Revisado con los operadores",
+      },
+    },
+    steps: {
+      arrive: {
+        label: "Llegamos a la planta",
+        description:
+          "Partimos de su inventario: procesos, señales, el papel de cada una como sensor o actuador, y su tipo.",
+      },
+      connect: {
+        guarantee: {
           title: "Solo lectura",
           text: "No interviene en el control ni sustituye sus sistemas de supervisión.",
         },
-        local: {
-          title: "Sus datos se quedan en la planta",
-          text: "Funciona en un ordenador instalado allí. Un sistema por planta, sin nube en operación.",
-        },
-        learns: {
+        label: "Nos conectamos a su red OT",
+        description: "Con los permisos que acuerda su responsable de OT.",
+      },
+      adapt: {
+        guarantee: {
           title: "Aprende de su planta",
           text: "Se entrena con su histórico de funcionamiento normal. No necesita ejemplos de fallos.",
         },
+        label: "Ajustamos el modelo con los operadores",
+        description:
+          "Lo entrenamos con un tramo de funcionamiento normal y lo pulimos con ellos. De esta fase sale un histórico etiquetado de su planta, con el que medimos cuánto acierta.",
       },
-      close: "¿Gestiona infraestructuras del agua? Hablemos.",
-      trialCta: "Solicitar una prueba acotada",
-      demoCta: "Ver la demo",
-      // What the product does today, as "35 · Producto" lists it
-      specLabel: "Ficha técnica",
-      spec: [
-        "Telemetría en tiempo real, con su histórico",
-        "Nivel de anomalía de 0 a 5 por sensor, proceso y planta",
-        "Alarmas por umbral, con los límites que fija el operador",
-        "Alta de cada planta desde su inventario de procesos y señales",
-        "Entrenamiento con el histórico normal de cada planta",
-        "Usuarios con roles de administrador y técnico",
-      ],
+      run: {
+        guarantee: {
+          title: "Sus datos se quedan en la planta",
+          text: "Funciona en un ordenador instalado allí. Un sistema por planta, sin nube en operación.",
+        },
+        label: "En marcha",
+        description:
+          "Cada semana, en una ventana programada, el modelo se reentrena con el funcionamiento reciente, revisado con los operadores.",
+      },
     },
-    // How ATLAXIA comes into a plant. The method has no name of its own; no dates or durations.
+    // The way in, after the four steps: the brief's answer to "how much time does it save?"
+    // is a measurement, not a figure. The photo is decorative (Unsplash, Ivan Bandura).
+    cta: {
+      title: "¿Cuánto tiempo ahorra en su planta?",
+      body: "Lo medimos allí, con métricas pactadas antes de empezar.",
+      trial: "Solicitar una prueba acotada",
+      demo: "Ver la demo",
+    },
+    // How it connects and what each standard asks of ATLAXIA (owner, 2026-11-30). Source:
+    // Atlaxia/docs/compliance (informe regulatorio, 27 oct 2026, and hoja de ruta). Only the
+    // CRA binds ATLAXIA; NIS2 binds the operator, ENS only a public client's tender, and
+    // IEC 62443 and ISO/IEC 27001 are voluntary. Keeps the vetoes (DEC-022, DEC-142 V1) and the
+    // report's list: no "cumple", "alineado", "certificado", "ciberseguridad por diseño" or
+    // "Zero Trust". Since DEC-108 the product no longer listens to the network, so no "escucha".
     // TODO(owner): approve.
-    method: {
-      eyebrow: "Integración",
-      title: "Cómo llega ATLAXIA a una planta",
-      body: "Primero se conecta a lo que ya tiene; después aprende de ello, con quienes operan la planta.",
-      // The brief's answer to "how much time does it save?": no figures, a measurement.
-      measure:
-        "¿Cuánto tiempo ahorra en su planta? Lo medimos allí, con métricas pactadas antes de empezar.",
-      loop: "Mejora cada semana",
-      steps: {
-        arrive: {
-          label: "Llegamos a la planta",
-          description:
-            "Partimos de su inventario: procesos, señales, el papel de cada una como sensor o actuador, y su tipo.",
+    security: {
+      strip: "Marco normativo",
+      eyebrow: "Seguridad y normativa",
+      title: "Cómo entra en su red OT",
+      principles: [
+        {
+          title: "Con los permisos que usted decide",
+          text: "Nada se conecta a su red sin que lo acuerde su responsable de OT: usted decide qué datos se leen y desde dónde.",
         },
-        connect: {
-          label: "Nos conectamos a su red OT",
-          description: "Con los permisos que acuerda su responsable de OT.",
+        {
+          title: "Sin nube en operación",
+          text: "Funciona en un ordenador dentro de la planta. Internet solo se usa para instalarlo y para la asistencia remota.",
         },
-        adapt: {
-          label: "Ajustamos el modelo con los operadores",
-          description:
-            "Lo entrenamos con un tramo de funcionamiento normal y lo pulimos con ellos. De esta fase sale un histórico etiquetado de su planta, con el que medimos cuánto acierta.",
+        {
+          title: "Se retira sin parar nada",
+          text: "Si algo no va bien, se desconecta y la planta sigue funcionando igual: el control nunca ha dependido de ATLAXIA.",
         },
-        run: {
-          label: "En marcha",
-          description:
-            "Cada semana, en una ventana programada, el modelo se reentrena con el funcionamiento reciente, revisado con los operadores.",
+      ],
+      standardsLabel: "Qué pide cada norma",
+      standards: [
+        {
+          name: "CRA",
+          scope: "Nos obliga",
+          text: "Como fabricante: desarrollo seguro, gestión de vulnerabilidades y marcado CE antes de diciembre de 2027.",
         },
-      },
+        {
+          name: "NIS2",
+          scope: "Obliga a su entidad",
+          text: "Si su entidad está dentro de NIS2, debe revisar a sus proveedores, también cómo desarrollan su software. Le damos lo que necesite.",
+        },
+        {
+          name: "ENS",
+          scope: "Si su entidad es pública",
+          text: "Se exige en el pliego, y la categoría la fija usted.",
+        },
+        {
+          name: "IEC 62443",
+          scope: "Voluntaria",
+          text: "La referencia de seguridad en sistemas industriales, para el desarrollo del producto y sus componentes.",
+        },
+        {
+          name: "ISO/IEC 27001",
+          scope: "Voluntaria",
+          text: "Certifica cómo gestiona la seguridad una organización. La abordaremos cuando la pida un cliente.",
+        },
+      ],
+      note: "Ya hemos hecho una primera autoevaluación del producto frente al CRA, el ENS, ISO/IEC 27001 e IEC 62443. Todavía no tenemos ninguna certificación.",
     },
   },
 

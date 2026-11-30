@@ -15,6 +15,7 @@ import { layerOrder } from "./Building/layers";
 import { Contact } from "./Contact/Contact";
 import { Edge } from "./Edge/Edge";
 import { Hero } from "./Hero/Hero";
+import { Integration } from "./Integration/Integration";
 import { Team } from "./Team/Team";
 import { SectorsScene } from "./Vision/SectorsScene";
 import { Vision } from "./Vision/Vision";
@@ -400,50 +401,68 @@ describe("Building", () => {
     // A learned relation stays a lead, never a proven cause
     expect(cards[3]!.nextElementSibling).toHaveTextContent("no una causa probada");
   });
+});
 
-  it("tells the product by what the operator gains, proved with an example where no alarm went off", () => {
-    render(<Building content={content} />);
+describe("Integration", () => {
+  const content = dictionaries.es.integration;
 
-    const { product } = content;
-    const block = screen.getByRole("heading", { level: 3, name: product.title }).closest("div")!
-      .parentElement!.parentElement!;
-    expect(block).not.toHaveTextContent("SCADAXIA");
-    // The example: three rows, highest level first, none of them with an alarm
-    const table = within(block).getByRole("table");
-    const rows = within(table).getAllByRole("row").slice(1);
-    expect(rows.map((row) => within(row).getByRole("rowheader").textContent)).toEqual([
-      `${product.example.rows.sensor.name}LT-101, ${product.example.rows.sensor.kind}`,
-      `${product.example.rows.process.name}${product.example.rows.process.kind}`,
-      `${product.example.rows.plant.name}${product.example.rows.plant.kind}`,
-    ]);
-    expect(rows[0]).toHaveTextContent(product.example.rows.sensor.alarm);
-    expect(rows[0]).toHaveTextContent("Nivel 4 de 5");
-    expect(within(block).getByText(product.example.caption.lead)).toBeInTheDocument();
-    // Why trust it, and the way in: a scoped trial by email and the demo in a new tab
-    expect(within(block).getByText(product.trust.readOnly.title)).toBeInTheDocument();
-    const trial = within(block).getByRole("link", { name: product.trialCta });
-    expect(decodeURIComponent(trial.getAttribute("href")!)).toContain(product.trialCta);
-    const demo = within(block).getByRole("link", { name: product.demoCta });
-    expect(demo).toHaveAttribute("href", "https://demo.atlaxia.es");
-    expect(demo).toHaveAttribute("target", "_blank");
-    // The capabilities as the product lists them, folded
-    const spec = within(block).getByText(product.specLabel).closest("details")!;
-    expect(spec).not.toHaveAttribute("open");
-    expect(within(spec).getAllByRole("listitem")).toHaveLength(6);
+  it("is its own chapter, after the product, with the four steps told with the scroll and also without it", () => {
+    render(<Integration content={content} />);
+
+    const region = screen.getByRole("region", { name: content.title });
+    expect(region).toHaveAttribute("id", "integration");
+    // The pinned scene and its static version both list the four steps under the title
+    const lists = within(region).getAllByRole("list", { name: content.title });
+    expect(lists).toHaveLength(2);
+    for (const list of lists) {
+      const steps = within(list)
+        .getAllByRole("listitem")
+        .map((step) => step.textContent);
+      expect(steps).toHaveLength(4);
+      expect(steps[1]).toContain("Nos conectamos a su red OT");
+      expect(steps[3]).toContain(content.steps.run.description);
+      // Each guarantee where it belongs: read-only as it connects, learns from normal, data at the plant
+      expect(steps[0]).not.toContain(content.steps.connect.guarantee.title);
+      expect(steps[1]).toContain(content.steps.connect.guarantee.title);
+      expect(steps[2]).toContain(content.steps.adapt.guarantee.title);
+      expect(steps[3]).toContain(content.steps.run.guarantee.title);
+    }
+    // The drawings are one described image: Atlaxia Ontology, the network, training, the weeks
+    expect(within(region).getByRole("img", { name: content.scene.label })).toBeInTheDocument();
   });
 
-  it("ends with how it comes into a plant, the last steps looping back as it improves", () => {
-    const { container } = render(<Building content={content} />);
+  it("tells how it enters the OT network and what each standard asks of ATLAXIA, without claims", () => {
+    const { container } = render(<Integration content={content} />);
 
-    const steps = within(screen.getByRole("list", { name: "Cómo llega ATLAXIA a una planta" }))
-      .getAllByRole("listitem")
-      .map((step) => step.textContent);
-    expect(steps).toHaveLength(4);
-    expect(steps[1]).toContain("Nos conectamos a su red OT");
-    expect(steps[3]).toContain(content.method.steps.run.description);
-    expect(
-      Array.from(container.querySelectorAll("[data-loop]"), (el) => el.getAttribute("data-loop")),
-    ).toEqual(["", "start", "end"]);
+    const { security } = content;
+    const principles = screen.getAllByRole("heading", { level: 4 }).map((h) => h.textContent);
+    expect(principles).toEqual(expect.arrayContaining(security.principles.map((p) => p.title)));
+    // Each standard with whom it binds: only the CRA binds ATLAXIA
+    for (const standard of security.standards) {
+      const term = screen.getByText(standard.name, { selector: "dt", exact: false });
+      expect(term).toHaveTextContent(standard.scope);
+    }
+    const binding = security.standards.filter((s) => s.scope === "Nos obliga");
+    expect(binding.map((s) => s.name)).toEqual(["CRA"]);
+    expect(screen.getByText(security.note)).toBeInTheDocument();
+    // The business vetoes (DEC-022, DEC-142 V1) and the regulatory report's list of what not
+    // to claim; since DEC-108 the product no longer listens to the network
+    const text = container.textContent!;
+    expect(text).not.toMatch(/zero trust|cumple|alinead|certificad[oa]s?\b|por diseño|escucha/i);
+  });
+
+  it("closes on how the value is measured and the way in: a scoped trial and the demo", () => {
+    render(<Integration content={content} />);
+
+    expect(screen.getByRole("heading", { level: 3, name: content.cta.title })).toBeInTheDocument();
+    expect(screen.getByText(content.cta.body)).toBeInTheDocument();
+    const trial = screen.getByRole("link", { name: content.cta.trial });
+    expect(decodeURIComponent(trial.getAttribute("href")!)).toContain(content.cta.trial);
+    const demo = screen.getByRole("link", { name: content.cta.demo });
+    expect(demo).toHaveAttribute("href", "https://demo.atlaxia.es");
+    expect(demo).toHaveAttribute("target", "_blank");
+    // No spec sheet any more (owner, 2026-11-30)
+    expect(screen.queryByRole("group")).toBeNull();
   });
 });
 

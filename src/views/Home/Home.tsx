@@ -11,6 +11,7 @@ import { Capabilities } from "@/sections/Capabilities/Capabilities";
 import { Contact } from "@/sections/Contact/Contact";
 import { Edge } from "@/sections/Edge/Edge";
 import { Hero } from "@/sections/Hero/Hero";
+import { Integration } from "@/sections/Integration/Integration";
 import { Team } from "@/sections/Team/Team";
 import { Vision } from "@/sections/Vision/Vision";
 import { PendingTag } from "@/shell/PendingTag";
@@ -40,6 +41,8 @@ export function Home({ locale }: HomeProps) {
               return <Capabilities key={id} content={dict.capabilities} />;
             case "building":
               return <Building key={id} content={dict.building} />;
+            case "integration":
+              return <Integration key={id} content={dict.integration} />;
             case "about":
               return <About key={id} content={dict.about} />;
             case "team":

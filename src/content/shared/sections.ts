@@ -7,6 +7,7 @@ export const navSectionIds = [
   "vision",
   "capabilities",
   "building",
+  "integration",
   "about",
   "team",
   "contact",

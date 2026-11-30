@@ -431,19 +431,34 @@ describe("Integration", () => {
     expect(within(region).getByRole("img", { name: content.scene.label })).toBeInTheDocument();
   });
 
-  it("closes on how the value is measured and the way in: a scoped trial, the demo and the spec sheet", () => {
+  it("tells how it enters the OT network and names the standards only as goals", () => {
+    const { container } = render(<Integration content={content} />);
+
+    const { security } = content;
+    const principles = screen.getAllByRole("heading", { level: 4 }).map((h) => h.textContent);
+    expect(principles).toEqual(expect.arrayContaining(security.principles.map((p) => p.title)));
+    // Each standard with what it means for the plant, and the note that none is obtained yet
+    for (const standard of security.standards) {
+      expect(screen.getByText(standard.name, { selector: "dt" })).toBeInTheDocument();
+    }
+    expect(screen.getByText(security.note)).toBeInTheDocument();
+    // The business vetoes (DEC-022, DEC-142 V1): no compliance or Zero Trust claims
+    const text = container.textContent!;
+    expect(text).not.toMatch(/zero trust|cumple|certificad[oa]s?\b/i);
+  });
+
+  it("closes on how the value is measured and the way in: a scoped trial and the demo", () => {
     render(<Integration content={content} />);
 
-    expect(screen.getByText(content.measure)).toBeInTheDocument();
-    const trial = screen.getByRole("link", { name: content.trialCta });
-    expect(decodeURIComponent(trial.getAttribute("href")!)).toContain(content.trialCta);
-    const demo = screen.getByRole("link", { name: content.demoCta });
+    expect(screen.getByRole("heading", { level: 3, name: content.cta.title })).toBeInTheDocument();
+    expect(screen.getByText(content.cta.body)).toBeInTheDocument();
+    const trial = screen.getByRole("link", { name: content.cta.trial });
+    expect(decodeURIComponent(trial.getAttribute("href")!)).toContain(content.cta.trial);
+    const demo = screen.getByRole("link", { name: content.cta.demo });
     expect(demo).toHaveAttribute("href", "https://demo.atlaxia.es");
     expect(demo).toHaveAttribute("target", "_blank");
-    // What the product does today, folded
-    const spec = screen.getByText(content.specLabel).closest("details")!;
-    expect(spec).not.toHaveAttribute("open");
-    expect(within(spec).getAllByRole("listitem")).toHaveLength(6);
+    // No spec sheet any more (owner, 2026-11-30)
+    expect(screen.queryByRole("group")).toBeNull();
   });
 });
 

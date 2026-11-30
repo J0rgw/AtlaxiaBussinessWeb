@@ -1,4 +1,5 @@
 .section {
+  --strip-height: 3.5rem;
   padding-block: var(--space-section);
   /* Clear the fixed logo strip on top and, on narrow screens, the floating bar at the bottom */
   --stage-top: calc(var(--frame-inset) + var(--frame-bar) + var(--space-4));
@@ -8,7 +9,7 @@
 @media (min-width: 60rem) {
   .section {
     --stage-top: calc(var(--frame-inset) + var(--frame-bar) + var(--space-6));
-    --stage-bottom: var(--space-8);
+    --stage-bottom: calc(var(--space-8) + var(--strip-height));
   }
 }
 
@@ -199,89 +200,278 @@
   }
 }
 
-/* ---------- The chapter's close: how the value is measured, and the way in ---------- */
+/* ---------- The strip at the foot of the stage: the compliance goals, under every step ---------- */
 
-.closing {
-  display: grid;
-  gap: var(--space-6);
-  padding-block: var(--space-10) var(--space-6);
+.strip {
+  display: none;
 }
 
-.close {
+@media (min-width: 60rem) {
+  .strip {
+    position: absolute;
+    inset: auto 0 0;
+    display: block;
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+.stripInner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-height: var(--strip-height);
+}
+
+.stripLabel,
+.stripList {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.stripLabel {
+  color: var(--color-text-muted);
+}
+
+.stripList {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-5) var(--space-8);
-  padding-top: var(--space-8);
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-secondary);
+}
+
+.stripList li {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+}
+
+/* ---------- Security by design: three principles and the standards ---------- */
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+}
+
+.security {
+  display: grid;
+  gap: var(--space-10);
+  padding-top: var(--space-section-compact);
+}
+
+.securityHead {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.securityTitle {
+  max-width: 22ch;
+  font-size: var(--text-heading);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.principle {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
   border-top: 1px solid var(--color-border);
 }
 
-.closeText {
-  max-width: 34ch;
+.principleNumber {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--color-accent-text);
+}
+
+.principleTitle {
   font-size: var(--text-title);
   font-weight: var(--weight-medium);
   line-height: var(--leading-snug);
-  letter-spacing: -0.01em;
+}
+
+.principleText {
+  max-width: 40ch;
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.standards {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-raised);
+}
+
+.standardsLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.standardsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-6);
+  margin: 0;
+}
+
+.standard {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.standardName {
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+.standardText {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-text-muted);
+}
+
+.standardsNote {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- The way in: as large as a chapter, the plant fused into the page ---------- */
+
+.cta {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: min(92svh, 56rem);
+  margin-top: var(--space-section-compact);
+  margin-bottom: calc(-1 * var(--space-section));
+  padding-block: var(--space-section) calc(var(--space-section) + var(--space-8));
+  overflow: hidden;
+}
+
+/* The photo, grey and dimmed, fading into the page at its top and bottom */
+.ctaImage {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+}
+
+.ctaImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
+  opacity: 0.55;
+}
+
+/* The accent laid over it, and a shade under the text so it reads */
+.cta::before,
+.cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cta::before {
+  z-index: -1;
+  background: var(--color-accent);
+  mix-blend-mode: color;
+  opacity: 0.45;
+}
+
+.cta::after {
+  z-index: -1;
+  background:
+    linear-gradient(to top, var(--color-bg) 0%, transparent 55%),
+    linear-gradient(
+      to right,
+      var(--color-bg) 0%,
+      color-mix(in srgb, var(--color-bg) 65%, transparent) 45%,
+      transparent 80%
+    );
+}
+
+.ctaInner {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-6);
+}
+
+.ctaTitle {
+  max-width: 14ch;
+  font-size: var(--text-display);
+  font-weight: var(--weight-semibold);
+  line-height: 1.02;
+  letter-spacing: var(--tracking-heading);
   text-wrap: balance;
+}
+
+.ctaBody {
+  max-width: 34ch;
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
 }
 
 .ctas {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3) var(--space-4);
+  margin-top: var(--space-2);
 }
 
-/* What the product does today, as "35 · Producto" lists it: a row that opens */
-.spec {
-  border-block: 1px solid var(--color-border);
+/* The photo settles as the block comes into view (reveal); never with reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ctaImage img {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+  }
 }
 
-.spec summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  min-height: 3.5rem;
-  font-size: var(--text-base);
-  font-weight: var(--weight-medium);
-  cursor: pointer;
-  list-style: none;
-}
-
-.spec summary::-webkit-details-marker {
-  display: none;
-}
-
-/* A plus that turns into a minus when open */
-.spec summary::after {
-  content: "+";
-  font-family: var(--font-mono);
-  font-size: var(--text-lead);
-  color: var(--color-accent-text);
-}
-
-.spec[open] summary::after {
-  content: "\2212";
-}
-
-.spec summary:hover {
-  color: var(--color-accent-text);
-}
-
-.spec ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: 0 var(--space-8);
-  margin: 0 0 var(--space-4);
-  padding: 0;
-  list-style: none;
-}
-
-.spec li {
-  padding-block: var(--space-3);
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-text-secondary);
+@keyframes settle {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 
 /* ---------- Static version: each step with its finished drawing ---------- */

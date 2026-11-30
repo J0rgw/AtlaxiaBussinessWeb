@@ -17,6 +17,7 @@ import { chapterNumber } from "@/content/shared/sections";
 import type { Engine } from "@/lib/choreography/engines/types";
 import { cx } from "@/lib/cx";
 import { mailto } from "@/lib/mailto";
+import { withBasePath } from "@/lib/paths";
 import { SCENE_LENGTH, buildCues, settled, stepOrder, type StepId } from "./cues";
 import type { Design } from "./geometry";
 import { OntologyWindow } from "./Ontology";
@@ -117,10 +118,12 @@ export type IntegrationProps = {
  * downloads the plant's inventory. That file goes to the ATLAXIA computer at
  * the plant, which listens to the OT network once its manager allows it (2);
  * the same sensor's signal is then tuned with the operators (3) and retrained
- * every week (4). Each step carries the guarantee that belongs to it. The
- * chapter closes on how the value is measured and the way in: a scoped trial,
- * the demo and the spec sheet. The drawings are decorative: the steps carry
- * the text, and the scene has a description.
+ * every week (4). Each step carries the guarantee that belongs to it, and a
+ * strip at the foot of the stage keeps the compliance goals in view. After the
+ * scene, how it enters the OT network and the standards behind it; then the
+ * way in, large: how the value is measured, a scoped trial and the demo. The
+ * drawings are decorative: the steps carry the text, and the scene has a
+ * description.
  */
 export function Integration({ content, engine }: IntegrationProps) {
   const cues = useMemo(
@@ -181,24 +184,98 @@ export function Integration({ content, engine }: IntegrationProps) {
             ))}
           </div>
         </Container>
+        {/* The same frame under every step: the standards the work aims at, told below */}
+        <div className={styles.strip} aria-hidden="true">
+          <Container className={styles.stripInner}>
+            <span className={styles.stripLabel}>{content.security.strip}</span>
+            <ul role="list" className={styles.stripList}>
+              {content.security.standards.map((standard) => (
+                <li key={standard.name}>{standard.name}</li>
+              ))}
+            </ul>
+          </Container>
+        </div>
       </ChoreographedScene>
 
       <Container>
-        <Closing content={content} />
+        <Security content={content.security} />
       </Container>
+      <Cta content={content.cta} />
     </Section>
   );
 }
 
-/** How the value is shown, the way in and what the product does today. */
-function Closing({ content }: { content: IntegrationContent }) {
+/**
+ * How it enters the OT network, in three principles drawn from the product,
+ * and the standards that set the course: goals, none obtained yet.
+ */
+function Security({ content }: { content: IntegrationContent["security"] }) {
   return (
-    <div className={styles.closing}>
-      <div className={styles.close}>
-        <p className={styles.closeText}>{content.measure}</p>
+    <div className={styles.security}>
+      <div className={styles.securityHead}>
+        <p className={styles.eyebrow}>{content.eyebrow}</p>
+        <h3 className={styles.securityTitle}>{content.title}</h3>
+      </div>
+      <ol role="list" className={styles.principles}>
+        {content.principles.map((principle, i) => (
+          <li key={principle.title} className={styles.principle}>
+            <span className={styles.principleNumber} aria-hidden="true">
+              {number(i)}
+            </span>
+            <h4 className={styles.principleTitle}>{principle.title}</h4>
+            <p className={styles.principleText}>{principle.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div className={styles.standards}>
+        <h4 className={styles.standardsLabel}>{content.standardsLabel}</h4>
+        <dl className={styles.standardsList}>
+          {content.standards.map((standard) => (
+            <div key={standard.name} className={styles.standard}>
+              <dt className={styles.standardName}>{standard.name}</dt>
+              <dd className={styles.standardText}>{standard.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className={styles.standardsNote}>{content.note}</p>
+      </div>
+    </div>
+  );
+}
+
+const plant = (name: string) => withBasePath(`/media/integration/${name}`);
+
+/**
+ * The way in, as large as a chapter of its own: a water treatment plant seen
+ * from above, the circles of its tanks read like a plan, fused into the page
+ * behind the question the trial answers.
+ */
+function Cta({ content }: { content: IntegrationContent["cta"] }) {
+  return (
+    <div className={styles.cta}>
+      <picture className={styles.ctaImage}>
+        <source
+          type="image/avif"
+          srcSet={`${plant("plant-960.avif")} 960w, ${plant("plant-1920.avif")} 1920w`}
+          sizes="100vw"
+        />
+        <img
+          src={plant("plant-1920.webp")}
+          srcSet={`${plant("plant-960.webp")} 960w, ${plant("plant-1920.webp")} 1920w`}
+          sizes="100vw"
+          alt=""
+          width={1920}
+          height={1439}
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+      <Container className={styles.ctaInner}>
+        <h3 className={styles.ctaTitle}>{content.title}</h3>
+        <p className={styles.ctaBody}>{content.body}</p>
         <div className={styles.ctas}>
-          <Button href={mailto(content.trialCta)} endIcon={<ArrowRight />}>
-            {content.trialCta}
+          <Button href={mailto(content.trial)} endIcon={<ArrowRight />}>
+            {content.trial}
           </Button>
           <Button
             href={company.demoUrl}
@@ -207,18 +284,10 @@ function Closing({ content }: { content: IntegrationContent }) {
             variant="secondary"
             endIcon={<ArrowUpRight />}
           >
-            {content.demoCta}
+            {content.demo}
           </Button>
         </div>
-      </div>
-      <details className={styles.spec}>
-        <summary>{content.specLabel}</summary>
-        <ul role="list">
-          {content.spec.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </details>
+      </Container>
     </div>
   );
 }

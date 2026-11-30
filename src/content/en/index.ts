@@ -309,8 +309,6 @@ export const en = {
         },
       ],
     },
-    measure:
-      "How much time does it save at your plant? We measure it there, with metrics agreed before we start.",
     loop: "Improves every week",
     scene: {
       label:
@@ -431,17 +429,55 @@ export const en = {
           "Every week, in a scheduled window, the model is retrained on recent operation, reviewed with the operators.",
       },
     },
-    trialCta: "Request a scoped trial",
-    demoCta: "See the demo",
-    specLabel: "Spec sheet",
-    spec: [
-      "Real-time telemetry, with its history",
-      "Anomaly level from 0 to 5 per sensor, process and plant",
-      "Threshold alarms, with limits set by the operator",
-      "Each plant set up from its inventory of processes and signals",
-      "Training on each plant's normal history",
-      "Users with administrator and technician roles",
-    ],
+    cta: {
+      title: "How much time does it save at your plant?",
+      body: "We measure it there, with metrics agreed before we start.",
+      trial: "Request a scoped trial",
+      demo: "See the demo",
+    },
+    security: {
+      strip: "Compliance goals",
+      eyebrow: "Security by design",
+      title: "It enters your OT network exposing as little as possible",
+      principles: [
+        {
+          title: "No connection is trusted by default",
+          text: "Each ATLAXIA service has its own identity and only the permissions it needs. Nothing connects unless your OT manager agrees to it.",
+        },
+        {
+          title: "A single listening point",
+          text: "It listens to the network at one point, the one your OT manager agrees to, without opening new ways into the control system.",
+        },
+        {
+          title: "It can be removed without stopping anything",
+          text: "If something goes wrong, it is disconnected from the network and the plant keeps running as before: control never depended on ATLAXIA.",
+        },
+      ],
+      standardsLabel: "The regulations that set our course",
+      standards: [
+        {
+          name: "CRA",
+          text: "The EU Cyber Resilience Act. It binds us as a manufacturer: secure development, vulnerability handling and CE marking before December 2027.",
+        },
+        {
+          name: "NIS2",
+          text: "As a water operator, your plant must secure its supply chain. We prepare what it will ask of its suppliers.",
+        },
+        {
+          name: "IEC 62443",
+          text: "The security reference for industrial systems: how we develop the product and how it connects to your network.",
+        },
+        {
+          name: "ENS",
+          text: "Spain's National Security Framework, mandatory if your organisation is public.",
+        },
+        {
+          name: "ISO/IEC 27001",
+          text: "Information security management across the company.",
+        },
+      ],
+      note: "These are goals: we do not hold any certification yet.",
+    },
   },
 
   about: {

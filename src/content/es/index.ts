@@ -323,9 +323,6 @@ export const es = {
         },
       ],
     },
-    // The brief's answer to "how much time does it save?": no figures, a measurement.
-    measure:
-      "¿Cuánto tiempo ahorra en su planta? Lo medimos allí, con métricas pactadas antes de empezar.",
     loop: "Mejora cada semana",
     // The scroll scene: the configurator (Atlaxia Ontology, the owner's name for
     // Atlaxia/jsonFormatter, 2026-11-30), the OT network, the tuning and the weeks.
@@ -448,17 +445,61 @@ export const es = {
           "Cada semana, en una ventana programada, el modelo se reentrena con el funcionamiento reciente, revisado con los operadores.",
       },
     },
-    trialCta: "Solicitar una prueba acotada",
-    demoCta: "Ver la demo",
-    specLabel: "Ficha técnica",
-    spec: [
-      "Telemetría en tiempo real, con su histórico",
-      "Nivel de anomalía de 0 a 5 por sensor, proceso y planta",
-      "Alarmas por umbral, con los límites que fija el operador",
-      "Alta de cada planta desde su inventario de procesos y señales",
-      "Entrenamiento con el histórico normal de cada planta",
-      "Usuarios con roles de administrador y técnico",
-    ],
+    // The way in, after the four steps: the brief's answer to "how much time does it save?"
+    // is a measurement, not a figure. The photo is decorative (Unsplash, Ivan Bandura).
+    cta: {
+      title: "¿Cuánto tiempo ahorra en su planta?",
+      body: "Lo medimos allí, con métricas pactadas antes de empezar.",
+      trial: "Solicitar una prueba acotada",
+      demo: "Ver la demo",
+    },
+    // Security by design (owner, 2026-11-30). Keeps the business vetoes (DEC-022, DEC-142 V1):
+    // no "Zero Trust", no "cumple", no "certificado"; the standards only as goals, none obtained.
+    // Facts from the product: one identity per link (decision 0064), it never acts on the
+    // process (0050). TODO(owner): approve.
+    security: {
+      strip: "Objetivos de cumplimiento",
+      eyebrow: "Seguridad desde el diseño",
+      title: "Entra en su red OT exponiendo lo mínimo",
+      principles: [
+        {
+          title: "Ninguna conexión se da por fiable",
+          text: "Cada servicio de ATLAXIA tiene su propia identidad y solo los permisos que necesita. Nada se conecta sin que lo acuerde su responsable de OT.",
+        },
+        {
+          title: "Un único punto de escucha",
+          text: "Escucha la red por un solo punto, el que acuerda su responsable de OT, sin abrir accesos nuevos hacia el control.",
+        },
+        {
+          title: "Se retira sin parar nada",
+          text: "Si algo no va bien, se desconecta de la red y la planta sigue funcionando igual: el control nunca ha dependido de ATLAXIA.",
+        },
+      ],
+      standardsLabel: "La normativa que nos marca el camino",
+      standards: [
+        {
+          name: "CRA",
+          text: "Reglamento europeo de ciberresiliencia. Nos obliga como fabricante: desarrollo seguro, gestión de vulnerabilidades y marcado CE antes de diciembre de 2027.",
+        },
+        {
+          name: "NIS2",
+          text: "Su planta, como operador del agua, debe asegurar su cadena de suministro. Preparamos lo que pedirá a sus proveedores.",
+        },
+        {
+          name: "IEC 62443",
+          text: "La referencia de seguridad en sistemas industriales: cómo desarrollamos el producto y cómo se conecta a su red.",
+        },
+        {
+          name: "ENS",
+          text: "Esquema Nacional de Seguridad, obligatorio si su entidad es pública.",
+        },
+        {
+          name: "ISO/IEC 27001",
+          text: "Gestión de la seguridad de la información en la empresa.",
+        },
+      ],
+      note: "Son objetivos: todavía no tenemos ninguna certificación.",
+    },
   },
 
   about: {

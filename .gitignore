@@ -21,3 +21,12 @@ scripts/anatomy/preview/
 
 # Responsive QA output (scripts/qa/responsive-audit.mjs), local only
 scripts/qa/out/
+
+# Private keys and certificates must never enter this public repository
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*-deploy-key
+*-deploy-key.pub

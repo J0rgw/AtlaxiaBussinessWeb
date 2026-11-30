@@ -337,12 +337,6 @@
   border-bottom: 1px solid var(--color-border);
 }
 
-.spec p {
-  margin-top: var(--space-3);
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
-
 /* Method: the steps run across the width, after the product */
 .method {
   display: grid;

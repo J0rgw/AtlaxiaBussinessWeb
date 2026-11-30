@@ -426,11 +426,10 @@ describe("Building", () => {
     const demo = within(block).getByRole("link", { name: product.demoCta });
     expect(demo).toHaveAttribute("href", "https://demo.atlaxia.es");
     expect(demo).toHaveAttribute("target", "_blank");
-    // The capabilities as the product lists them, folded, with the demo data named
+    // The capabilities as the product lists them, folded
     const spec = within(block).getByText(product.specLabel).closest("details")!;
     expect(spec).not.toHaveAttribute("open");
     expect(within(spec).getAllByRole("listitem")).toHaveLength(6);
-    expect(spec).toHaveTextContent("SWaT y WADI");
   });
 
   it("ends with how it comes into a plant, the last steps looping back as it improves", () => {
@@ -577,7 +576,7 @@ describe("Edge", () => {
     const { container } = render(<Edge content={dictionaries.es.edge} />);
 
     const region = screen.getByRole("region", {
-      name: "Todo el software funciona en un equipo instalado en la planta.",
+      name: "Todo el software funciona en un ordenador instalado en la planta.",
     });
     expect(within(region).getAllByRole("heading")).toHaveLength(1);
     expect(within(region).getByRole("img")).toHaveAccessibleName(dictionaries.es.edge.alt);
@@ -595,9 +594,9 @@ describe("Contact", () => {
       "data-surface",
       "dark",
     );
-    expect(screen.getByRole("link", { name: "Solicitar demo" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Solicitar una prueba acotada" })).toHaveAttribute(
       "href",
-      `mailto:hola@atlaxia.es?subject=${encodeURIComponent("ATLAXIA: Solicitar demo")}`,
+      `mailto:hola@atlaxia.es?subject=${encodeURIComponent("ATLAXIA: Solicitar una prueba acotada")}`,
     );
 
     const intents = screen.getByRole("list");

@@ -5,7 +5,7 @@ export const en = {
   meta: {
     title: "ATLAXIA | Industrial intelligence for critical infrastructure",
     description:
-      "Industrial intelligence for critical water infrastructure. It detects and diagnoses anomalies in less time, and the data stays at the plant.",
+      "Industrial intelligence for critical water infrastructure. It detects anomalies in water plants and points to where they are. The data never leaves the plant.",
   },
 
   a11y: {
@@ -38,10 +38,10 @@ export const en = {
 
   // TODO(owner): approve the English headline and lede.
   edge: {
-    lines: ["All the software", "runs on a unit", "installed at the plant."],
+    lines: ["All the software", "runs on a computer", "installed at the plant."],
     split: 2,
     lede: "The data does not leave the plant. Each plant has its own model, trained on its own data, and it does not depend on the cloud to run.",
-    alt: "ATLAXIA unit: a black mini PC with a finned heat sink and the ATLAXIA symbol on the lid.",
+    alt: "ATLAXIA computer: a black mini PC with a finned heat sink and the ATLAXIA symbol on the lid.",
   },
 
   vision: {
@@ -52,7 +52,7 @@ export const en = {
         perte: {
           figure: "60%",
           statement:
-            "of Spain's population is already within the scope of the plan that digitizes the water cycle (PERTE).",
+            "of Spain's population is already within the scope of the plan that digitises the water cycle (PERTE).",
           source: "iAgua, 13 May 2026",
           href: "https://www.iagua.es/noticias/redaccion-iagua/perte-digitaliza-agua-6-cada-10-espanoles",
         },
@@ -329,7 +329,7 @@ export const en = {
         },
         local: {
           title: "Your data stays at the plant",
-          text: "It runs on a machine installed there. One system per plant, no cloud in operation.",
+          text: "It runs on a computer installed there. One system per plant, no cloud in operation.",
         },
         learns: {
           title: "Learns from your plant",
@@ -348,7 +348,6 @@ export const en = {
         "Training on each plant's normal history",
         "Users with administrator and technician roles",
       ],
-      demoNote: "The demo uses the public SWaT and WADI testbeds.",
     },
     // TODO(owner): approve.
     method: {
@@ -376,7 +375,7 @@ export const en = {
         run: {
           label: "Up and running",
           description:
-            "Every week, in a scheduled window, the model is retrained with what the operators tell it.",
+            "Every week, in a scheduled window, the model is retrained on recent operation, reviewed with the operators.",
         },
       },
     },
@@ -437,15 +436,15 @@ export const en = {
             text: "TRUEDATA was born to protect the data, with the cybersecurity of the control network at its core. While building the platform we saw a wider reach: the model of equipment, connections and processes could explain the whole plant, not just its network.",
           },
           {
-            lead: "ATLAXIA is its commercialization stage.",
-            text: "What worked in TRUEDATA becomes a product: it runs on a unit at each plant, learns from the plant's own data and works alongside the systems already there. The data never leaves the plant.",
+            lead: "ATLAXIA is its commercialisation stage.",
+            text: "What worked in TRUEDATA becomes a product: it runs on a computer at each plant, learns from the plant's own data and works alongside the systems already there. The data never leaves the plant.",
           },
           {
             lead: "We build it with the people who run the plants.",
             text: "Every integration is tuned with the plant's operators. We are looking for water plants to build it with, starting with a scoped trial.",
           },
         ],
-        record: ["Current stage", "Commercialization", "Scoped trials open to water plants"],
+        record: ["Current stage", "Commercialisation", "Scoped trials open to water plants"],
       },
     },
   },
@@ -491,7 +490,7 @@ export const en = {
         role: "CMO and full-stack development",
         profile: "Computer Engineering student.",
         atlaxia:
-          "Builds the platform and manages marketing, sales strategy and client relationships.",
+          "Builds the platform and looks after marketing, sales strategy and business contacts.",
         skills: {
           technical: ["Full-stack development", "UI/UX design", "CRM and automation"],
           social: ["Marketing", "Sales", "Outreach"],
@@ -503,7 +502,7 @@ export const en = {
   contact: {
     title: "Let's talk",
     lead: "Whether you run a plant, do research, work with industry or want to see the product running.",
-    primaryCta: "Request a demo",
+    primaryCta: "Request a scoped trial",
     intentsLabel: "Or write to us about",
     intents: {
       collaboration: "Collaboration",

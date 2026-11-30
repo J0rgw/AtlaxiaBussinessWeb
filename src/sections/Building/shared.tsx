@@ -120,7 +120,6 @@ export function ProductToday({ content }: { content: BuildingContent }) {
             <li key={item}>{item}</li>
           ))}
         </ul>
-        <p>{product.demoNote}</p>
       </details>
     </div>
   );

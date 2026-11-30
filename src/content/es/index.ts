@@ -8,7 +8,7 @@ export const es = {
   meta: {
     title: "ATLAXIA | Inteligencia industrial para infraestructuras críticas",
     description:
-      "Inteligencia industrial para infraestructuras críticas del agua. Detecta y diagnostica anomalías en menos tiempo, y los datos no salen de la planta.",
+      "Inteligencia industrial para infraestructuras críticas del agua. Detecta anomalías en plantas de agua y señala dónde están. Los datos no salen de la planta.",
   },
 
   a11y: {
@@ -42,12 +42,12 @@ export const es = {
 
   // Block right after the hero: the unit at the center of the headline.
   edge: {
-    lines: ["Todo el software", "funciona en un equipo", "instalado en la planta."],
+    lines: ["Todo el software", "funciona en un ordenador", "instalado en la planta."],
     // Lines above the unit; the rest go below it.
     split: 2,
     // TODO(owner): approve the lede.
     lede: "Los datos no salen de la planta. Cada planta tiene su propio modelo, entrenado con sus datos, y no depende de la nube para funcionar.",
-    alt: "Equipo de ATLAXIA: un miniPC negro con disipador de aletas y el símbolo de ATLAXIA en la tapa.",
+    alt: "Ordenador de ATLAXIA: un miniPC negro con disipador de aletas y el símbolo de ATLAXIA en la tapa.",
   },
 
   vision: {
@@ -59,7 +59,7 @@ export const es = {
         perte: {
           figure: "60 %",
           statement:
-            "de la población está ya en el alcance del PERTE que digitaliza el ciclo del agua.",
+            "de la población ya está dentro del alcance del PERTE que digitaliza el ciclo del agua.",
           source: "iAgua, 13 may 2026",
           href: "https://www.iagua.es/noticias/redaccion-iagua/perte-digitaliza-agua-6-cada-10-espanoles",
         },
@@ -79,6 +79,7 @@ export const es = {
       },
     },
     // Water case ("Dónde empezamos") and direction ("Hacia dónde vamos"), storyboard v3.
+    // Not on the home today: only Storybook renders them.
     waterCase: {
       title: "Dónde empezamos",
       place: "Estación de bombeo de agua",
@@ -345,7 +346,7 @@ export const es = {
         },
         local: {
           title: "Sus datos se quedan en la planta",
-          text: "Funciona en un equipo instalado allí. Un sistema por planta, sin nube en operación.",
+          text: "Funciona en un ordenador instalado allí. Un sistema por planta, sin nube en operación.",
         },
         learns: {
           title: "Aprende de su planta",
@@ -365,7 +366,6 @@ export const es = {
         "Entrenamiento con el histórico normal de cada planta",
         "Usuarios con roles de administrador y técnico",
       ],
-      demoNote: "La demo usa los bancos de pruebas públicos SWaT y WADI.",
     },
     // How ATLAXIA comes into a plant. The method has no name of its own; no dates or durations.
     // TODO(owner): approve.
@@ -395,7 +395,7 @@ export const es = {
         run: {
           label: "En marcha",
           description:
-            "Cada semana, en una ventana programada, el modelo se reentrena con lo que le indican los operadores.",
+            "Cada semana, en una ventana programada, el modelo se reentrena con el funcionamiento reciente, revisado con los operadores.",
         },
       },
     },
@@ -460,7 +460,7 @@ export const es = {
           },
           {
             lead: "ATLAXIA es su fase de comercialización.",
-            text: "Lo que funcionó en TRUEDATA se convierte en un producto: se instala en un equipo en cada planta, aprende de sus propios datos y trabaja junto a los sistemas que ya tiene. Los datos no salen de la planta.",
+            text: "Lo que funcionó en TRUEDATA se convierte en un producto: se instala en un ordenador en cada planta, aprende de sus propios datos y trabaja junto a los sistemas que ya tiene. Los datos no salen de la planta.",
           },
           {
             lead: "Lo construimos con quien opera las plantas.",
@@ -522,7 +522,7 @@ export const es = {
         role: "CMO y desarrollo full-stack",
         profile: "Estudiante de Ingeniería Informática.",
         atlaxia:
-          "Desarrolla la plataforma y gestiona el marketing, la estrategia comercial y las relaciones con clientes.",
+          "Desarrolla la plataforma y lleva el marketing, la estrategia comercial y los contactos.",
         skills: {
           technical: ["Desarrollo full-stack", "Diseño UI/UX", "CRM y automatización"],
           social: ["Marketing", "Ventas", "Gestión de contactos"],
@@ -533,13 +533,13 @@ export const es = {
 
   contact: {
     title: "Hablemos",
-    lead: "Tanto si operas una planta como si investigas, colaboras con la industria o quieres ver el producto en marcha.",
-    primaryCta: "Solicitar demo",
-    intentsLabel: "O escríbenos sobre",
+    lead: "Tanto si opera una planta como si investiga, colabora con la industria o quiere ver el producto en marcha.",
+    primaryCta: "Solicitar una prueba acotada",
+    intentsLabel: "O escríbanos sobre",
     intents: {
       collaboration: "Colaboración",
       research: "Investigación o universidad",
-      partnership: "Partnerships",
+      partnership: "Alianzas",
       investment: "Inversión",
       other: "Otra consulta",
     },

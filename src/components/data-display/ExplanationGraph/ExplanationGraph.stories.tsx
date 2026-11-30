@@ -86,9 +86,9 @@ export const WithoutGroups: Story = {
 /** Nothing flagged: the system at rest, every relation in neutral lines. */
 export const AtRest: Story = {
   args: {
-    nodes: nodes.map(({ state: _state, ...node }) => node),
-    edges: edges.map(({ state: _state, ...edge }) => edge),
-    groups: groups.map(({ state: _state, ...group }) => group),
+    nodes: nodes.map((node) => ({ ...node, state: undefined })),
+    edges: edges.map((edge) => ({ ...edge, state: undefined })),
+    groups: groups.map((group) => ({ ...group, state: undefined })),
   },
 };
 

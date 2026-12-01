@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Único comando que puede lanzar la clave de despliegue de GitHub Actions.
+# Instalar como root:root, modo 0755, en /usr/local/bin/atlaxia-www-deploy (ver README.md).
+# Hace lo mismo que el script en línea del workflow anterior; no lee nada de la conexión SSH.
+#
+# Toda la salida va a un log local del VPS. Los logs de Actions del repositorio son públicos y antes
+# mostraban el proyecto compose, los volúmenes, las rutas de Caddy y el usuario root. Hacia GitHub solo sale
+# una línea y el código de salida.
+set -euo pipefail
+
+LOG=/var/log/atlaxia-www-deploy.log
+
+exec 3>&1
+exec >>"$LOG" 2>&1
+trap 'status=$?; echo "=== $(date -Is) fallo (código $status)"; echo "Despliegue fallido (código $status). Detalle en el log del VPS." >&3; exit "$status"' ERR
+
+# Un despliegue cada vez: si otro está en marcha, este no lo interrumpe con el rm de abajo.
+# El cerrojo vive en /run, que solo root puede escribir (no en /run/lock, que es de escritura pública).
+exec 9>>/run/atlaxia-www-deploy.lock
+if ! flock -n 9; then
+  echo "=== $(date -Is) omitido: otro despliegue en curso"
+  echo "Despliegue omitido: otro despliegue en curso." >&3
+  exit 75
+fi
+
+echo "=== $(date -Is) inicio"
+cd /root/local-ai-packaged
+docker compose rm -sf atlaxia-www-build
+# --exit-code-from devuelve el código del build; sin él, un build fallido salía con 0 y Caddy se recargaba igual.
+docker compose up --exit-code-from atlaxia-www-build atlaxia-www-build
+docker exec caddy caddy reload --config /etc/caddy/Caddyfile
+echo "=== $(date -Is) fin"
+
+echo "Despliegue correcto." >&3

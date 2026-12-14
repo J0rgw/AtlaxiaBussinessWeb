@@ -321,7 +321,8 @@ export const es = {
         },
       ],
     },
-    loop: "Mejora cada semana",
+    // Review of 2026-12-14: says what is done (a scheduled retraining), not that it gets better.
+    loop: "Se reentrena cada semana",
     // The scroll scene: the configurator (Atlaxia Ontology, the owner's name for
     // Atlaxia/jsonFormatter, 2026-11-30), the OT network, the tuning and the weeks.
     scene: {

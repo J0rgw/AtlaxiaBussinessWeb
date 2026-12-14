@@ -304,7 +304,7 @@ export const en = {
         },
       ],
     },
-    loop: "Improves every week",
+    loop: "Retrained every week",
     scene: {
       label:
         "Illustration of the method: the plant inventory in Atlaxia Ontology, the connection to its OT network, tuning the model with the operators and the weekly retraining.",

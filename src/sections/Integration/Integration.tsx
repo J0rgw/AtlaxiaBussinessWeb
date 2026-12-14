@@ -237,6 +237,11 @@ function Security({ content }: { content: IntegrationContent["security"] }) {
             <span className={styles.summaryNames}>
               {content.standards.map((standard) => standard.name).join(" · ")}
             </span>
+            {/* What the box offers: it says whether there is more to see or it can be closed */}
+            <span className={styles.summaryHint}>
+              <span className={styles.hintClosed}>{content.standardsToggle.closed}</span>
+              <span className={styles.hintOpen}>{content.standardsToggle.open}</span>
+            </span>
             <ChevronDown aria-hidden="true" className={styles.summaryIcon} />
           </summary>
           <dl className={styles.standardsList}>

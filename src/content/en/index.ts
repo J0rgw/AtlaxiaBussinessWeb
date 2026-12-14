@@ -449,6 +449,7 @@ export const en = {
         },
       ],
       standardsLabel: "What each standard asks",
+      standardsToggle: { closed: "Show detail", open: "Hide detail" },
       standards: [
         {
           name: "CRA",

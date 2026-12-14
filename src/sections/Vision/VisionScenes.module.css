@@ -239,7 +239,7 @@
   margin-top: var(--space-4);
   max-width: 40ch;
   font-size: var(--text-lead);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .sectorNote {
@@ -334,6 +334,25 @@
 
 [data-static] .panel {
   width: auto;
+}
+
+/*
+  Reduced motion, wide screens: one sector is drawn, so the heading and the drawing share the row
+  (the heading left, the drawing right) instead of leaving the right half of the page empty
+*/
+@media (min-width: 60rem) {
+  [data-static] .sectorsLayout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto;
+    align-items: center;
+    column-gap: var(--space-12);
+    padding-inline: max(var(--gutter), calc((100vw - var(--container-max)) / 2));
+  }
+
+  [data-static] .sectorsLayout .heading,
+  [data-static] .track {
+    padding-inline: 0;
+  }
 }
 
 [data-static] .panelFocus,

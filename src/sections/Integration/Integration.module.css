@@ -402,10 +402,27 @@
   color: var(--color-text-secondary);
 }
 
+.summaryHint {
+  margin-inline-start: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.hintOpen,
+.disclosure[open] .hintClosed {
+  display: none;
+}
+
+.disclosure[open] .hintOpen {
+  display: inline;
+}
+
 .summaryIcon {
   width: 1rem;
   height: 1rem;
-  margin-inline-start: auto;
   align-self: center;
   color: var(--color-text-muted);
   transition: rotate var(--duration-fast) var(--ease-out);

@@ -77,8 +77,8 @@
 }
 
 .text {
-  max-width: 32ch;
-  font-size: var(--text-sm);
+  max-width: 38ch;
+  font-size: var(--text-base);
   line-height: var(--leading-body);
   color: var(--color-text-secondary);
 }

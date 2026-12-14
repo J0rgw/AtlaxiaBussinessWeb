@@ -477,6 +477,8 @@ export const es = {
         },
       ],
       standardsLabel: "Qué pide cada norma",
+      // What the closed box offers and the open one offers back (review of 2026-12-13). TODO(owner): approve.
+      standardsToggle: { closed: "Ver detalle", open: "Ocultar detalle" },
       standards: [
         {
           name: "CRA",

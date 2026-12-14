@@ -40,26 +40,29 @@ export function Hero({ locale, content }: HeroProps) {
 
       <Container className={styles.inner}>
         <div className={styles.bottom}>
-          <p className={styles.eyebrow}>{content.eyebrow}</p>
-          <h1 id="hero-title" className={styles.title}>
-            {content.title.lines.map((line, index) => (
-              <Fragment key={line}>
-                {/* Spaces between block lines keep the accessible name readable */}
-                {index > 0 ? " " : null}
-                <span className={styles.line}>
-                  <span
-                    className={cx(
-                      styles.lineInner,
-                      line === content.title.emphasis && styles.emphasis,
-                    )}
-                    style={{ animationDelay: `${150 + index * 90}ms` }}
-                  >
-                    {line}
+          {/* The eyebrow and the headline are one grid item: the copy stays on its own column */}
+          <div className={styles.heading}>
+            <p className={styles.eyebrow}>{content.eyebrow}</p>
+            <h1 id="hero-title" className={styles.title}>
+              {content.title.lines.map((line, index) => (
+                <Fragment key={line}>
+                  {/* Spaces between block lines keep the accessible name readable */}
+                  {index > 0 ? " " : null}
+                  <span className={styles.line}>
+                    <span
+                      className={cx(
+                        styles.lineInner,
+                        line === content.title.emphasis && styles.emphasis,
+                      )}
+                      style={{ animationDelay: `${150 + index * 90}ms` }}
+                    >
+                      {line}
+                    </span>
                   </span>
-                </span>
-              </Fragment>
-            ))}
-          </h1>
+                </Fragment>
+              ))}
+            </h1>
+          </div>
 
           <div className={styles.copy}>
             <p className={styles.lead}>{content.lead}</p>

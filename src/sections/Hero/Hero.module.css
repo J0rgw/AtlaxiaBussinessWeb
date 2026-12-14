@@ -81,6 +81,10 @@
   align-items: end;
 }
 
+.heading {
+  min-width: 0;
+}
+
 /* Headline: one color, the protagonist */
 .title {
   font-size: clamp(2.625rem, 0.6rem + 4.6vw, 5.75rem);

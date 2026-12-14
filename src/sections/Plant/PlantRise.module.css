@@ -5,6 +5,54 @@
   the scene sets on itself and every child inherits.
 */
 
+/*
+  The figure holds thousands of paths, and these properties change on every frame of the scroll.
+  A custom property is inherited by default, so each of those paths would be restyled every frame
+  (measured: 90 % of the main-thread time of the scene, about 260 ms per frame at 4x CPU).
+  Registered as not inherited, only the element that reads them is restyled.
+*/
+@property --plant-s {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --plant-x {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --plant-a {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --plant-b {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --plant-c {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --plant-d {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --plant-e {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 .stage {
   /* Clear of the bars, as the other pinned scenes of the page */
   --pad-top: calc(var(--frame-inset) + var(--frame-bar) + var(--space-8));
@@ -35,19 +83,19 @@
 
 /*
   The plant steps back twice (the ranges are the generated cues, set on the element):
-  --s  Salidas: it shrinks and rises, to leave the foot of the stage to the cards
-  --x  the layers of the model: it shrinks again, from lower down, to leave room
+  --plant-s  Salidas: it shrinks and rises, to leave the foot of the stage to the cards
+  --plant-x  the layers of the model: it shrinks again, from lower down, to leave room
        above for the sheets that rise from it
 */
 .figure {
-  --s: clamp(0, (var(--scene-progress, 0) - var(--sh0)) / (var(--sh1) - var(--sh0)), 1);
-  --x: clamp(0, (var(--scene-progress, 0) - var(--ex0)) / (var(--ex1) - var(--ex0)), 1);
+  --plant-s: clamp(0, (var(--scene-progress, 0) - var(--sh0)) / (var(--sh1) - var(--sh0)), 1);
+  --plant-x: clamp(0, (var(--scene-progress, 0) - var(--ex0)) / (var(--ex1) - var(--ex0)), 1);
   width: min(100%, 120svh);
   margin-inline: auto;
   transform-origin: 50% 0;
-  scale: calc(1 - 0.32 * var(--s) + 0.04 * var(--x));
+  scale: calc(1 - 0.32 * var(--plant-s) + 0.04 * var(--plant-x));
   /* A little lower at rest, so the step text above does not touch the cabinet */
-  translate: 0 calc(5svh - 4svh * var(--s) + 33svh * var(--x));
+  translate: 0 calc(5svh - 4svh * var(--plant-s) + 33svh * var(--plant-x));
 }
 
 /*
@@ -66,23 +114,23 @@
   }
 
   .figure {
-    --a: clamp(0, (var(--scene-progress, 0) - var(--a0)) / (var(--a1) - var(--a0)), 1);
-    --b: clamp(0, (var(--scene-progress, 0) - var(--b0)) / (var(--b1) - var(--b0)), 1);
-    --c: clamp(0, (var(--scene-progress, 0) - var(--c0)) / (var(--c1) - var(--c0)), 1);
-    --d: clamp(0, (var(--scene-progress, 0) - var(--d0)) / (var(--d1) - var(--d0)), 1);
-    --e: clamp(0, (var(--scene-progress, 0) - var(--e0)) / (var(--e1) - var(--e0)), 1);
+    --plant-a: clamp(0, (var(--scene-progress, 0) - var(--a0)) / (var(--a1) - var(--a0)), 1);
+    --plant-b: clamp(0, (var(--scene-progress, 0) - var(--b0)) / (var(--b1) - var(--b0)), 1);
+    --plant-c: clamp(0, (var(--scene-progress, 0) - var(--c0)) / (var(--c1) - var(--c0)), 1);
+    --plant-d: clamp(0, (var(--scene-progress, 0) - var(--d0)) / (var(--d1) - var(--d0)), 1);
+    --plant-e: clamp(0, (var(--scene-progress, 0) - var(--e0)) / (var(--e1) - var(--e0)), 1);
     width: 180vw;
     max-width: none;
     margin-inline: 0;
     justify-self: start;
     /* Salidas: the plant is left behind, faint, under the cards; it comes back for the layers */
-    opacity: calc(1 - 0.85 * var(--s) * (1 - var(--x)));
-    scale: calc(1 - 0.45 * var(--x));
+    opacity: calc(1 - 0.85 * var(--plant-s) * (1 - var(--plant-x)));
+    scale: calc(1 - 0.45 * var(--plant-x));
     translate: calc(
-        -60vw * (1 - var(--a)) - 80vw * var(--b) + 80vw * var(--c) - 80vw * var(--d) + 80vw *
-          var(--e) - 40vw * var(--x)
+        -60vw * (1 - var(--plant-a)) - 80vw * var(--plant-b) + 80vw * var(--plant-c) - 80vw *
+          var(--plant-d) + 80vw * var(--plant-e) - 40vw * var(--plant-x)
       )
-      calc(18svh * var(--x));
+      calc(18svh * var(--plant-x));
   }
 }
 

@@ -212,7 +212,8 @@ export const es = {
       },
       mismatch: {
         title: "Detecta el desajuste",
-        body: "La bomba y el caudal siguen su ritmo, pero el nivel ya no baja como debería. Todo sigue dentro de los límites y a simple vista parece normal. ATLAXIA lo marca como anomalía; un umbral fijo esperaría a que el nivel lo cruzara.",
+        // The case of the pitch (pump 2), since 2026-12-14. TODO(owner): approve.
+        body: "La presión de la bomba 2 sube y el caudal de la misma línea baja. Cada medida sigue dentro de sus límites y, por separado, parece normal. ATLAXIA las marca juntas como anomalía; un umbral fijo esperaría a que una de las dos lo cruzara.",
       },
       where: {
         title: "Señala dónde",
@@ -220,40 +221,52 @@ export const es = {
         note: "La decisión sigue siendo suya.",
       },
     },
-    chart: {
-      label: "Ilustración",
+    // The plant journey (2026-12-14): the cover above, then one plant that the scroll builds and reads.
+    // Texts from the INCYDE pitch. TODO(owner): approve them.
+    journey: {
+      problem: {
+        title: "Una planta genera datos constantemente.",
+        text: "Comprenderlos todos es otra historia.",
+      },
+      status: { today: "Hoy", developing: "En desarrollo" },
       description:
-        "Ilustración: nivel de un depósito a lo largo de un día, con el estado de la bomba y el caudal de salida debajo. Cada vez que la bomba arranca, el caudal sube y el nivel baja. El modelo estima el nivel esperado y su rango. Hacia el final, la bomba y el caudal siguen como siempre, pero el nivel deja de bajar: se aparta de lo esperado sin llegar al límite del operador. ATLAXIA lo marca como anomalía y señala el nivel del depósito, en el proceso de bombeo.",
-      signals: {
-        level: "nivel del depósito",
-        pump: "bomba, marcha / paro",
-        outflow: "caudal de salida",
-      },
-      notes: {
-        coherence: "la bomba arranca, sube el caudal y baja el nivel",
-        coherenceShort: "bomba en marcha: baja el nivel",
-        limit: "límite del operador",
-        anomaly: "anomalía",
-        usual: "bomba y caudal, como siempre",
-        here: "aquí",
-      },
-      levelsLabel: "Nivel de anomalía, de 0 a 5",
-      levels: { sensor: "nivel", process: "Bombeo", plant: "Planta" },
-      // Step 5 closes on the same station as a graph, after the product's XAI graph view.
-      // TODO(owner): approve. In the product that view still runs on demo data (see CONTENIDO).
-      graph: {
-        description:
-          "Ilustración: la misma estación de bombeo como grafo. Cada nodo es una señal (sensores, la bomba y la válvula de entrada), agrupada por proceso, y cada flecha una relación entre señales que el modelo ha aprendido. El nivel del depósito está marcado como anomalía, en el proceso de bombeo. Las relaciones que lo explican vienen de la bomba y del caudal de salida, que siguen como siempre: con ellos así, el nivel debería bajar. Una relación aprendida es una pista, no una causa probada.",
-        processes: { filling: "Llenado" },
-        signals: {
-          level: "nivel del depósito",
-          pump: "bomba",
-          outflow: "caudal de salida",
-          inflow: "caudal de entrada",
-          valve: "válvula de entrada",
-          pressure: "presión de impulsión",
+        "Animación: el plano de una planta de agua potable, con la huella de cada equipo, sus tuberías y sus instrumentos, se inclina hasta la vista isométrica y sus equipos se levantan sobre su huella. Después, los instrumentos se encienden y sus cables llevan las señales hasta el equipo de la planta; unas líneas relacionan las señales entre sí; junto a cada instrumento aparece lo esperado para su señal; y la presión y el caudal de la bomba 2 se salen de lo esperado, con la bomba marcada en rojo. Al final, lo que entrega ATLAXIA: panel, avisos y agente.",
+      outputs: {
+        label: "Lo que entrega ATLAXIA",
+        illustration: "Ilustración con datos sintéticos, no una captura del producto.",
+        panel: {
+          title: "Panel",
+          text: "Cada señal, junto a lo esperado para ella.",
+          chartDescription:
+            "Ilustración: una señal a lo largo del tiempo dentro de su banda de lo esperado; al final se sale de ella y queda marcada como anomalía.",
+          legend: { observed: "Medido", expected: "Esperado" },
         },
-        legend: { learned: "relación aprendida", explains: "la explica" },
+        alerts: {
+          title: "Avisos",
+          text: "Qué señal, qué proceso y cuánto se aparta.",
+          levelsLabel: "Nivel de anomalía, de 0 a 5",
+          rows: [
+            { label: "Presión, bomba 2", level: 4 },
+            { label: "Bombeo", level: 3 },
+            { label: "Planta", level: 2 },
+          ],
+        },
+        agent: {
+          title: "Agente",
+          text: "Preguntar a la planta como a un compañero.",
+          turns: [
+            {
+              who: "operator",
+              name: "Operador",
+              text: "¿Qué está ocurriendo en la línea de entrada?",
+            },
+            {
+              who: "atlaxia",
+              name: "ATLAXIA",
+              text: "La presión de la bomba 2 ha aumentado mientras el caudal de esa misma línea ha disminuido. La causa todavía debe comprobarse.",
+            },
+          ],
+        },
       },
     },
     inside: {
@@ -280,7 +293,6 @@ export const es = {
         },
       ],
     },
-    sketch: "Esquema",
     layers: {
       physical: {
         name: "Física",
@@ -299,12 +311,11 @@ export const es = {
         body: "La que aprende el modelo sobre las otras tres: cómo se comporta la planta cuando funciona bien. Encuentra qué señales se mueven juntas, cuál influye en cuál y con qué fuerza, y con eso sabe qué es coherente en cada momento. Una relación aprendida es una pista, no una causa probada.",
       },
     },
-    plan: {
-      title: "Estación de bombeo",
-      zones: { intake: "Captación", pumping: "Bombeo", distribution: "Distribución" },
-      devices: { scada: "SCADA", historian: "Historizador" },
+    // The 3D scene (PlantLayers3D): what it draws, in words, and the name of the zone it writes itself.
+    scene: {
       description:
-        "Esquema de una estación de bombeo: depósito, bomba y conducción a la red. Sobre él se superponen cuatro láminas. Física: captación, bombeo y distribución, con seis instrumentos unidos al punto que miden. Red OT: PLC, RTU, SCADA, historizador y ATLAXIA, que recibe sus datos. Funcional: el recorrido del agua, de la entrada al depósito, la bomba, el caudalímetro y la válvula hasta la red. Influencias: el plano se tumba y, sobre él, una segunda lámina con un nodo por instrumento y las relaciones entre ellos, más gruesas cuanto más fuertes.",
+        "Animación en 3D: la planta de agua potable y, sobre ella, tres láminas que se separan una tras otra. Red OT: los instrumentos cableados a los controladores y la red; PLC/RTU y ATLAXIA, que están en la planta, y SCADA y el historizador, en la sala de control. Funcional: el recorrido del agua de la entrada a la salida como un grafo dirigido. Influencias: las relaciones que ha aprendido el modelo entre los instrumentos, más gruesas cuanto más fuertes.",
+      controlRoom: "Sala de control",
     },
   },
 

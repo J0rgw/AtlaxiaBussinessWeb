@@ -39,7 +39,7 @@ export function PlantLayers({
             className={styles.step}
             style={{ "--from": step.from, "--to": step.to } as CSSProperties}
           >
-            <h2 className={styles.title}>{step.title}</h2>
+            <h3 className={styles.title}>{step.title}</h3>
             <p className={styles.text}>{step.text}</p>
           </li>
         ))}

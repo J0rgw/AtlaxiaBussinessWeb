@@ -2,36 +2,13 @@ import { CircleCheck, CircleDashed } from "lucide-react";
 import type { CSSProperties } from "react";
 import { SignalChart } from "@/components/data-display/SignalChart";
 import { Tag } from "@/components/primitives/Tag";
+import type { Dictionary } from "@/content";
 import styles from "./Outputs.module.css";
 
 type Status = { kind: "today" | "developing"; label: string };
 
-export type OutputsContent = {
-  /** Accessible name of the group of outputs. */
-  label: string;
-  /** Said under every card: the pictures are illustrations, not measurements. */
-  illustration: string;
-  panel: {
-    title: string;
-    text: string;
-    status: Status;
-    chartDescription: string;
-    legend: { observed: string; expected: string };
-  };
-  alerts: {
-    title: string;
-    text: string;
-    status: Status;
-    levelsLabel: string;
-    rows: { label: string; level: number }[];
-  };
-  agent: {
-    title: string;
-    text: string;
-    status: Status;
-    turns: { who: "operator" | "atlaxia"; name: string; text: string }[];
-  };
-};
+/** The three cards: the texts come from the dictionary (capabilities.journey.outputs). */
+export type OutputsContent = Dictionary["capabilities"]["journey"]["outputs"];
 
 /** Synthetic signal for the panel: the expected band, and a trace that leaves it at the end. */
 const N = 48;
@@ -48,6 +25,8 @@ const observed = expected.map((v, i) => {
 
 type OutputsProps = {
   content: OutputsContent;
+  /** The two marks every card carries: in the demo today, or still being built. */
+  statusLabels: { today: string; developing: string };
   /** Part of the scene (0 to 1) at which the first card arrives; the others follow. */
   from: number;
   /** Part of the scene in which the cards leave, all together. */
@@ -60,7 +39,7 @@ type OutputsProps = {
  * to talk to. Each carries whether it exists today or is in development.
  * Illustrations on synthetic data: not a capture of the product.
  */
-export function Outputs({ content, from, leave }: OutputsProps) {
+export function Outputs({ content, statusLabels, from, leave }: OutputsProps) {
   const { panel, alerts, agent } = content;
   const card = (index: number) =>
     ({
@@ -68,12 +47,13 @@ export function Outputs({ content, from, leave }: OutputsProps) {
       "--leave0": leave[0],
       "--leave1": leave[1],
     }) as CSSProperties;
-  const mark = (status: Status) => (
+  const status = (kind: Status["kind"]): Status => ({ kind, label: statusLabels[kind] });
+  const mark = (state: Status) => (
     <Tag
-      tone={status.kind === "today" ? "neutral-strong" : "neutral-faint"}
-      icon={status.kind === "today" ? <CircleCheck /> : <CircleDashed />}
+      tone={state.kind === "today" ? "neutral-strong" : "neutral-faint"}
+      icon={state.kind === "today" ? <CircleCheck /> : <CircleDashed />}
     >
-      {status.label}
+      {state.label}
     </Tag>
   );
 
@@ -82,7 +62,7 @@ export function Outputs({ content, from, leave }: OutputsProps) {
       <li className={styles.card} style={card(0)}>
         <header className={styles.head}>
           <h3 className={styles.title}>{panel.title}</h3>
-          {mark(panel.status)}
+          {mark(status("today"))}
         </header>
         <p className={styles.text}>{panel.text}</p>
         <SignalChart
@@ -104,7 +84,7 @@ export function Outputs({ content, from, leave }: OutputsProps) {
       <li className={styles.card} style={card(1)}>
         <header className={styles.head}>
           <h3 className={styles.title}>{alerts.title}</h3>
-          {mark(alerts.status)}
+          {mark(status("today"))}
         </header>
         <p className={styles.text}>{alerts.text}</p>
         <div className={styles.levels} role="group" aria-label={alerts.levelsLabel}>
@@ -125,7 +105,7 @@ export function Outputs({ content, from, leave }: OutputsProps) {
       <li className={styles.card} style={card(2)} data-developing="">
         <header className={styles.head}>
           <h3 className={styles.title}>{agent.title}</h3>
-          {mark(agent.status)}
+          {mark(status("developing"))}
         </header>
         <p className={styles.text}>{agent.text}</p>
         <div className={styles.chat}>

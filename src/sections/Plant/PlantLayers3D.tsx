@@ -63,9 +63,55 @@ type Model = {
 
 /* ---------- Look: the site's own colors, read from the page ---------- */
 
-const INK = 0x2a2f3b;
-const COBALT = 0x2f6fd1;
-const FILL = { c: 0xf0eeea, s: 0xffffff, d: 0xeceff6 } as const;
+/*
+  Two looks for the same plant: light (the page) and dark (the dark acts). Everything the scene
+  draws takes its color from here; the page color it fades toward is read from the page.
+*/
+const PALETTES = {
+  light: {
+    ink: 0x2a2f3b,
+    cobalt: 0x2f6fd1,
+    fill: { c: 0xf0eeea, s: 0xffffff, d: 0xeceff6 },
+    sensor: 0xcfdcf3,
+    edge: 0xdbe7fb,
+    node: 0xffffff,
+    wire: 0x7a8296,
+    sheet: 0xffffff,
+    sheetOpacity: 0.14,
+    sky: 0xffffff,
+    ground: 0xdfe3ee,
+    skyIntensity: 2.4,
+    sun: 1.0,
+  },
+  dark: {
+    ink: 0xdde3ee,
+    cobalt: 0x7da6e6,
+    fill: { c: 0x2b303b, s: 0x3a4150, d: 0x323850 },
+    sensor: 0x3f5f95,
+    edge: 0x4a6aa6,
+    node: 0x161b24,
+    wire: 0x8a93a8,
+    sheet: 0xffffff,
+    sheetOpacity: 0.05,
+    sky: 0xb8c4dc,
+    ground: 0x2a2f3b,
+    skyIntensity: 2.2,
+    sun: 1.1,
+  },
+} as const;
+
+/** Resolves a CSS color to its rgb, for any syntax the browser understands (oklch included). */
+function pageColor(element: Element): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 1;
+  const context = canvas.getContext("2d");
+  const token = getComputedStyle(element).getPropertyValue("--color-bg").trim();
+  if (!context || !token) return "#f2f4f8";
+  context.fillStyle = token;
+  context.fillRect(0, 0, 1, 1);
+  const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
+  return `rgb(${r}, ${g}, ${b})`;
+}
 
 const ease = (u: number) => (u < 0.5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2);
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -117,8 +163,10 @@ export function PlantLayers3D({ ranges, description, labels }: PlantLayers3DProp
       renderer.domElement.className = styles.canvas ?? "";
       element.appendChild(renderer.domElement);
 
-      const bgText = getComputedStyle(element).getPropertyValue("--color-bg").trim();
-      const bg = new THREE.Color(/^#|^rgb/.test(bgText) ? bgText : "#f2f4f8");
+      const palette = element.closest('[data-surface="dark"]') ? PALETTES.dark : PALETTES.light;
+      const { ink: INK, cobalt: COBALT } = palette;
+      // The page color, whatever syntax the token is written in: the browser paints it, we read the pixel
+      const bg = new THREE.Color(pageColor(element));
 
       const three = new THREE.Scene();
       const world = new THREE.Group();
@@ -126,8 +174,8 @@ export function PlantLayers3D({ ranges, description, labels }: PlantLayers3DProp
       // The kit draws its plant as seen in a mirror: mirror it, so the picture matches the figure of the page
       world.scale.x = -1;
       three.add(world);
-      three.add(new THREE.HemisphereLight(0xffffff, 0xdfe3ee, 2.4));
-      const sun = new THREE.DirectionalLight(0xffffff, 1.0);
+      three.add(new THREE.HemisphereLight(palette.sky, palette.ground, palette.skyIntensity));
+      const sun = new THREE.DirectionalLight(0xffffff, palette.sun);
       sun.position.set(-300, 600, 350);
       three.add(sun);
 
@@ -211,11 +259,11 @@ export function PlantLayers3D({ ranges, description, labels }: PlantLayers3DProp
       world.add(plant);
       for (const [key, geometries] of fills) {
         const layer = key[0];
-        const kind = key[1] as keyof typeof FILL;
+        const kind = key[1] as keyof typeof palette.fill;
         const merged = utils.mergeGeometries(geometries);
         if (!merged) continue;
         const base = new THREE.Color(
-          layer === "s" ? 0xcfdcf3 : layer === "e" ? 0xdbe7fb : FILL[kind],
+          layer === "s" ? palette.sensor : layer === "e" ? palette.edge : palette.fill[kind],
         );
         const material = new THREE.MeshLambertMaterial({
           color: base.clone(),
@@ -294,8 +342,8 @@ export function PlantLayers3D({ ranges, description, labels }: PlantLayers3DProp
             new THREE.ShapeGeometry(shape),
             track(
               new THREE.MeshBasicMaterial({
-                color: 0xffffff,
-                opacity: 0.14,
+                color: palette.sheet,
+                opacity: palette.sheetOpacity,
                 side: THREE.DoubleSide,
                 depthWrite: false,
               }),
@@ -312,7 +360,7 @@ export function PlantLayers3D({ ranges, description, labels }: PlantLayers3DProp
         const node = (x: number, y: number, radius: number, color: number, flat = true) => {
           const mesh = new THREE.Mesh(
             new THREE.CylinderGeometry(radius, radius, 3, 24),
-            track(new THREE.MeshBasicMaterial({ color: 0xffffff, opacity: 1 })),
+            track(new THREE.MeshBasicMaterial({ color: palette.node, opacity: 1 })),
           );
           mesh.rotation.x = Math.PI / 2;
           mesh.position.set(x, y, 1.5);
@@ -327,7 +375,7 @@ export function PlantLayers3D({ ranges, description, labels }: PlantLayers3DProp
         const box = (x: number, y: number, w: number, d: number, color: number) => {
           const mesh = new THREE.Mesh(
             new THREE.BoxGeometry(w, d, 3),
-            track(new THREE.MeshBasicMaterial({ color: 0xffffff, opacity: 1 })),
+            track(new THREE.MeshBasicMaterial({ color: palette.node, opacity: 1 })),
           );
           mesh.position.set(x, y, 1.5);
           mesh.add(
@@ -347,7 +395,7 @@ export function PlantLayers3D({ ranges, description, labels }: PlantLayers3DProp
               new THREE.BufferGeometry().setFromPoints([a, b]),
               track(
                 new THREE.LineDashedMaterial({
-                  color: 0x7a8296,
+                  color: palette.wire,
                   dashSize: 6,
                   gapSize: 5,
                   opacity: 0.9,
@@ -427,7 +475,7 @@ export function PlantLayers3D({ ranges, description, labels }: PlantLayers3DProp
       makeSheet("influence");
       const guides = new THREE.Group();
       const guideMaterial = new THREE.LineDashedMaterial({
-        color: 0x7a8296,
+        color: palette.wire,
         dashSize: 4,
         gapSize: 6,
         transparent: true,

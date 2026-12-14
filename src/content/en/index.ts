@@ -198,7 +198,7 @@ export const en = {
       },
       mismatch: {
         title: "Detects the mismatch",
-        body: "The pump and the flow keep their rhythm, but the level no longer drops as it should. Everything is still within limits and looks normal at a glance. ATLAXIA flags it as an anomaly; a fixed threshold would wait for the level to cross it.",
+        body: "The pressure at pump 2 rises and the flow on the same line falls. Each reading stays within its limits and, on its own, looks normal. ATLAXIA flags them together as an anomaly; a fixed threshold would wait for one of them to cross its limit.",
       },
       where: {
         title: "Points to where",
@@ -206,38 +206,47 @@ export const en = {
         note: "The decision is still yours.",
       },
     },
-    chart: {
-      label: "Illustration",
+    // The plant journey (2026-12-14): the cover above, then one plant that the scroll builds and reads.
+    journey: {
+      problem: {
+        title: "A plant produces data all the time.",
+        text: "Understanding all of it is another story.",
+      },
+      status: { today: "Today", developing: "In development" },
       description:
-        "Illustration: the level of a tank over one day, with the pump state and the outflow below it. Each time the pump starts, the outflow rises and the level drops. The model estimates the expected level and its range. Late in the day the pump and the outflow carry on as usual, but the level stops dropping: it moves away from what is expected without reaching the operator limit. ATLAXIA flags it as an anomaly and points to the tank level, in the pumping process.",
-      signals: {
-        level: "tank level",
-        pump: "pump, on / off",
-        outflow: "outflow",
-      },
-      notes: {
-        coherence: "the pump starts, the flow rises and the level drops",
-        coherenceShort: "pump on: the level drops",
-        limit: "operator limit",
-        anomaly: "anomaly",
-        usual: "pump and flow, as usual",
-        here: "here",
-      },
-      levelsLabel: "Anomaly level, from 0 to 5",
-      levels: { sensor: "level", process: "Pumping", plant: "Plant" },
-      graph: {
-        description:
-          "Illustration: the same pumping station as a graph. Each node is a signal (sensors, the pump and the inlet valve), grouped by process, and each arrow is a relation between signals that the model has learned. The tank level is flagged as an anomaly, in the pumping process. The relations that explain it come from the pump and the outflow, which carry on as usual: with them like that, the level should be dropping. A learned relation is a lead, not a proven cause.",
-        processes: { filling: "Filling" },
-        signals: {
-          level: "tank level",
-          pump: "pump",
-          outflow: "outflow",
-          inflow: "inflow",
-          valve: "inlet valve",
-          pressure: "discharge pressure",
+        "Animation: the plan of a drinking-water plant, with the footprint of each piece of equipment, its pipes and its instruments, tilts into the isometric view and its equipment rises on its footprint. Then the instruments light up and their cables carry the signals to the unit in the plant; lines relate the signals to each other; next to each instrument appears what is expected of its signal; and the pressure and the flow of pump 2 move away from what is expected, with the pump marked in red. At the end, what ATLAXIA gives back: a dashboard, alerts and an agent.",
+      outputs: {
+        label: "What ATLAXIA gives back",
+        illustration: "Illustration with synthetic data, not a capture of the product.",
+        panel: {
+          title: "Dashboard",
+          text: "Every signal, next to what is expected of it.",
+          chartDescription:
+            "Illustration: a signal over time inside its band of what is expected; at the end it leaves the band and is flagged as an anomaly.",
+          legend: { observed: "Measured", expected: "Expected" },
         },
-        legend: { learned: "learned relation", explains: "explains it" },
+        alerts: {
+          title: "Alerts",
+          text: "Which signal, which process and how far it moves away.",
+          levelsLabel: "Anomaly level, from 0 to 5",
+          rows: [
+            { label: "Pressure, pump 2", level: 4 },
+            { label: "Pumping", level: 3 },
+            { label: "Plant", level: 2 },
+          ],
+        },
+        agent: {
+          title: "Agent",
+          text: "Ask the plant as you would ask a colleague.",
+          turns: [
+            { who: "operator", name: "Operator", text: "What is happening on the inlet line?" },
+            {
+              who: "atlaxia",
+              name: "ATLAXIA",
+              text: "The pressure at pump 2 has risen while the flow on that same line has fallen. The cause still has to be checked.",
+            },
+          ],
+        },
       },
     },
     inside: {
@@ -264,7 +273,6 @@ export const en = {
         },
       ],
     },
-    sketch: "Sketch",
     layers: {
       physical: {
         name: "Physical",
@@ -283,12 +291,10 @@ export const en = {
         body: "The one the model learns on top of the other three: how the plant behaves when it works well. It finds which signals move together, which one influences which and how strongly, and from that it knows what is coherent at each moment. A learned relation is a lead, not a proven cause.",
       },
     },
-    plan: {
-      title: "Pumping station",
-      zones: { intake: "Intake", pumping: "Pumping", distribution: "Distribution" },
-      devices: { scada: "SCADA", historian: "Historian" },
+    scene: {
       description:
-        "Sketch of a pumping station: tank, pump and the line to the network. Four sheets are laid over it. Physical: intake, pumping and distribution, with six instruments linked to the point they measure. OT network: PLCs, an RTU, the SCADA, the historian and ATLAXIA, which receives its data. Functional: the path of the water, from the inlet to the tank, the pump, the flowmeter and the valve, out to the network. Influences: the plan tilts back and, above it, a second sheet with one node per instrument and the relations between them, thicker the stronger they are.",
+        "3D animation: the drinking-water plant and, above it, three sheets that come apart one after another. OT network: the instruments wired to the controllers and the network; PLC/RTU and ATLAXIA, which are in the plant, and SCADA and the historian, in the control room. Functional: the way of the water from the inlet to the outlet as a directed graph. Influences: the relations the model has learned between the instruments, thicker the stronger they are.",
+      controlRoom: "Control room",
     },
   },
 

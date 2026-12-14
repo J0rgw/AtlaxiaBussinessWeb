@@ -150,12 +150,40 @@
     gap: var(--space-3);
   }
 
+  /* Three cards must fit one screen with the bars: the one-line captions wait for the flow version */
   .card {
-    padding: var(--space-4);
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .text {
+    display: none;
+  }
+
+  .head + .levels,
+  .levels {
+    gap: var(--space-2);
+  }
+
+  .turn {
+    padding: var(--space-1) var(--space-3);
+  }
+
+  /* The answer says what was asked (the pressure and the flow of pump 2) */
+  .turn[data-who="operator"] {
+    display: none;
   }
 }
 
 /* Reduced motion: all three, finished */
+:global([data-static]) .text {
+  display: block;
+}
+
+:global([data-static]) .turn[data-who="operator"] {
+  display: grid;
+}
+
 :global([data-static]) .card,
 :global([data-static]) .note {
   opacity: 1;

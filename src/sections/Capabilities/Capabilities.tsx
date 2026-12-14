@@ -1,76 +1,74 @@
 import { Container } from "@/components/primitives/Container";
 import { Section } from "@/components/primitives/Section";
-import {
-  ChoreographedScene,
-  CueElement,
-  CueSnapshot,
-} from "@/components/storytelling/ChoreographedScene";
 import { SectionIntro } from "@/components/storytelling/SectionIntro";
 import type { Dictionary } from "@/content";
 import { chapterNumber } from "@/content/shared/sections";
-import type { Engine } from "@/lib/choreography/engines/types";
-import { CoherenceChart } from "./CoherenceChart";
-import { SCENE_LENGTH, cues, stepOrder, type StepId } from "./cues";
+import { cues } from "@/sections/Plant/cues.generated";
+import { Outputs } from "@/sections/Plant/Outputs";
+import { PlantRise, type PlantStep } from "@/sections/Plant/PlantRise";
 import styles from "./Capabilities.module.css";
 
 type CapabilitiesContent = Dictionary["capabilities"];
+type StepId = keyof CapabilitiesContent["steps"];
 
-const number = (i: number) => String(i + 1).padStart(2, "0");
-
-function StepTitle({ content, id, i }: { content: CapabilitiesContent; id: StepId; i: number }) {
-  return (
-    <>
-      <span className={styles.number}>{number(i)}</span>
-      {/* Only the words recede once read: the number keeps the accent at full contrast */}
-      <CueElement as="span" name={`words-${id}`}>
-        {content.steps[id].title}
-      </CueElement>
-    </>
-  );
-}
-
-function StepText({ content, id }: { content: CapabilitiesContent; id: StepId }) {
-  const step: { body: string; note?: string } = content.steps[id];
-  return (
-    <>
-      {step.body}
-      {step.note ? <strong className={styles.note}> {step.note}</strong> : null}
-    </>
-  );
-}
-
-/** How it works inside, in one short fact: it closes the five steps. */
-function Inside({ content }: { content: CapabilitiesContent }) {
-  return (
-    <>
-      <span className={styles.insideLabel}>{content.inside.label}</span>
-      {content.inside.body}
-    </>
-  );
-}
+/**
+ * The five steps of the story, each on its stretch of the plant journey, and whether what it
+ * shows exists in the demo today or is still being built (INCYDE pitch, DEC-142).
+ */
+const journey: Array<{
+  id: StepId;
+  range: readonly [number, number];
+  status?: "today" | "developing";
+  compact?: boolean;
+}> = [
+  { id: "observe", range: cues.steps.read, status: "today" },
+  { id: "system", range: cues.steps.relate, status: "developing" },
+  { id: "normal", range: cues.steps.learn, status: "today" },
+  { id: "mismatch", range: cues.steps.detect, status: "today" },
+  // The last step shares the stage with the three cards of what ATLAXIA gives back
+  { id: "where", range: cues.steps.outputs, compact: true },
+];
 
 export type CapabilitiesProps = {
   content: CapabilitiesContent;
-  /** In-house engine by default; stories can pass another one. */
-  engine?: Engine;
 };
 
 /**
- * What ATLAXIA does, in two scenes. The cover: the title lights up as the page
- * scrolls and one line hands over to the steps, which carry the story. Then
- * one signal over one day: a pinned chart gains a sheet at each of five steps
- * (observe, see a system, learn what is normal, detect the mismatch, point to
- * where). In the fifth the chart gives way to the same station as a graph:
- * the flagged signal and the learned relations that explain it. Each step arrives large with its text under it; when the next one
- * comes the text goes and the title stays, so the read steps pile up as an
- * index. It closes on how it works inside, with the five steps lit. On phones
- * the chart stays on top and the steps take turns in one place under it, with
- * a five-part bar that fills as they are read. The plant model in four layers
- * stays in "Qué estamos construyendo".
+ * What ATLAXIA does. The cover: the title lights up as the page scrolls and
+ * the lead states the problem, one sentence at a time. Then one plant that
+ * the scroll builds from its plan and reads, step by step: the instruments and
+ * their cables to the unit that reads them, the relations between signals,
+ * what is expected of each one, where one leaves what is expected, and what
+ * comes out (dashboard, alerts, agent). It closes on how it works inside. The
+ * model of the plant in four layers is told in "Qué estamos construyendo".
  */
-export function Capabilities({ content, engine }: CapabilitiesProps) {
+export function Capabilities({ content }: CapabilitiesProps) {
+  const { journey: text } = content;
+  const steps: PlantStep[] = [
+    {
+      id: "problem",
+      title: text.problem.title,
+      text: text.problem.text,
+      from: cues.steps.problem[0],
+      to: cues.steps.problem[1],
+    },
+    ...journey.map(({ id, range, status, compact }): PlantStep => {
+      const step: { title: string; body: string; note?: string } = content.steps[id];
+      return {
+        id,
+        title: step.title,
+        text: step.body,
+        note: step.note,
+        status: status ? { kind: status, label: text.status[status] } : undefined,
+        compact,
+        from: range[0],
+        to: range[1],
+      };
+    }),
+  ];
+
   return (
-    <Section id="capabilities" labelledBy="capabilities-title" className={styles.section}>
+    <Section id="capabilities" labelledBy="capabilities-title">
       <SectionIntro
         titleId="capabilities-title"
         index={chapterNumber("capabilities")}
@@ -81,79 +79,26 @@ export function Capabilities({ content, engine }: CapabilitiesProps) {
         length={3}
       />
 
-      <ChoreographedScene
-        cues={cues}
-        length={SCENE_LENGTH}
-        engine={engine}
-        className={styles.steps}
-        stageClassName={styles.stage}
-        fallback={<Fallback content={content} />}
-      >
-        <Container className={styles.layout}>
-          <div className={styles.text}>
-            {/* Phones: how far along the five steps the reader is */}
-            <div className={styles.progress} aria-hidden="true">
-              {stepOrder.map((id) => (
-                <span key={id} className={styles.tick}>
-                  <CueElement as="span" name={`tick-${id}`} className={styles.tickFill} />
-                </span>
-              ))}
-            </div>
-            {/* Each text sits under its own title, over the rows still to come (they are not shown yet) */}
-            <ol role="list" className={styles.stepList} aria-label={content.stepsLabel}>
-              {stepOrder.map((id, i) => (
-                <li key={id} className={styles.step}>
-                  {/* Phones: the whole step leaves for the next one; wide screens: no box of its own */}
-                  <CueElement name={`step-${id}`} className={styles.stepFrame}>
-                    <CueElement as="h3" name={`title-${id}`} className={styles.stepTitle}>
-                      <StepTitle content={content} id={id} i={i} />
-                    </CueElement>
-                    <CueElement as="p" name={`body-${id}`} className={styles.stepBody}>
-                      <StepText content={content} id={id} />
-                    </CueElement>
-                  </CueElement>
-                </li>
-              ))}
-            </ol>
-            {/* Below the five titles; its box also holds the room the texts reach into */}
-            <CueElement as="p" name="inside" className={styles.inside}>
-              <Inside content={content} />
-            </CueElement>
-          </div>
-          <CoherenceChart content={content.chart} className={styles.chart} />
-        </Container>
-      </ChoreographedScene>
-    </Section>
-  );
-}
+      <PlantRise
+        steps={steps}
+        stepsLabel={content.stepsLabel}
+        description={text.description}
+        outputs={
+          <Outputs
+            content={text.outputs}
+            statusLabels={text.status}
+            from={cues.outputs.from}
+            leave={cues.outputs.leave}
+          />
+        }
+      />
 
-/**
- * Reduced motion and no JavaScript: the five steps in order, how it works
- * inside, then the finished chart and the graph of step 5 under it.
- */
-function Fallback({ content }: { content: CapabilitiesContent }) {
-  return (
-    <Container className={styles.static}>
-      <div className={styles.staticText}>
-        <ol role="list" className={styles.staticSteps} aria-label={content.stepsLabel}>
-          {stepOrder.map((id, i) => (
-            <li key={id} className={styles.staticStep}>
-              <h3 className={styles.stepTitle}>
-                <StepTitle content={content} id={id} i={i} />
-              </h3>
-              <p className={styles.staticBody}>
-                <StepText content={content} id={id} />
-              </p>
-            </li>
-          ))}
-        </ol>
-        <p className={styles.staticInside}>
-          <Inside content={content} />
+      <Container>
+        <p className={styles.inside}>
+          <span className={styles.insideLabel}>{content.inside.label}</span>
+          {content.inside.body}
         </p>
-      </div>
-      <CueSnapshot cues={cues} progress={1}>
-        <CoherenceChart content={content.chart} arrangement="stacked" />
-      </CueSnapshot>
-    </Container>
+      </Container>
+    </Section>
   );
 }

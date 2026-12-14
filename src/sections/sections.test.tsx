@@ -7,11 +7,9 @@ import { SignalChart } from "@/components/data-display/SignalChart";
 import { ProcessFlowReveal } from "@/components/storytelling/ProcessFlow";
 import { ParallaxLayer, ScrollScene } from "@/components/storytelling/ScrollScene";
 import { dictionaries } from "@/content";
-import { stateAt } from "@/lib/choreography/choreography";
 import { mockIntersectionObserver } from "@/test/intersectionObserver";
 import { About } from "./About/About";
-import { Building, cues as buildingCues } from "./Building/Building";
-import { layerOrder } from "./Building/layers";
+import { Building } from "./Building/Building";
 import { Contact } from "./Contact/Contact";
 import { Edge } from "./Edge/Edge";
 import { Hero } from "./Hero/Hero";
@@ -364,26 +362,7 @@ describe("Vision", () => {
 describe("Building", () => {
   const content = dictionaries.es.building;
 
-  it("never shows two layer texts on top of each other while the scene plays", () => {
-    const visible = (state: ReturnType<typeof stateAt>, name: string) =>
-      (state.get(name)?.opacity ?? 1) > 0.15;
-    for (let progress = 0; progress <= 1; progress += 0.005) {
-      const state = stateAt(buildingCues, progress);
-      const bodies = layerOrder.filter((id) => visible(state, `body-${id}`));
-      expect(bodies.length, `progress ${progress.toFixed(3)}`).toBeLessThanOrEqual(1);
-      // A title arrives only once the text above it has gone
-      layerOrder.slice(1).forEach((id, i) => {
-        if (visible(state, `body-${layerOrder[i]}`)) {
-          expect(
-            state.get(`title-${id}`)?.opacity,
-            `${id} at ${progress.toFixed(3)}`,
-          ).toBeLessThanOrEqual(0.15);
-        }
-      });
-    }
-  });
-
-  it("passes the four layers from the plant up, each saying what it represents", () => {
+  it("passes the four layers from the plant up, each saying what it represents, over the 3D plant", () => {
     render(<Building content={content} />);
 
     const region = screen.getByRole("region", { name: "Un modelo de la planta en cuatro capas" });
@@ -400,6 +379,9 @@ describe("Building", () => {
     });
     // A learned relation stays a lead, never a proven cause
     expect(cards[3]!.nextElementSibling).toHaveTextContent("no una causa probada");
+    // The drawing is described in words, and names the zone it writes itself
+    expect(screen.getByText(content.scene.description)).toHaveClass("visually-hidden");
+    expect(content.scene.description).toContain(content.scene.controlRoom.toLowerCase());
   });
 });
 

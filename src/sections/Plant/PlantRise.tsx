@@ -26,8 +26,8 @@ export type PlantStep = {
 };
 
 export type PlantRiseProps = {
-  /** What sits on the plan before the camera moves: the hero's headline and lead. */
-  intro: ReactNode;
+  /** What sits on the plan before the camera moves (the hero's headline and lead, in a story). Optional. */
+  intro?: ReactNode;
   /** One card per moment of the story, shown while the scene is in its range. */
   steps: readonly PlantStep[];
   /** Accessible name of the list of steps. */
@@ -59,9 +59,8 @@ const figureVars = {
 } as CSSProperties;
 
 /**
- * PROTOTYPE (2026-12-13), not on the home: the hero over the plan of the
- * plant; on scroll the headline steps aside, the camera tilts from the plan to
- * the isometric view, the plant rises on its own footprints and, over the
+ * The plant journey of "Qué hacemos": the plan of the plant; on scroll the
+ * camera tilts from the plan to the isometric view, the plant rises on its own footprints and, over the
  * finished plant, the layers of the product are read one after another
  * (scripts/anatomy/plant-rise.mjs): what it reads, how the signals relate, what is expected of each one and where it breaks.
  * Then the model in four layers, exploded over the same plant. The ranges come from cues.generated.ts (written by that script). Reduced motion: the
@@ -81,7 +80,7 @@ export function PlantRise({
         <ScrubFigure src="/animations/anatomy/plant-rise" aspect={1100 / 700} />
         <p className="visually-hidden">{description}</p>
       </div>
-      <div className={styles.intro}>{intro}</div>
+      {intro ? <div className={styles.intro}>{intro}</div> : null}
       <ol className={styles.steps} aria-label={stepsLabel}>
         {steps.map((step) => (
           <li
@@ -99,7 +98,7 @@ export function PlantRise({
                 {step.status.label}
               </Tag>
             ) : null}
-            <h2 className={styles.stepTitle}>{step.title}</h2>
+            <h3 className={styles.stepTitle}>{step.title}</h3>
             <p className={styles.stepText}>{step.text}</p>
             {step.note ? <p className={styles.stepNote}>{step.note}</p> : null}
           </li>

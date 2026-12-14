@@ -256,6 +256,8 @@
   never taller than the row). Desktop: as tall as the row, width from the ratio.
 */
 .panelDrawing {
+  /* Its own row, always: with the name row hidden it would fall into the auto one */
+  grid-row: 2;
   width: 100%;
   max-height: 100%;
   aspect-ratio: 5 / 4;

@@ -87,7 +87,15 @@ export function SectorsScene({ content, drawing = "lottie" }: SectorsSceneProps)
                     opacity={[1, DIM]}
                     range={[center, next]}
                   >
-                    <ParallaxLayer y={["1.5rem", "0rem"]} range={range}>
+                    {/*
+                      With a single sector its name and note only repeat the heading ("Empezamos por
+                      el agua"): they stay for assistive technology and leave the page.
+                    */}
+                    <ParallaxLayer
+                      y={["1.5rem", "0rem"]}
+                      range={range}
+                      className={sectors.length === 1 ? "visually-hidden" : undefined}
+                    >
                       <h4 className={styles.sectorName}>{content.items[id].name}</h4>
                       {/* Where ATLAXIA starts, or a possible expansion: never presence */}
                       <p className={styles.sectorNote}>{content.items[id].note}</p>

@@ -1,0 +1,43 @@
+/* The canvas fills its box; the labels are HTML over it, moved by the scene each frame */
+
+.root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  white-space: nowrap;
+  color: var(--color-text);
+  /* a halo of the page color keeps it legible over the lines, with no box */
+  text-shadow:
+    0 0 3px var(--color-bg),
+    0 0 3px var(--color-bg),
+    0 0 6px var(--color-bg);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.label[data-accent] {
+  color: var(--color-accent-text);
+}

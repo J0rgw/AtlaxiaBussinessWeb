@@ -17,11 +17,11 @@ describe("Home", () => {
       const targets = links.map((a) => a.getAttribute("href")!.slice(1));
 
       expect(targets).toEqual([
-        "vision",
         "capabilities",
         "building",
         "integration",
         "about",
+        "vision",
         "team",
         "contact",
       ]);

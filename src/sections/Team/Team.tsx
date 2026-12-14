@@ -45,8 +45,6 @@ export function Team({ content }: TeamProps) {
       facts: [
         { label: fields.profile, value: member.profile },
         { label: fields.atlaxia, value: member.atlaxia },
-        { label: fields.technical, value: member.skills.technical },
-        { label: fields.social, value: member.skills.social },
       ],
       linkedin,
       linkedinText: fields.linkedin.replace("{name}", member.name),

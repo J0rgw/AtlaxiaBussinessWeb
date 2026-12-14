@@ -78,7 +78,7 @@ export function Capabilities({ content, engine }: CapabilitiesProps) {
         title={content.title}
         emphasis={content.intro.emphasis}
         beats={content.intro.beats}
-        length={2}
+        length={3}
       />
 
       <ChoreographedScene

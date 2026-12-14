@@ -234,6 +234,14 @@
   letter-spacing: -0.045em;
 }
 
+/* Possible expansion sectors: one quiet line under the heading */
+.expansion {
+  margin-top: var(--space-4);
+  max-width: 40ch;
+  font-size: var(--text-lead);
+  color: var(--color-text-muted);
+}
+
 .sectorNote {
   margin-top: var(--space-2);
   font-family: var(--font-mono);

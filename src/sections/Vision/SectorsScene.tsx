@@ -7,7 +7,8 @@ import styles from "./VisionScenes.module.css";
 type SectorsContent = Dictionary["vision"]["scenes"]["sectors"];
 type SectorId = keyof SectorsContent["items"];
 
-const sectors: SectorId[] = ["water", "food", "metal"];
+/** Water only: the other sectors are one line under the heading (owner, 2026-12-13). */
+const sectors: SectorId[] = ["water"];
 
 /*
   ScrollTrack centers panel i at progress (START + i) / (START + 2): the first
@@ -44,8 +45,8 @@ const DIM = 0.28;
 const FIRST_IN: [number, number] = [0, 0.06];
 
 /**
- * Scene B, "Dónde empezamos": the heading holds while the three focus sectors
- * slide in sideways. Each sector is one column (its name over its drawing),
+ * Scene B, "Dónde empezamos": the heading holds while the water sector
+ * slides in sideways; the possible expansion sectors are one line under it. Each sector is one column (its name over its drawing),
  * clearly apart from the next. Only the sector in the center is at full
  * strength; its neighbours are dimmed, so two names never compete. The name
  * rises into place (vertical parallax) and the drawing plays as it arrives.
@@ -53,13 +54,14 @@ const FIRST_IN: [number, number] = [0, 0.06];
 export function SectorsScene({ content, drawing = "lottie" }: SectorsSceneProps) {
   const last = sectors.length - 1;
   return (
-    <ScrollScene length={4} stageClassName={styles.stage}>
+    <ScrollScene length={2} stageClassName={styles.stage}>
       <ParallaxLayer className={styles.grid} x={["0vw", "-8vw"]} opacity={[0.6, 0.4]} />
 
       <div className={styles.sectorsLayout}>
         {/* No sideways travel: it would eat the gutter, and the title would leave the page's margin */}
         <ParallaxLayer className={styles.heading}>
           <h3 className={styles.title}>{content.title}</h3>
+          <p className={styles.expansion}>{content.expansion}</p>
         </ParallaxLayer>
 
         <ScrollTrack start={START} className={styles.track}>

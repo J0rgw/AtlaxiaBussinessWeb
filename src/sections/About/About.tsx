@@ -1,4 +1,5 @@
 import { Container } from "@/components/primitives/Container";
+import { Timeline, type Milestone, type MilestoneState } from "@/components/data-display/Timeline";
 import { Section } from "@/components/primitives/Section";
 import { SectionIntro } from "@/components/storytelling/SectionIntro";
 import { StickyIndexStory, type IndexStoryItem } from "@/components/storytelling/StickyIndexStory";
@@ -10,6 +11,15 @@ type AboutContent = Dictionary["about"];
 type ChapterId = keyof AboutContent["chapters"];
 
 const chapterOrder: ChapterId[] = ["origin", "truedata", "company"];
+
+type MilestoneId = keyof AboutContent["timeline"]["items"];
+
+/** Where each milestone stands today. */
+const milestones: [MilestoneId, MilestoneState][] = [
+  ["truedata", "done"],
+  ["atlaxia", "current"],
+  ["next", "next"],
+];
 
 type AboutProps = {
   content: AboutContent;
@@ -64,6 +74,16 @@ export function About({ content }: AboutProps) {
         length={2}
       />
       <Container className={styles.layout}>
+        {/* The path in five seconds; the chapters tell it in full */}
+        <Timeline
+          label={content.timeline.label}
+          currentLabel={content.timeline.currentLabel}
+          items={milestones.map(([id, state]): Milestone => ({
+            id,
+            state,
+            ...content.timeline.items[id],
+          }))}
+        />
         <StickyIndexStory items={items} label={content.chaptersLabel} variant="chapters" />
       </Container>
     </Section>

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, ShieldCheck } from "lucide-react";
 import { useMemo, type ReactNode } from "react";
 import { Button } from "@/components/primitives/Button";
 import { Container } from "@/components/primitives/Container";
@@ -229,18 +229,28 @@ function Security({ content }: { content: IntegrationContent["security"] }) {
         ))}
       </ol>
       <div className={styles.standards}>
-        <h4 className={styles.standardsLabel}>{content.standardsLabel}</h4>
-        <dl className={styles.standardsList}>
-          {content.standards.map((standard) => (
-            <div key={standard.name} className={styles.standard}>
-              <dt className={styles.standardName}>
-                {standard.name}
-                <span className={styles.standardScope}>{standard.scope}</span>
-              </dt>
-              <dd className={styles.standardText}>{standard.text}</dd>
-            </div>
-          ))}
-        </dl>
+        {/* Second level: the principles above answer the first question; the detail of each standard opens on demand */}
+        <details className={styles.disclosure}>
+          <summary className={styles.summary}>
+            <h4 className={styles.standardsLabel}>{content.standardsLabel}</h4>
+            {/* Collapsed, the names still say which standards are covered */}
+            <span className={styles.summaryNames}>
+              {content.standards.map((standard) => standard.name).join(" · ")}
+            </span>
+            <ChevronDown aria-hidden="true" className={styles.summaryIcon} />
+          </summary>
+          <dl className={styles.standardsList}>
+            {content.standards.map((standard) => (
+              <div key={standard.name} className={styles.standard}>
+                <dt className={styles.standardName}>
+                  {standard.name}
+                  <span className={styles.standardScope}>{standard.scope}</span>
+                </dt>
+                <dd className={styles.standardText}>{standard.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
         <p className={styles.standardsNote}>{content.note}</p>
       </div>
     </div>

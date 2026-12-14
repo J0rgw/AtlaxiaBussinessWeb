@@ -18,5 +18,7 @@ export default defineConfig([
     // The anatomy skill's kit, vendored as published, and the local previews
     "scripts/anatomy/kit/**",
     "scripts/anatomy/preview/**",
+    // The INCYDE pitch plant generator, copied as built there
+    "scripts/anatomy/plant/**",
   ]),
 ]);

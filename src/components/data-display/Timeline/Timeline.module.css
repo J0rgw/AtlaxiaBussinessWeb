@@ -1,0 +1,118 @@
+/*
+  Milestones on one ruled line. Each item draws its own stretch of the line
+  (from its marker to the next one), solid when the step is behind or current
+  and dashed when it is still ahead. Phones: the line runs down the left edge.
+*/
+
+.root {
+  --marker: 0.75rem;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: 0 0 var(--space-8) calc(var(--marker) + var(--space-5));
+}
+
+/* The stretch of line from this marker to the next one */
+.item::before {
+  position: absolute;
+  top: var(--marker);
+  bottom: 0;
+  left: calc(var(--marker) / 2 - 0.5px);
+  border-left: 1px solid var(--color-border-strong);
+  content: "";
+}
+
+.item:last-child::before {
+  display: none;
+}
+
+.item[data-state="current"]::before,
+.item[data-state="next"]::before {
+  border-left-style: dashed;
+}
+
+.marker {
+  position: absolute;
+  top: 0.2rem;
+  left: 0;
+  width: var(--marker);
+  height: var(--marker);
+  border: 1px solid var(--color-text);
+  background: var(--color-text);
+}
+
+.item[data-state="current"] .marker {
+  outline: 1px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.item[data-state="next"] .marker {
+  border-style: dashed;
+  border-color: var(--color-text-muted);
+  background: transparent;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.title {
+  font-size: var(--text-title);
+  font-weight: var(--weight-medium);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.text {
+  max-width: 32ch;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.item[data-state="next"] .title {
+  color: var(--color-text-secondary);
+}
+
+/* Tablet up: side by side, the line runs along the top through the markers */
+@media (min-width: 48rem) {
+  .root {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .item {
+    padding: calc(var(--marker) + var(--space-5)) var(--space-6) 0 0;
+  }
+
+  .item::before {
+    top: calc(var(--marker) / 2 - 0.5px);
+    right: 0;
+    bottom: auto;
+    left: var(--marker);
+    border-left: 0;
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .item[data-state="current"]::before,
+  .item[data-state="next"]::before {
+    border-top-style: dashed;
+  }
+
+  .marker {
+    top: 0;
+  }
+}

@@ -22,6 +22,40 @@
   border-bottom: 1px solid var(--color-border);
 }
 
+/*
+  Dark: full bleed, no paper frame, so it joins the dark sections around it.
+  The device is black, so over it the headline keeps the light text color;
+  the knockout only has to cover the device, not change color.
+*/
+.dark {
+  margin-inline: 0;
+  padding-block: var(--space-section);
+  border: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.dark .knockout {
+  color: var(--color-text);
+}
+
+/* A faint pool of light behind the black device, so its silhouette does not sink into the page */
+.dark .device {
+  isolation: isolate;
+}
+
+.dark .device::before {
+  position: absolute;
+  inset: -18% -12%;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--color-text) 10%, transparent),
+    transparent
+  );
+  content: "";
+}
+
 .stage {
   /*
     Width scales the device up to 34rem; the height (svh) and, on narrow

@@ -23,8 +23,6 @@ const people = (withPhoto: boolean): TeamMember[] =>
     facts: [
       { label: fields.profile, value: members[id].profile },
       { label: fields.atlaxia, value: members[id].atlaxia },
-      { label: fields.technical, value: members[id].skills.technical },
-      { label: fields.social, value: members[id].skills.social },
     ],
     linkedin: withPhoto ? "https://www.linkedin.com/" : undefined,
     linkedinText: fields.linkedin.replace("{name}", members[id].name),
@@ -32,7 +30,7 @@ const people = (withPhoto: boolean): TeamMember[] =>
 
 /**
  * The founders side by side. Hover, tab to or click a tile: it opens to its
- * sheet (profile, role and skills as tags) while the others narrow. Escape
+ * sheet (profile and role) while the others narrow. Escape
  * closes. Tab goes through the name buttons and the links of the pinned
  * sheet (Enter pins). Below 60rem they stack.
  */

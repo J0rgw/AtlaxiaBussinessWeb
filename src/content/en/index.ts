@@ -29,10 +29,12 @@ export const en = {
   },
 
   hero: {
+    eyebrow: "Industrial intelligence",
     title: {
-      lines: ["Technology to", "understand complex", "industrial systems"],
+      lines: ["The intelligence that", "connects your", "whole plant."],
+      emphasis: "whole plant.",
     },
-    lead: "Software to see what is happening in a plant, understand why and decide in time.",
+    lead: "Artificial intelligence software to detect anomalies and understand how water plants work.",
     primaryCta: "Talk to the team",
     secondaryCta: "See what we build",
   },
@@ -150,24 +152,13 @@ export const en = {
       },
       sectors: {
         title: "We start with water",
+        expansion: "Agrifood and metallurgy, as a possible expansion.",
         items: {
           water: {
             name: "Water",
             note: "Where we start",
             description:
               "Animation: a water network is drawn from the tank, water runs through it and the level, pressure and flow sensors relate to each other.",
-          },
-          food: {
-            name: "Agrifood",
-            note: "Possible expansion",
-            description:
-              "Animation of a possible expansion sector: a batch tank fills and is stirred; next to it, the expected temperature range changes with each phase and the measured signal follows it.",
-          },
-          metal: {
-            name: "Metallurgy",
-            note: "Possible expansion",
-            description:
-              "Animation of a possible expansion sector: a slab leaves the furnace and thins as it passes through two rolling stands; the temperature, vibration and energy sensors relate to each other.",
           },
         },
       },
@@ -180,6 +171,10 @@ export const en = {
     intro: {
       emphasis: "as a whole",
       beats: [
+        {
+          text: "A SCADA watches each signal against a fixed threshold. Many problems start inside the thresholds, in how several signals change together.",
+          emphasis: "inside the thresholds",
+        },
         {
           text: "Five steps, from the first reading to the first diagnosis.",
           emphasis: "Five steps",
@@ -499,6 +494,27 @@ export const en = {
       ],
     },
     // Facts added on 2026-10-18 and approved on 2026-10-19 (see the Spanish note).
+    timeline: {
+      label: "Timeline",
+      currentLabel: "Now",
+      items: {
+        truedata: {
+          label: "Origin",
+          title: "TRUEDATA",
+          text: "INCIBE pre-commercial public procurement. Tested at three water facilities.",
+        },
+        atlaxia: {
+          label: "Current phase",
+          title: "ATLAXIA",
+          text: "Commercialization: one computer in each plant, and the data never leaves it.",
+        },
+        next: {
+          label: "Next",
+          title: "Scoped trials",
+          text: "With water plants, and with metrics agreed before starting.",
+        },
+      },
+    },
     chaptersLabel: "Chapters",
     chapters: {
       origin: {
@@ -564,8 +580,6 @@ export const en = {
     fields: {
       profile: "Profile",
       atlaxia: "At ATLAXIA",
-      technical: "Technical skills",
-      social: "People skills",
       linkedin: "{name} on LinkedIn",
     },
     members: {
@@ -574,20 +588,12 @@ export const en = {
         role: "CEO",
         profile: "Full Professor of Telecommunications.",
         atlaxia: "Drove the spin-off and brought it to life. Keeps close academic ties with UCAM.",
-        skills: {
-          technical: ["Telecommunications", "Research", "Technology transfer"],
-          social: ["Sales", "Leadership", "Investor pitching"],
-        },
       },
       cto: {
         name: "David Palazón Palau",
         role: "CTO and AI development",
         profile: "PhD candidate in Telecommunications at UCAM.",
         atlaxia: "Designs the system architecture and researches its technical core.",
-        skills: {
-          technical: ["Artificial intelligence", "Systems architecture", "Applied research"],
-          social: ["Technical communication"],
-        },
       },
       cmo: {
         name: "Jorge Arcas Verdejo",
@@ -595,10 +601,6 @@ export const en = {
         profile: "Computer Engineering student.",
         atlaxia:
           "Builds the platform and looks after marketing, sales strategy and business contacts.",
-        skills: {
-          technical: ["Full-stack development", "UI/UX design", "CRM and automation"],
-          social: ["Marketing", "Sales", "Outreach"],
-        },
       },
     },
   },

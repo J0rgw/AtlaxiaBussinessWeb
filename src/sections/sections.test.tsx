@@ -224,17 +224,16 @@ describe("Vision scenes", () => {
     expect(screen.getByText(where.description)).toHaveClass("visually-hidden");
   });
 
-  it("B: the heading leads and each sector is a named panel with its description", () => {
+  it("B: water is the only drawn sector; the others are one line under the heading", () => {
     const sectors = dictionaries.es.vision.scenes.sectors;
     render(<SectorsScene content={sectors} />);
 
     expect(screen.getByRole("heading", { level: 3, name: sectors.title })).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 4 }).map((h) => h.textContent)).toEqual([
       sectors.items.water.name,
-      sectors.items.food.name,
-      sectors.items.metal.name,
     ]);
-    expect(screen.getByText(sectors.items.food.description)).toHaveClass("visually-hidden");
+    expect(screen.getByText(sectors.items.water.description)).toHaveClass("visually-hidden");
+    expect(screen.getByText(sectors.expansion)).toBeInTheDocument();
   });
 });
 
@@ -281,7 +280,7 @@ describe("Hero", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Tecnología para entender sistemas industriales complejos",
+        name: "La inteligencia que conecta toda tu planta.",
       }),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Hablar con el equipo" })).toHaveAttribute(
@@ -290,13 +289,15 @@ describe("Hero", () => {
     );
   });
 
-  it("keeps the headline in one color and the copy short", () => {
+  it("keeps the copy short: category, claim with the accent on its last line, one lead", () => {
     const { container } = render(<Hero locale="es" content={dictionaries.es.hero} />);
 
     const title = screen.getByRole("heading", { level: 1 });
     expect(title.querySelector("em")).toBeNull();
     expect(container.querySelector("dl")).toBeNull();
-    expect(container.querySelectorAll("p")).toHaveLength(1);
+    // Eyebrow and lead (owner, 2026-12-13: the pitch line)
+    expect(container.querySelectorAll("p")).toHaveLength(2);
+    expect(screen.getByText(dictionaries.es.hero.title.emphasis)).toHaveClass(/emphasis/);
     expect(screen.getByRole("link", { name: "Ver qué construimos" })).toHaveAttribute(
       "href",
       "#building",
@@ -309,9 +310,10 @@ describe("Hero", () => {
     expect(drawing).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("does not lead with product vocabulary", () => {
+  // The lead names anomalies since 2026-12-13 (the pitch line); still no technical jargon
+  it("does not lead with technical vocabulary", () => {
     const { container } = render(<Hero locale="es" content={dictionaries.es.hero} />);
-    expect(container.textContent).not.toMatch(/GNN|SCADA|anomal/i);
+    expect(container.textContent).not.toMatch(/GNN|SCADA|grafo/i);
   });
 });
 
@@ -341,8 +343,6 @@ describe("Vision", () => {
     expect(screen.getByRole("list", { name: scenes.where.stagesLabel })).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 4 }).map((h) => h.textContent)).toEqual([
       scenes.sectors.items.water.name,
-      scenes.sectors.items.food.name,
-      scenes.sectors.items.metal.name,
     ]);
   });
 
@@ -461,12 +461,28 @@ describe("Integration", () => {
     const demo = screen.getByRole("link", { name: content.cta.demo });
     expect(demo).toHaveAttribute("href", "https://demo.atlaxia.es");
     expect(demo).toHaveAttribute("target", "_blank");
-    // No spec sheet any more (owner, 2026-11-30)
-    expect(screen.queryByRole("group")).toBeNull();
+    // No spec sheet any more (owner, 2026-11-30): the only disclosure is the detail of the standards
+    const groups = screen.queryAllByRole("group");
+    expect(groups).toHaveLength(1);
+    expect(groups[0]!.querySelector("summary")).toHaveTextContent(content.security.standardsLabel);
+    for (const standard of content.security.standards) {
+      expect(groups[0]!.querySelector("summary")).toHaveTextContent(standard.name);
+    }
+    // The note on certification stays outside the disclosure, always visible
+    expect(groups[0]).not.toHaveTextContent(content.security.note);
   });
 });
 
 describe("About", () => {
+  it("opens with the path in three milestones: done, now and next", () => {
+    render(<About content={dictionaries.es.about} />);
+
+    const list = screen.getByRole("list", { name: dictionaries.es.about.timeline.label });
+    const items = within(list).getAllByRole("listitem");
+    expect(items.map((li) => li.dataset.state)).toEqual(["done", "current", "next"]);
+    expect(items[1]).toHaveAttribute("aria-current", "step");
+  });
+
   const content = dictionaries.es.about;
   let io: ReturnType<typeof mockIntersectionObserver>;
 
@@ -501,6 +517,10 @@ describe("About", () => {
         .getAllByRole("heading", { level: 3 })
         .map((h) => h.textContent),
     ).toEqual([
+      // The timeline first: the path in three milestones
+      "TRUEDATA",
+      "ATLAXIA",
+      "Pruebas acotadas",
       "01 Un equipo que viene de la investigación",
       "02 Probado en el agua antes de ser empresa",
       "03 Del proyecto al producto",
@@ -544,19 +564,13 @@ describe("Team", () => {
     }
   });
 
-  it("lists each founder's technical and people skills in their sheet", () => {
+  it("shows profile and role in each sheet, without skill lists (owner, 2026-12-13)", () => {
     render(<Team content={content} />);
 
     for (const id of ["ceo", "cto", "cmo"] as const) {
       const card = screen.getByRole("article", { name: content.members[id].name });
-      for (const kind of ["technical", "social"] as const) {
-        const term = within(card).getByText(content.fields[kind]);
-        const items = within(term.nextElementSibling as HTMLElement)
-          .getAllByRole("listitem")
-          .map((li) => li.textContent);
-        expect(items).toEqual(content.members[id].skills[kind]);
-        expect(items.length).toBeGreaterThan(0);
-      }
+      expect(card).toHaveTextContent(content.members[id].profile);
+      expect(within(card).queryByRole("list")).toBeNull();
     }
   });
 

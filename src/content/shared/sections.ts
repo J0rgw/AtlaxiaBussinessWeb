@@ -4,11 +4,11 @@
  * "building" becomes "products" when the product catalog grows.
  */
 export const navSectionIds = [
-  "vision",
   "capabilities",
   "building",
   "integration",
   "about",
+  "vision",
   "team",
   "contact",
 ] as const;

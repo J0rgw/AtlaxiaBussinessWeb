@@ -91,6 +91,20 @@
   text-wrap: initial;
 }
 
+.eyebrow {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  animation: fade 0.9s var(--ease-out) both;
+}
+
+.emphasis {
+  color: var(--color-accent-text);
+}
+
 .line {
   display: block;
   /* Mask for the reveal; a little room so descenders are not clipped */

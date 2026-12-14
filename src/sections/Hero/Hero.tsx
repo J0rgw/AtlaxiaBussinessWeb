@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { cx } from "@/lib/cx";
 import { Fragment } from "react";
 import { Button } from "@/components/primitives/Button";
 import { Container } from "@/components/primitives/Container";
@@ -22,7 +23,8 @@ const corners = ["bl", "br"] as const;
 /**
  * What ATLAXIA is, as a company (the product appears later in the page).
  * A framed sheet (Matta) with the mark constructed as a drawing in the center;
- * one-color headline at the bottom left, short lead and actions at the bottom
+ * eyebrow with the category and headline at the bottom left (the sector line
+ * in the accent), short lead and actions at the bottom
  * right (Cerebrium). Lines of the headline rise in on load (Radiant).
  */
 export function Hero({ locale, content }: HeroProps) {
@@ -38,6 +40,7 @@ export function Hero({ locale, content }: HeroProps) {
 
       <Container className={styles.inner}>
         <div className={styles.bottom}>
+          <p className={styles.eyebrow}>{content.eyebrow}</p>
           <h1 id="hero-title" className={styles.title}>
             {content.title.lines.map((line, index) => (
               <Fragment key={line}>
@@ -45,7 +48,10 @@ export function Hero({ locale, content }: HeroProps) {
                 {index > 0 ? " " : null}
                 <span className={styles.line}>
                   <span
-                    className={styles.lineInner}
+                    className={cx(
+                      styles.lineInner,
+                      line === content.title.emphasis && styles.emphasis,
+                    )}
                     style={{ animationDelay: `${150 + index * 90}ms` }}
                   >
                     {line}

@@ -19,6 +19,11 @@ type Story = StoryObj<typeof meta>;
 /** The device crosses the lines; over it the text turns paper color. */
 export const Default: Story = {};
 
+/** Between two dark sections: full bleed, no paper frame, light text over the black device. */
+export const Dark: Story = {
+  args: { surface: "dark" },
+};
+
 export const English: Story = {
   args: {
     lines: dictionaries.en.edge.lines,

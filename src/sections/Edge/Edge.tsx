@@ -18,8 +18,9 @@ type EdgeProps = {
 };
 
 /**
- * Right after the hero: where the software runs. Continues the hero's sheet,
- * not a section of the index, so it stays out of the navigation.
+ * Where the software runs, right before Integración and on its dark surface:
+ * part of how ATLAXIA arrives at a plant, not a section of the index, so it
+ * stays out of the navigation.
  */
 export function Edge({ content }: EdgeProps) {
   return (
@@ -30,6 +31,7 @@ export function Edge({ content }: EdgeProps) {
       split={content.split}
       lede={content.lede}
       image={{ ...edgeDevice, alt: content.alt }}
+      surface="dark"
     />
   );
 }

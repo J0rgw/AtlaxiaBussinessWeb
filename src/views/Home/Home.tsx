@@ -22,7 +22,7 @@ type HomeProps = {
   locale: Locale;
 };
 
-/** Home composition, in the narrative order of AGENTS.md. */
+/** Home composition. Experiment: product, technology, company, conversation. */
 export function Home({ locale }: HomeProps) {
   const dict = getDictionary(locale);
   const pendingAlternatives = otherLocaleValues(locale, (d) => d.scaffold.pending);
@@ -32,7 +32,6 @@ export function Home({ locale }: HomeProps) {
       <SiteNav locale={locale} dict={dict} />
       <main id="main" tabIndex={-1} className={styles.main}>
         <Hero locale={locale} content={dict.hero} />
-        <Edge content={dict.edge} />
         {navSectionIds.map((id) => {
           switch (id) {
             case "vision":
@@ -42,7 +41,11 @@ export function Home({ locale }: HomeProps) {
             case "building":
               return <Building key={id} content={dict.building} />;
             case "integration":
-              return <Integration key={id} content={dict.integration} />;
+              // Experiment: the unit opens Integration instead of following the hero.
+              return [
+                <Edge key="edge" content={dict.edge} />,
+                <Integration key={id} content={dict.integration} />,
+              ];
             case "about":
               return <About key={id} content={dict.about} />;
             case "team":

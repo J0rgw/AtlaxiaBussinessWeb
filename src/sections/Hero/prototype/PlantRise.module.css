@@ -1,0 +1,190 @@
+/*
+  Three layers on the pinned stage: the drawing fills it, the hero's words sit
+  on the plan at the start and leave as the camera starts to tilt, and one
+  line arrives once the plant stands. The words read --scene-progress, which
+  the scene sets on itself and every child inherits.
+*/
+
+.stage {
+  display: grid;
+  grid-template-areas: "stack";
+  /* The column is the screen: a wider drawing overflows it instead of widening it */
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  padding: var(--space-8) var(--gutter);
+  background: var(--color-bg);
+}
+
+.figure,
+.intro,
+.steps,
+.outputs {
+  grid-area: stack;
+  min-width: 0;
+}
+
+/*
+  The plant steps back twice (the ranges are the generated cues, set on the element):
+  --s  Salidas: it shrinks and rises, to leave the foot of the stage to the cards
+  --x  the layers of the model: it shrinks again, from lower down, to leave room
+       above for the sheets that rise from it
+*/
+.figure {
+  --s: clamp(0, (var(--scene-progress, 0) - var(--sh0)) / (var(--sh1) - var(--sh0)), 1);
+  --x: clamp(0, (var(--scene-progress, 0) - var(--ex0)) / (var(--ex1) - var(--ex0)), 1);
+  width: min(100%, 120svh);
+  margin-inline: auto;
+  transform-origin: 50% 0;
+  scale: calc(1 - 0.32 * var(--s) + 0.04 * var(--x));
+  translate: 0 calc(-4svh * var(--s) + 33svh * var(--x));
+}
+
+/*
+  Phones: the plant is wider than the screen, so the drawing is 1.8 screens wide
+  and pans with the story, always where the action is:
+  a  the plan comes into view            from the right to the left end
+  b  the build, cabinet to filters       left to right
+  c  Lee: the data travels to the unit   right to left
+  d  Relaciona: the chain of relations   left to right
+  e  Aprende: the charts, last tank back to the pump (where Detecta happens) right to left
+  x  the layers: the whole plant, smaller, centered, with the sheets above it
+*/
+@media (max-width: 47.99rem) {
+  .stage {
+    overflow: clip;
+  }
+
+  .figure {
+    --a: clamp(0, (var(--scene-progress, 0) - var(--a0)) / (var(--a1) - var(--a0)), 1);
+    --b: clamp(0, (var(--scene-progress, 0) - var(--b0)) / (var(--b1) - var(--b0)), 1);
+    --c: clamp(0, (var(--scene-progress, 0) - var(--c0)) / (var(--c1) - var(--c0)), 1);
+    --d: clamp(0, (var(--scene-progress, 0) - var(--d0)) / (var(--d1) - var(--d0)), 1);
+    --e: clamp(0, (var(--scene-progress, 0) - var(--e0)) / (var(--e1) - var(--e0)), 1);
+    width: 180vw;
+    max-width: none;
+    margin-inline: 0;
+    justify-self: start;
+    /* Salidas: the plant is left behind, faint, under the cards; it comes back for the layers */
+    opacity: calc(1 - 0.85 * var(--s) * (1 - var(--x)));
+    scale: calc(1 - 0.45 * var(--x));
+    translate: calc(
+        -60vw * (1 - var(--a)) - 80vw * var(--b) + 80vw * var(--c) - 80vw * var(--d) + 80vw *
+          var(--e) - 40vw * var(--x)
+      )
+      calc(18svh * var(--x));
+  }
+}
+
+/* The plan lies under the words: they leave between 4% and 12% of the scene */
+.intro {
+  --t: clamp(0, (var(--scene-progress, 0) - 0.04) / 0.08, 1);
+  align-self: end;
+  max-width: 40rem;
+  opacity: calc(1 - var(--t));
+  translate: 0 calc(var(--t) * -2rem);
+}
+
+/* The cards of Salidas sit at the foot of the stage, over the plant that stepped back */
+.outputs {
+  align-self: end;
+  z-index: 1;
+  padding-bottom: var(--space-4);
+}
+
+/*
+  The steps share one corner of the stage; each is on screen while the scene is
+  in its range and fades over a thirtieth of the scene at either end.
+*/
+.steps {
+  align-self: stretch;
+  justify-self: start;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 24rem;
+}
+
+.step {
+  --in: clamp(0, (var(--scene-progress, 0) - var(--from)) / 0.03, 1);
+  --out: clamp(0, (var(--to) - var(--scene-progress, 0)) / 0.03, 1);
+  grid-area: 1 / 1;
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  align-self: start;
+  opacity: min(var(--in), var(--out));
+  translate: 0 calc((1 - var(--in)) * 0.75rem);
+}
+
+/* The cards of the layers sit at the foot of the stage, clear of the sheets above the plant */
+.step[data-end] {
+  align-self: end;
+  padding-bottom: var(--space-4);
+}
+
+.stepTitle {
+  font-size: var(--text-title);
+  font-weight: var(--weight-medium);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.stepText {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+/* Phones: a compact step keeps its title only */
+@media (max-width: 47.99rem) {
+  .step[data-compact] .stepText,
+  .step[data-compact] .stepNote {
+    display: none;
+  }
+}
+
+.stepNote {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+/* Reduced motion: the scene is static; the words come first, then the finished plant */
+:global([data-static]) .stage {
+  grid-template-areas: "intro" "stack" "caption" "outputs";
+  gap: var(--space-8);
+}
+
+/* (static scenes keep every Salidas effect off) */
+:global([data-static]) .figure {
+  scale: none;
+  opacity: 1;
+  width: min(100%, 120svh);
+  max-width: 100%;
+  margin-inline: auto;
+  justify-self: stretch;
+  translate: none;
+}
+
+:global([data-static]) .intro {
+  grid-area: intro;
+  opacity: 1;
+  translate: none;
+}
+
+:global([data-static]) .outputs {
+  grid-area: outputs;
+}
+
+:global([data-static]) .steps {
+  grid-area: caption;
+  max-width: none;
+  gap: var(--space-8);
+}
+
+:global([data-static]) .step {
+  grid-area: auto;
+  opacity: 1;
+  translate: none;
+}

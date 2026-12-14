@@ -28,6 +28,11 @@ export type EdgeShowcaseProps = {
    * mask of the text over it, so it must be same-origin (or CORS-enabled).
    */
   image: EdgeImage;
+  /**
+   * "dark" sets the dark surface and drops the paper frame, for a block
+   * placed between two dark sections. Default: the light sheet of the hero.
+   */
+  surface?: "light" | "dark";
   className?: string;
 };
 
@@ -44,6 +49,7 @@ export function EdgeShowcase({
   split = Math.ceil(lines.length / 2),
   lede,
   image,
+  surface = "light",
   className,
 }: EdgeShowcaseProps) {
   const upper = lines.slice(0, split);
@@ -54,7 +60,12 @@ export function EdgeShowcase({
   } as CSSProperties;
 
   return (
-    <section id={id} aria-labelledby={titleId} className={cx(styles.showcase, className)}>
+    <section
+      id={id}
+      aria-labelledby={titleId}
+      data-surface={surface === "dark" ? "dark" : undefined}
+      className={cx(styles.showcase, surface === "dark" && styles.dark, className)}
+    >
       <div className={styles.stage} style={style}>
         <h2 id={titleId} className={styles.title}>
           <Lines lines={upper} className={styles.upper} />{" "}

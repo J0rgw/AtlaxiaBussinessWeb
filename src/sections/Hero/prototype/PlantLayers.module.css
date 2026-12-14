@@ -1,0 +1,78 @@
+/* The canvas fills the stage; one card of text at the foot, the one of the layer being read */
+
+.stage {
+  display: grid;
+  grid-template-areas: "stack";
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+  background: var(--color-bg);
+}
+
+.canvas,
+.steps {
+  grid-area: stack;
+  min-width: 0;
+  min-height: 0;
+}
+
+.steps {
+  align-self: end;
+  justify-self: start;
+  display: grid;
+  max-width: 26rem;
+  margin: 0;
+  padding: 0 var(--gutter) var(--space-8);
+  list-style: none;
+  pointer-events: none;
+}
+
+.step {
+  --in: clamp(0, (var(--scene-progress, 0) - var(--from)) / 0.04, 1);
+  --out: clamp(0, (var(--to) - var(--scene-progress, 0)) / 0.04, 1);
+  grid-area: 1 / 1;
+  display: grid;
+  gap: var(--space-3);
+  align-content: end;
+  opacity: min(var(--in), var(--out));
+  translate: 0 calc((1 - var(--in)) * 0.75rem);
+}
+
+.title {
+  font-size: var(--text-title);
+  font-weight: var(--weight-medium);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 47.99rem) {
+  .text {
+    display: none;
+  }
+}
+
+/* Reduced motion: the scene is static; the cards follow the drawing in the flow */
+:global([data-static]) .stage {
+  grid-template-areas: "stack" "steps";
+}
+
+:global([data-static]) .canvas {
+  height: 70svh;
+}
+
+:global([data-static]) .steps {
+  grid-area: steps;
+  max-width: none;
+  gap: var(--space-8);
+}
+
+:global([data-static]) .step {
+  grid-area: auto;
+  opacity: 1;
+  translate: none;
+}

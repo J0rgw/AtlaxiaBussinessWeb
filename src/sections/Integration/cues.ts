@@ -23,8 +23,8 @@ import { SIZE, fieldOrder, ontology, pressPoint, type Design, type FieldId } fro
 export const stepOrder = ["arrive", "connect", "adapt", "run"] as const;
 export type StepId = (typeof stepOrder)[number];
 
-/** Scroll length of the pinned scene, in viewport heights. */
-export const SCENE_LENGTH = 9;
+/** Scroll length of the pinned scene, in viewport heights (9 until 2026-12-13: Integración, shorter). */
+export const SCENE_LENGTH = 7;
 
 /** Stretch of the scene each step holds. */
 export const stretch: Record<StepId, Range> = {

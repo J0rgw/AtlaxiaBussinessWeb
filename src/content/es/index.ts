@@ -32,11 +32,14 @@ export const es = {
   },
 
   hero: {
-    // Lines of the headline, in order. One color: the drawing behind carries the accent.
+    // Owner, 2026-12-13 (pitch line): category as eyebrow, the claim, and the sector in the lead.
+    eyebrow: "Inteligencia industrial",
+    // Lines of the headline, in order; the last one carries the accent.
     title: {
-      lines: ["Tecnología para", "entender sistemas", "industriales complejos"],
+      lines: ["La inteligencia que", "conecta toda", "tu planta."],
+      emphasis: "tu planta.",
     },
-    lead: "Software para ver lo que ocurre en una planta, entender por qué y decidir a tiempo.",
+    lead: "Software de inteligencia artificial para detectar anomalías y comprender el funcionamiento de las plantas de agua.",
     primaryCta: "Hablar con el equipo",
     secondaryCta: "Ver qué construimos",
   },
@@ -159,24 +162,14 @@ export const es = {
       },
       sectors: {
         title: "Empezamos por el agua",
+        // The other sectors are a direction, not a presence: one line, no drawing.
+        expansion: "Agroalimentación y metalurgia, como posible expansión.",
         items: {
           water: {
             name: "Agua",
             note: "Donde empezamos",
             description:
               "Animación: una red de agua se dibuja desde el depósito, el agua la recorre y los sensores de nivel, presión y caudal se relacionan.",
-          },
-          food: {
-            name: "Agroalimentación",
-            note: "Posible expansión",
-            description:
-              "Animación de un posible sector de expansión: un tanque por lotes se llena y se agita; al lado, el rango esperado de temperatura cambia en cada fase y la señal medida lo sigue.",
-          },
-          metal: {
-            name: "Metalurgia",
-            note: "Posible expansión",
-            description:
-              "Animación de un posible sector de expansión: una pieza sale del horno y se adelgaza al pasar por dos cajas de laminación; los sensores de temperatura, vibración y energía se relacionan.",
           },
         },
       },
@@ -186,11 +179,16 @@ export const es = {
   capabilities: {
     eyebrow: "Qué hacemos",
     title: "Vigilamos que la planta funcione como un todo",
-    // Chapter cover: the title lights up word by word; one line hands over to the five steps,
-    // which tell the story (no lead here, so nothing is told twice).
+    // Chapter cover: the title lights up word by word; one line states the problem and another
+    // hands over to the five steps, which tell the story (no lead here, so nothing is told twice).
     intro: {
       emphasis: "como un todo",
       beats: [
+        // The problem first (review of 2026-12-13). TODO(owner): approve this beat.
+        {
+          text: "Un SCADA vigila cada señal contra un umbral fijo. Muchos problemas empiezan dentro de los umbrales, en cómo cambian varias señales a la vez.",
+          emphasis: "dentro de los umbrales",
+        },
         {
           text: "Cinco pasos, de la primera medida al primer diagnóstico.",
           emphasis: "Cinco pasos",
@@ -527,6 +525,29 @@ export const es = {
     // Facts added on 2026-10-18 and approved on 2026-10-19 (name of TRUEDATA, three facilities,
     // the plant without Internet, from protecting data to understanding the plant). Source:
     // the owner's business repo, vigente/10_Origen_y_equipo.md.
+    // Three milestones before the chapters (review of 2026-12-13), from facts already approved:
+    // the chapters' records and Integración (metrics agreed before starting).
+    timeline: {
+      label: "Trayectoria",
+      currentLabel: "Ahora",
+      items: {
+        truedata: {
+          label: "Origen",
+          title: "TRUEDATA",
+          text: "Compra pública precomercial de INCIBE. Probado en tres instalaciones de agua.",
+        },
+        atlaxia: {
+          label: "Fase actual",
+          title: "ATLAXIA",
+          text: "Comercialización: un ordenador en cada planta, y los datos no salen de ella.",
+        },
+        next: {
+          label: "Siguiente",
+          title: "Pruebas acotadas",
+          text: "Con plantas de agua y con métricas pactadas antes de empezar.",
+        },
+      },
+    },
     chaptersLabel: "Capítulos",
     chapters: {
       origin: {
@@ -594,12 +615,9 @@ export const es = {
     fields: {
       profile: "Perfil",
       atlaxia: "En ATLAXIA",
-      technical: "Habilidades técnicas",
-      social: "Habilidades sociales",
       // {name} is replaced with the person's full name
       linkedin: "LinkedIn de {name}",
     },
-    // Skills drafted from the role and the facts above; reviewed by the owner on 2026-10-19.
     members: {
       ceo: {
         name: "Juan Miguel Navarro Ruiz",
@@ -607,24 +625,12 @@ export const es = {
         profile: "Catedrático de Telecomunicación.",
         atlaxia:
           "Impulsó la spin-off y le dio vida. Mantiene su vinculación académica con la UCAM.",
-        skills: {
-          technical: ["Telecomunicación", "Investigación", "Transferencia tecnológica"],
-          social: ["Ventas", "Liderazgo", "Presentación a inversores"],
-        },
       },
       cto: {
         name: "David Palazón Palau",
         role: "CTO y desarrollo de IA",
         profile: "Doctorando en Telecomunicación en la UCAM.",
         atlaxia: "Diseña la arquitectura del sistema e investiga en su base técnica.",
-        skills: {
-          technical: [
-            "Inteligencia artificial",
-            "Arquitectura de sistemas",
-            "Investigación aplicada",
-          ],
-          social: ["Comunicación técnica"],
-        },
       },
       cmo: {
         name: "Jorge Arcas Verdejo",
@@ -632,10 +638,6 @@ export const es = {
         profile: "Estudiante de Ingeniería Informática.",
         atlaxia:
           "Desarrolla la plataforma y lleva el marketing, la estrategia comercial y los contactos.",
-        skills: {
-          technical: ["Desarrollo full-stack", "Diseño UI/UX", "CRM y automatización"],
-          social: ["Marketing", "Ventas", "Gestión de contactos"],
-        },
       },
     },
   },
